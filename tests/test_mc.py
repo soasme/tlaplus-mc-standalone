@@ -70,7 +70,7 @@ def test_foreign_libraries(tmp_path: Path) -> None:
     script = tmp_path / "launcher"
     script.write_text("#!/bin/sh\n")
     assert mc.foreign_libraries(script) == []
-    assert mc.foreign_libraries(Path("/bin/ls")) == []
+    assert mc.foreign_libraries(Path("/bin/sh")) == []
     assert mc.LINUX_LIBRARIES.match("libstdc++.so.6")
     assert not mc.LINUX_LIBRARIES.match("libssl.so.3")
     assert not mc.LINUX_LIBRARIES.match("libcrypto.so.3")
