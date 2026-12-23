@@ -1,0 +1,72 @@
+[submodule "upstream/tlc"]
+	path = upstream/tlc
+	url = https://github.com/tlaplus/tlaplus.git
+[submodule "upstream/apalache"]
+	path = upstream/apalache
+	url = https://github.com/apalache-mc/apalache.git
+[submodule "upstream/manyan"]
+	path = upstream/manyan
+	url = https://github.com/soasme/manyan.git
+[submodule "upstream/everystate"]
+	path = upstream/everystate
+	url = https://github.com/mattzcarey/everystate.git
+[submodule "upstream/tlx"]
+	path = upstream/tlx
+	url = https://github.com/tlaplus-x/tlx.git
+[submodule "upstream/tla-rs"]
+	path = upstream/tla-rs
+	url = https://github.com/fabracht/tla-rs.git
+[submodule "upstream/warpspec"]
+	path = upstream/warpspec
+	url = https://github.com/praveenperera/warpspec.git
+[submodule "upstream/tlc-rs"]
+	path = upstream/tlc-rs
+	url = https://github.com/samuraisatoshi/tlc-rs.git
+[submodule "upstream/bbcvc-tla-rs"]
+	path = upstream/bbcvc-tla-rs
+	url = https://github.com/bbcvc/tla-rs.git
+[submodule "upstream/diodor"]
+	path = upstream/diodor
+	url = https://github.com/enode/diodor.git
+[submodule "upstream/dive"]
+	path = upstream/dive
+	url = https://github.com/jeffreykentjr/dive.git
+[submodule "upstream/fasttlc"]
+	path = upstream/fasttlc
+	url = https://github.com/danialhasan/fasttlc.git
+[submodule "upstream/taehoon-tla-rs"]
+	path = upstream/taehoon-tla-rs
+	url = https://github.com/taehoon1lee/tla-rs.git
+[submodule "upstream/tla-mc"]
+	path = upstream/tla-mc
+	url = https://github.com/ddalton/tla-mc.git
+[submodule "upstream/tlaplusplus"]
+	path = upstream/tlaplusplus
+	url = https://github.com/zoratu/tlaplusplus.git
+[submodule "upstream/statehound"]
+	path = upstream/statehound
+	url = https://github.com/allthingssecurity/statehound.git
+[submodule "upstream/tlago"]
+	path = upstream/tlago
+	url = https://github.com/glycerine/tlago.git
+[submodule "upstream/tlc-static"]
+	path = upstream/tlc-static
+	url = https://github.com/yashikota/tlc-static.git
+[submodule "upstream/irontla"]
+	path = upstream/irontla
+	url = https://github.com/miolini/irontla.git
+[submodule "upstream/tla-ts"]
+	path = upstream/tla-ts
+	url = https://github.com/aidenybai/tla-ts.git
+[submodule "upstream/tla-lean"]
+	path = upstream/tla-lean
+	url = https://github.com/alok/tla-lean.git
+[submodule "upstream/moon-tla"]
+	path = upstream/moon-tla
+	url = https://github.com/Sam-Hui-dot/moon-tla.git
+[submodule "upstream/aemiformal"]
+	path = upstream/aemiformal
+	url = https://github.com/g-cqd/AemiFormal.git
+[submodule "upstream/tlac"]
+	path = upstream/tlac
+	url = https://github.com/sedited/tlac.git

@@ -1,0 +1,563 @@
+{
+  "tlc": {
+    "name": "TLC",
+    "upstream": "https://github.com/tlaplus/tlaplus",
+    "license": "MIT",
+    "toolchain": "java",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "apalache": {
+    "name": "Apalache",
+    "upstream": "https://github.com/apalache-mc/apalache",
+    "license": "Apache-2.0",
+    "toolchain": "java",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "check",
+      "--config={config}",
+      "--length=10",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "Checker reports no error",
+      "violation": "Checker has found an error"
+    }
+  },
+  "manyan": {
+    "name": "Manyan",
+    "upstream": "https://github.com/soasme/manyan",
+    "license": "MIT",
+    "toolchain": "c",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "everystate": {
+    "name": "everystate",
+    "upstream": "https://github.com/mattzcarey/everystate",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tlx": {
+    "name": "tlx",
+    "upstream": "https://github.com/tlaplus-x/tlx",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "check",
+      "-tlc",
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tla-rs": {
+    "name": "tla-rs",
+    "upstream": "https://github.com/fabracht/tla-rs",
+    "license": "MIT OR Apache-2.0",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "--config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "Model checking complete. No errors found",
+      "violation": "Invariant .*violated"
+    }
+  },
+  "warpspec": {
+    "name": "WarpSpec",
+    "upstream": "https://github.com/praveenperera/warpspec",
+    "license": "Apache-2.0",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "check",
+      "--cpu",
+      "--threads",
+      "2",
+      "{module}",
+      "{config}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tlc-rs": {
+    "name": "tlc-rs",
+    "upstream": "https://github.com/samuraisatoshi/tlc-rs",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "bbcvc-tla-rs": {
+    "name": "tla-rs (bbcvc)",
+    "upstream": "https://github.com/bbcvc/tla-rs",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "diodor": {
+    "name": "diodor",
+    "upstream": "https://github.com/enode/diodor",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "check",
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "dive": {
+    "name": "dive",
+    "upstream": "https://github.com/jeffreykentjr/dive",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "check",
+      "{module}",
+      "--config",
+      "{config}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "fasttlc": {
+    "name": "fasttlc",
+    "upstream": "https://github.com/danialhasan/fasttlc",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "taehoon-tla-rs": {
+    "name": "tlc-rs (taehoon1lee/tla-rs)",
+    "upstream": "https://github.com/taehoon1lee/tla-rs",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "tlc",
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tla-mc": {
+    "name": "tla-mc",
+    "upstream": "https://github.com/ddalton/tla-mc",
+    "license": "MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tlaplusplus": {
+    "name": "TLA++",
+    "upstream": "https://github.com/zoratu/tlaplusplus",
+    "license": "GPL-3.0",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "run-tla",
+      "--module",
+      "{module}",
+      "--config",
+      "{config}",
+      "--work-dir",
+      "{tmp}",
+      "--auto-tune",
+      "false"
+    ],
+    "smoke": {
+      "pass": "Model checking completed successfully",
+      "violation": "invariant 'BelowThree' violated"
+    }
+  },
+  "statehound": {
+    "name": "Statehound",
+    "upstream": "https://github.com/allthingssecurity/statehound",
+    "license": "Apache-2.0 AND MIT",
+    "toolchain": "rust",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tlago": {
+    "name": "tlago",
+    "upstream": "https://github.com/glycerine/tlago",
+    "license": "MIT",
+    "toolchain": "go",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tlc-static": {
+    "name": "tlc-static",
+    "upstream": "https://github.com/yashikota/tlc-static",
+    "license": "MIT",
+    "toolchain": "graalvm",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64"
+    ],
+    "run": [
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "irontla": {
+    "name": "IronTLA",
+    "upstream": "https://github.com/miolini/irontla",
+    "license": "BSD-2-Clause",
+    "toolchain": "llvm",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64"
+    ],
+    "run": [
+      "--no-gpu",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tla-ts": {
+    "name": "tla-ts",
+    "upstream": "https://github.com/aidenybai/tla-ts",
+    "license": "LicenseRef-tla-ts-modified-MIT",
+    "toolchain": "node",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "tlc2.TLC",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    },
+    "version_file": "packages/tla-ts/package.json"
+  },
+  "tla-lean": {
+    "name": "tla-lean",
+    "upstream": "https://github.com/alok/tla-lean",
+    "license": "Apache-2.0",
+    "toolchain": "lean",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "moon-tla": {
+    "name": "moon-tla",
+    "upstream": "https://github.com/Sam-Hui-dot/moon-tla",
+    "license": "Apache-2.0",
+    "toolchain": "moonbit",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64",
+      "macos-x86_64"
+    ],
+    "run": [
+      "check",
+      "{module}",
+      "--cfg",
+      "{config}"
+    ],
+    "smoke": {
+      "pass": "No errors found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "aemiformal": {
+    "name": "AemiFormal",
+    "upstream": "https://github.com/g-cqd/AemiFormal",
+    "license": "MIT",
+    "toolchain": "swift",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64",
+      "macos-arm64"
+    ],
+    "run": [
+      "tlc",
+      "{module}",
+      "{config}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  },
+  "tlac": {
+    "name": "tlac",
+    "upstream": "https://github.com/sedited/tlac",
+    "license": "MIT",
+    "toolchain": "java",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64",
+      "linux-arm64"
+    ],
+    "run": [
+      ".",
+      "{module}",
+      "{config}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
+  }
+}

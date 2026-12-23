@@ -1,0 +1,3 @@
+# mc.py runs each recipe with bash -euxo pipefail and sets SRC, PKG, TARGET and VERSION.
+shell=bash
+disable=SC2154,SC2164
