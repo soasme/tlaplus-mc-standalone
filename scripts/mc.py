@@ -143,7 +143,9 @@ def foreign_libraries(program: Path) -> list[str]:
     if magic == b"\xcf\xfa\xed\xfe":  # Mach-O
         lines = subprocess.check_output(["otool", "-L", program], text=True).splitlines()[1:]
         needed = [line.split()[0] for line in lines]
-        return [lib for lib in needed if not lib.startswith(("/usr/lib/", "/System/"))]
+        # @executable_path/../lib/ is the archive's own lib/.
+        allowed = ("/usr/lib/", "/System/", "@executable_path/../lib/")
+        return [lib for lib in needed if not lib.startswith(allowed)]
     return []
 
 

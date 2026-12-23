@@ -15,6 +15,16 @@ case $TARGET in
       "$HOME/Library/Developer/Toolchains/$release.xctoolchain/Info.plist")
     export TOOLCHAINS
     xcrun swift build -c release --product aformal
+    # macOS 15 lacks Span: the binary links a library that only the toolchain has.
+    toolchain=$HOME/Library/Developer/Toolchains/$release.xctoolchain/usr
+    span=libswiftCompatibilitySpan.dylib
+    mkdir -p "$PKG/lib" "$PKG/licenses/swift"
+    cp "$(find "$toolchain/lib" -name $span -path '*macosx*' | head -1)" "$PKG/lib/"
+    cp "$toolchain/share/swift/LICENSE.txt" "$PKG/licenses/swift/"
+    install_name_tool -id "@executable_path/../lib/$span" "$PKG/lib/$span"
+    install_name_tool -change "@rpath/$span" "@executable_path/../lib/$span" .build/release/aformal
+    # Changing a binary voids its signature, and Apple Silicon runs only signed ones.
+    codesign -f -s - "$PKG/lib/$span" .build/release/aformal
     ;;
 esac
 cp .build/release/aformal "$PKG/bin/aemiformal"

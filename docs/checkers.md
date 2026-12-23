@@ -11,7 +11,7 @@
 | [fasttlc](https://github.com/danialhasan/fasttlc) | `fasttlc` | MIT | yes | yes | yes | yes |
 | [IronTLA](https://github.com/miolini/irontla) | `irontla` | BSD-2-Clause | yes | yes | yes | no |
 | [Manyan](https://github.com/soasme/manyan) | `manyan` | MIT | yes | yes | yes | yes |
-| [moon-tla](https://github.com/Sam-Hui-dot/moon-tla) | `moon-tla` | Apache-2.0 | yes | yes | yes | yes |
+| [moon-tla](https://github.com/Sam-Hui-dot/moon-tla) | `moon-tla` | Apache-2.0 | yes | yes | yes | no |
 | [Statehound](https://github.com/allthingssecurity/statehound) | `statehound` | Apache-2.0 AND MIT | yes | yes | yes | yes |
 | [TLA++](https://github.com/zoratu/tlaplusplus) | `tlaplusplus` | GPL-3.0 | yes | yes | yes | yes |
 | [tla-lean](https://github.com/alok/tla-lean) | `tla-lean` | Apache-2.0 | yes | yes | yes | yes |
@@ -36,6 +36,8 @@ change it.
 
 `irontla` has no `macos-x86_64` build: installing LLVM there compiles it from
 source, which took more than 50 minutes without finishing.
+
+`moon-tla` has no `macos-x86_64` build: MoonBit has no toolchain for Intel Macs.
 
 ## What a checker needs from your machine
 
