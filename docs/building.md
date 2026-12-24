@@ -97,4 +97,5 @@ A closed bump is not opened again until the upstream releases again.
 
 The workflow needs the repository settings "Allow auto-merge" and "Allow GitHub
 Actions to create and approve pull requests". `GITHUB_TOKEN` pull requests do not
-start workflows, so it starts `check` and `build` on the branch itself.
+start workflows, so it starts `check` and `build` on the branch itself. Those
+runs report to the pull request as the commit statuses `check` and `built`.
