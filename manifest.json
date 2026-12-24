@@ -401,7 +401,7 @@
     "license": "MIT",
     "toolchain": "go",
     "tag": "v*",
-    "version": "v0.1.12",
+    "version": "v0.2.2",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
