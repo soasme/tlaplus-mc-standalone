@@ -3,6 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import mc
 
@@ -36,11 +38,47 @@ def test_version(tmp_path: Path) -> None:
 
 
 def test_changed_checkers() -> None:
-    known = ["tlc", "tlx"]
-    assert mc.changed_checkers(["upstream/tlx", "README.md"], known) == ["tlx"]
-    assert mc.changed_checkers(["recipes/tlc.sh"], known) == ["tlc"]
-    assert mc.changed_checkers(["README.md"], known) == []
-    assert mc.changed_checkers(["scripts/mc.py"], known) == known
+    old = {"tlc": {}, "tlx": {}}
+    assert mc.changed_checkers(["upstream/tlx", "README.md"], old, old) == ["tlx"]
+    assert mc.changed_checkers(["recipes/tlc.sh"], old, old) == ["tlc"]
+    assert mc.changed_checkers(["README.md"], old, old) == []
+    assert mc.changed_checkers(["scripts/mc.py"], old, old) == ["tlc", "tlx"]
+    new = old | {"tlx": {"version": "v2"}}
+    assert mc.changed_checkers(["manifest.json"], old, new) == ["tlx"]
+
+
+def refs(**tags: str) -> dict[str, str]:
+    return {"HEAD": "head"} | {f"refs/tags/{t.replace('_', '.')}": sha for t, sha in tags.items()}
+
+
+def test_latest_release() -> None:
+    checker = {"tag": "v*"}
+    found = refs(v1_9_0="a", v1_10_0="b", v1_11_0rc1="c", v1_4_3a="d", rolling="e")
+    assert mc.latest(checker, found) == ("v1.10.0", "b")
+    assert mc.latest(checker | {"prereleases": True}, found) == ("v1.11.0rc1", "c")
+    # An annotated tag points to its peeled commit.
+    assert mc.latest(checker, found | {"refs/tags/v1.10.0^{}": "p"}) == ("v1.10.0", "p")
+    dates = refs(v2026_12_03_191547="a", v2026_12_16_021107="b")
+    assert mc.latest(checker, dates) == ("v2026.12.16.021107", "b")
+    scoped = {"refs/tags/tla@0.0.9": "a", "refs/tags/tla@0.0.10": "b"}
+    assert mc.latest({"tag": "tla@*"}, scoped) == ("tla@0.0.10", "b")
+    assert mc.latest(checker, refs()) == (None, "head")
+    with pytest.raises(ValueError, match="older"):
+        mc.latest(checker | {"version": "v2.0.0"}, found)
+    with pytest.raises(ValueError, match="no release tag"):
+        mc.latest(checker | {"version": "v2.0.0"}, refs())
+
+
+def test_verify_pins(monkeypatch: pytest.MonkeyPatch) -> None:
+    checkers = {"tlx": {"tag": "v*", "version": "v1", "upstream": "u"}}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: checkers)
+    monkeypatch.setattr(mc, "pin", lambda checker_id, rev="HEAD": "a")
+    monkeypatch.setattr(mc, "remote_refs", lambda url: refs(v1="a"))
+    mc.verify(None, "")
+    # The upstream moved the tag, or the pin was moved by hand.
+    monkeypatch.setattr(mc, "remote_refs", lambda url: refs(v1="b"))
+    with pytest.raises(SystemExit, match="v1 is b"):
+        mc.verify(None, "")
 
 
 def test_manifest() -> None:

@@ -1,11 +1,5 @@
 version: 2
 updates:
-  - package-ecosystem: gitsubmodule
-    directory: /
-    # One pull request per checker: the default limit is 5.
-    open-pull-requests-limit: 30
-    schedule:
-      interval: weekly
   - package-ecosystem: github-actions
     directory: /
     schedule:
