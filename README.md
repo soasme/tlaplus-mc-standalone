@@ -35,3 +35,4 @@ TLC, Apalache, Manyan and about twenty more checkers, for Linux and macOS.
 
 The scripts in this repository are under the [MIT license](LICENSE). Each checker
 keeps its own license, which its archive carries.
+
