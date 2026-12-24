@@ -54,7 +54,7 @@
     "license": "MIT",
     "toolchain": "c",
     "tag": "v*",
-    "version": "v0.35.1",
+    "version": "v0.35.2",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
