@@ -24,7 +24,9 @@ gh workflow run build.yml -f checkers=irontla -f targets=linux-x86_64
 
 ## What a build does
 
-1. Derives the version from the submodule's commit.
+1. Takes the version from `version` in `manifest.json`, and fails if the
+   submodule is not at that tag's commit. With no `version`, it derives one from
+   the commit.
 2. Runs `recipes/<checker>.sh`.
 3. Copies the upstream license files, and for Rust those of the linked crates.
 4. Writes `checker.json` and packs the archive.
@@ -39,7 +41,8 @@ gh workflow run build.yml -f checkers=irontla -f targets=linux-x86_64
    `git submodule add <url> upstream/<checker>`.
 3. Write `recipes/<checker>.sh`. It builds `$SRC` and writes the program to
    `$PKG/bin/<checker>`. It also gets `$TARGET` and `$VERSION`.
-4. Add an entry to `manifest.json`.
+4. Add an entry to `manifest.json`. If the upstream tags releases, pin the commit
+   of the newest release tag and record the tag as `version`.
 5. Run `uv run scripts/mc.py table`.
 6. Build it.
 
@@ -52,19 +55,46 @@ A `manifest.json` entry has these fields.
 | `license` | An SPDX expression, or `LicenseRef-...` for a custom license |
 | `toolchain` | What the workflow installs: `java`, `rust`, `go`, `node`, `graalvm` or another |
 | `tag` | The glob of release tags, such as `v*` |
-| `version_file` | A JSON file with the version, for an upstream that does not tag |
+| `version` | The release tag the submodule is pinned at. Absent for an upstream with no release tag |
+| `prereleases` | `true` to also pin tags such as `v1.0.0-rc1` |
 | `targets` | The targets to build |
 | `run` | Arguments that check a spec, with `{module}`, `{config}` and `{tmp}` |
 | `smoke` | A pattern the output must match, for `pass` and for `violation` |
 
 ## Upstream updates
 
-Dependabot checks the upstreams each week and opens one pull request for each
-that moved. The pull request builds that checker. Read its direction before you
-merge it.
+The `bump` workflow runs each day at 01:17 UTC. For each checker it lists the
+upstream's tags with `git ls-remote`, and compares the newest release tag with the
+pin.
 
-- A pin on a release tag moves to a newer tag. Commits with no tag are skipped.
-- A pin with no tag follows the upstream's default branch.
-- Dependabot takes the newest tag it finds on the default branch. An upstream that
-  tags elsewhere, as `dive` does, can get a pull request to an older version.
-  Close it, and move that pin by hand.
+- A release tag matches the `tag` glob and ends in dotted numbers. A suffix such
+  as `rc1` makes it a pre-release, which is skipped unless `prereleases` is set.
+  The greatest number wins, on whichever branch the tag is.
+- The pin is the commit of that tag, and `version` is the tag. A tag that the
+  upstream moved counts as a new release.
+- `moon-tla` and `tlac` have no tags. Their pins follow the upstream's default
+  branch and have no `version`.
+
+For each pin to move, the workflow pushes `bump/<checker>`, opens the pull request
+`Bump <checker> to <version>`, and turns on auto-merge. The pull request merges
+when both required checks pass:
+
+- `check`, which also fails if a moved pin is not the commit of its `version`, or
+  if the branch changes anything but that pin and `version`.
+- `built`, which passes when the checker built and passed its smoke test on every
+  target it lists.
+
+A bump that fails stays open with the label `bump-failed`. To fix it, make the
+change and the new pin in a pull request from a branch of your own, then close the
+bump. To try the bump again after a fix on `main`, delete `bump/<checker>` and run
+the workflow:
+
+```sh
+gh workflow run bump.yml -f checkers=<checker>
+```
+
+A closed bump is not opened again until the upstream releases again.
+
+The workflow needs the repository settings "Allow auto-merge" and "Allow GitHub
+Actions to create and approve pull requests". `GITHUB_TOKEN` pull requests do not
+start workflows, so it starts `check` and `build` on the branch itself.

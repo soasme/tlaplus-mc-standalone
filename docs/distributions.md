@@ -44,8 +44,8 @@ To install a checker, find the artifact with its id and your target, download
 The release's `manifest.json` maps each checker id to its `name`, `upstream`,
 `license`, `run`, `version` and `commit`.
 
-The `manifest.json` in this repository is the build's input. It has no version,
-because the submodule under `upstream/` is the pin.
+The `manifest.json` in this repository is the build's input. Its `version` is the
+upstream tag of the pin, such as `v0.34.0`.
 
 ## Archives
 

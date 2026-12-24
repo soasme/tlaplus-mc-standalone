@@ -29,6 +29,7 @@
     "license": "Apache-2.0",
     "toolchain": "java",
     "tag": "v*",
+    "version": "v0.63.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -52,6 +53,7 @@
     "license": "MIT",
     "toolchain": "c",
     "tag": "v*",
+    "version": "v0.34.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -74,6 +76,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.4.14",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -96,6 +99,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.3.3",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -122,6 +126,7 @@
     "license": "MIT OR Apache-2.0",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.24.12",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -144,6 +149,7 @@
     "license": "Apache-2.0",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.4.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -169,6 +175,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.4.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -191,6 +198,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.3.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -215,6 +223,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.1.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -240,6 +249,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.2.1",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -263,6 +273,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.7.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -285,6 +296,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.0.2",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -310,6 +322,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.4.3",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -334,6 +347,7 @@
     "license": "GPL-3.0",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v1.2.34",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -362,6 +376,7 @@
     "license": "Apache-2.0 AND MIT",
     "toolchain": "rust",
     "tag": "v*",
+    "version": "v0.4.2",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -386,6 +401,7 @@
     "license": "MIT",
     "toolchain": "go",
     "tag": "v*",
+    "version": "v0.1.12",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -410,6 +426,7 @@
     "license": "MIT",
     "toolchain": "graalvm",
     "tag": "v*",
+    "version": "v2026.12.16.021107",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -433,6 +450,7 @@
     "license": "BSD-2-Clause",
     "toolchain": "llvm",
     "tag": "v*",
+    "version": "v1.0.11",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -470,7 +488,7 @@
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
     },
-    "version_file": "packages/tla-ts/package.json"
+    "tag": "tla@*"
   },
   "tla-lean": {
     "name": "tla-lean",
@@ -478,6 +496,7 @@
     "license": "Apache-2.0",
     "toolchain": "lean",
     "tag": "v*",
+    "version": "v0.1.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -524,6 +543,7 @@
     "license": "MIT",
     "toolchain": "swift",
     "tag": "v*",
+    "version": "v1.1.20",
     "targets": [
       "linux-x86_64",
       "linux-arm64",

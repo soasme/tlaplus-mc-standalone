@@ -1,0 +1,67 @@
+# Opens one pull request per checker whose upstream released, and lets it merge
+# itself once `check` and `built` pass.
+name: bump
+
+on:
+  schedule:
+    # Daily, and on Mondays before the release build: an upstream can move a tag.
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+    inputs:
+      checkers:
+        description: Checkers to bump, space-separated (all when empty)
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bump
+
+jobs:
+  bump:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: write # to start the checks: GITHUB_TOKEN's pull requests do not
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKERS: ${{ inputs.checkers }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          status=0
+          # shellcheck disable=SC2086 # a list of checkers
+          python3 scripts/mc.py outdated $CHECKERS > outdated.txt || status=1
+          while read -r checker commit tag; do
+            branch=bump/$checker
+            # Proposed already: merging, failed, or closed by a person.
+            if head=$(git rev-parse -q --verify "origin/$branch") &&
+              [[ $(git rev-parse "$head:upstream/$checker") == "$commit" ]] &&
+              [[ -n $(gh pr list --head "$branch" --state all --json headRefOid \
+                --jq ".[] | select(.headRefOid == \"$head\")") ]]; then
+              continue
+            fi
+            [[ $tag == - ]] && tag=
+            title="Bump $checker to ${tag:-${commit::7}}"
+            git switch -q -C "$branch" origin/main
+            python3 scripts/mc.py bump "$checker" "$commit" ${tag:+"$tag"}
+            git commit -q -m "$title"
+            git push -q --force origin "$branch"
+            if [[ -n $(gh pr list --head "$branch" --json number --jq '.[]') ]]; then
+              gh pr edit "$branch" --title "$title" --body "$title." --remove-label bump-failed
+            else
+              gh pr create --head "$branch" --title "$title" --body "$title."
+            fi
+            gh pr merge "$branch" --auto --squash
+            gh workflow run check.yml --ref "$branch"
+            gh workflow run build.yml --ref "$branch"
+          done < outdated.txt
+          exit $status

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Plan, build, smoke-test and index the checkers of manifest.json.
+"""Plan, build, smoke-test and index the checkers of manifest.json, and move their pins.
 
+mc.py outdated [CHECKER...]
+mc.py bump CHECKER COMMIT [TAG]
+mc.py verify [--base REV] [--branch NAME]
 mc.py plan [--base REV] [--checkers "a b"] [--targets "t u"]
 mc.py build CHECKER TARGET
 mc.py index TAG DIR
@@ -8,6 +11,7 @@ mc.py table
 """
 
 import argparse
+import fnmatch
 import hashlib
 import json
 import os
@@ -31,11 +35,14 @@ PER_CHECKER = re.compile(r"^(?:upstream/([^/]+)|recipes/([^/]+)\.sh)$")
 # A change to these rebuilds nothing: no archive depends on them.
 NO_BUILD = re.compile(
     r"\.md$|^tests/|^(LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
-    r"|^\.github/(dependabot\.yml|workflows/check\.yml)$"
+    r"|^\.github/(dependabot\.yml|workflows/(check|bump)\.yml)$"
 )
 
 
-def manifest() -> dict:
+def manifest(rev: str | None = None) -> dict:
+    """The manifest of the working tree, or of a commit."""
+    if rev:
+        return json.loads(git(ROOT, "show", f"{rev}:manifest.json"))
     return json.loads((ROOT / "manifest.json").read_text())
 
 
@@ -56,10 +63,125 @@ def version(src: Path, tag_glob: str) -> str:
     return described.removeprefix(tag_glob.rstrip("*"))
 
 
-def changed_checkers(paths: list[str], known: list[str]) -> list[str]:
+def remote_refs(url: str) -> dict[str, str]:
+    lines = git(ROOT, "ls-remote", url).splitlines()
+    return {ref: sha for sha, ref in (line.split("\t") for line in lines)}
+
+
+def tag_commit(refs: dict[str, str], tag: str) -> str | None:
+    """The commit a tag points to: an annotated tag lists it as "^{}"."""
+    ref = f"refs/tags/{tag}"
+    return refs.get(ref + "^{}", refs.get(ref))
+
+
+def release_key(tag: str, checker: dict) -> tuple | None:
+    """Orders the release tags of a checker. None for a tag that is not a release:
+    another pattern, or a pre-release such as "v1.5.0rc1" unless "prereleases" is set."""
+    glob = checker["tag"]
+    match = re.fullmatch(r"(\d+(?:\.\d+)*)(.*)", tag.removeprefix(glob.rstrip("*")))
+    if not fnmatch.fnmatchcase(tag, glob) or not match:
+        return None
+    numbers, suffix = match.groups()
+    if suffix and not checker.get("prereleases"):
+        return None
+    return tuple(map(int, numbers.split("."))), not suffix, suffix
+
+
+def latest(checker: dict, refs: dict[str, str]) -> tuple[str | None, str]:
+    """What the pin should be: the newest release tag and its commit, or the
+    default branch of an upstream that has no release tag."""
+    tags = [ref.removeprefix("refs/tags/") for ref in refs if ref.startswith("refs/tags/")]
+    releases = [(key, t) for t in tags if (key := release_key(t.removesuffix("^{}"), checker))]
+    pinned = checker.get("version")
+    if not releases:
+        if pinned:
+            raise ValueError(f"the upstream has no release tag, but {pinned} is pinned")
+        return None, refs["HEAD"]
+    key, tag = max(releases)
+    tag = tag.removesuffix("^{}")
+    if pinned and (old := release_key(pinned, checker)) and key < old:
+        raise ValueError(f"the newest release tag, {tag}, is older than {pinned}")
+    return tag, refs.get(f"refs/tags/{tag}^{{}}", refs[f"refs/tags/{tag}"])
+
+
+def pin(checker_id: str, rev: str = "HEAD") -> str:
+    """The commit of a submodule, which need not be checked out."""
+    entry = git(ROOT, "ls-tree", rev, f"upstream/{checker_id}")
+    return entry.split()[2] if entry else ""
+
+
+def outdated(only: list[str]) -> None:
+    """Prints "checker commit tag" for each pin to move, with "-" for no tag."""
+    checkers = manifest()
+    errors = []
+    for checker_id in only or checkers:
+        checker = checkers[checker_id]
+        try:
+            tag, commit = latest(checker, remote_refs(checker["upstream"]))
+        except (ValueError, subprocess.CalledProcessError) as error:
+            errors.append(f"{checker_id}: {error}")
+            continue
+        if commit != pin(checker_id) or (tag and tag != checker.get("version")):
+            print(checker_id, commit, tag or "-")
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+
+def bump(checker_id: str, commit: str, tag: str | None) -> None:
+    """Stages the pin and writes its tag to the manifest."""
+    git(ROOT, "update-index", "--cacheinfo", f"160000,{commit},upstream/{checker_id}")
+    if tag:
+        checkers = manifest()
+        checkers[checker_id]["version"] = tag
+        (ROOT / "manifest.json").write_text(json.dumps(checkers, indent=2) + "\n")
+        git(ROOT, "add", "manifest.json")
+
+
+def without_version(checkers: dict, checker_id: str) -> dict:
+    entry = {k: v for k, v in checkers[checker_id].items() if k != "version"}
+    return checkers | {checker_id: entry}
+
+
+def verify(base: str | None, branch: str) -> None:
+    """Checks that each pin that moved since base is the commit of its release tag,
+    and that a bump/<checker> branch moves nothing else."""
+    checkers = manifest()
+    old, moved = {}, list(checkers)
+    if base:
+        base = git(ROOT, "merge-base", base, "HEAD")
+        old = manifest(base)
+        moved = [c for c in checkers if pin(c, base) != pin(c) or old.get(c) != checkers[c]]
+    if branch.startswith("bump/"):
+        checker_id = branch.removeprefix("bump/")
+        if not base:
+            raise SystemExit("a bump branch needs --base")
+        paths = set(git(ROOT, "diff", "--name-only", base, "HEAD").splitlines())
+        if paths - {f"upstream/{checker_id}", "manifest.json"} or without_version(
+            old, checker_id
+        ) != without_version(checkers, checker_id):
+            raise SystemExit(f"{branch} may change only the pin and the version of {checker_id}")
+    errors = []
+    for checker_id in moved:
+        checker = checkers[checker_id]
+        if tag := checker.get("version"):
+            commit = tag_commit(remote_refs(checker["upstream"]), tag)
+            if commit != pin(checker_id):
+                errors.append(f"{checker_id}: {tag} is {commit}, the pin is {pin(checker_id)}")
+        elif base and pin(checker_id, base) != pin(checker_id):
+            tag, _ = latest(checker, remote_refs(checker["upstream"]))
+            if tag:
+                errors.append(f"{checker_id}: the manifest needs the release tag as its version")
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+
+def changed_checkers(paths: list[str], old: dict, new: dict) -> list[str]:
+    known = list(new)
     hit = set()
     for path in paths:
-        if match := PER_CHECKER.match(path):
+        if path == "manifest.json":
+            hit.update(c for c in known if old.get(c) != new[c])
+        elif match := PER_CHECKER.match(path):
             hit.add(match[1] or match[2])
         elif not NO_BUILD.search(path):
             return known
@@ -73,11 +195,13 @@ def plan(base: str | None, only: str, targets: str) -> list[dict]:
         raise SystemExit(f"unknown checkers: {' '.join(sorted(unknown))}")
     if base and not only:
         try:
+            base = git(ROOT, "merge-base", base, "HEAD")
             paths = git(ROOT, "diff", "--name-only", base, "HEAD").splitlines()
+            old = manifest(base)
         except subprocess.CalledProcessError:
             pass  # the base is gone (a force push, a first push): build all
         else:
-            selected = changed_checkers(paths, selected)
+            selected = changed_checkers(paths, old, checkers)
     return [
         {"checker": c, "target": t, "runner": RUNNERS[t], "toolchain": checkers[c]["toolchain"]}
         for c in selected
@@ -194,9 +318,11 @@ def sha256(path: Path) -> str:
 def build(checker_id: str, target: str) -> Path:
     checker = manifest()[checker_id]
     src = ROOT / "upstream" / checker_id
-    if "version_file" in checker:  # upstream releases it without a git tag
-        released = json.loads((src / checker["version_file"]).read_text())["version"]
-        pinned = f"{released}-g{git(src, 'rev-parse', '--short=7', 'HEAD')}"
+    if tag := checker.get("version"):
+        released = git(src, "rev-parse", f"refs/tags/{tag}^{{commit}}")
+        if released != git(src, "rev-parse", "HEAD"):
+            raise SystemExit(f"{checker_id}: the submodule is not at {tag}, which is {released}")
+        pinned = tag.removeprefix(checker["tag"].rstrip("*"))
     else:
         pinned = version(src, checker["tag"])
     out = ROOT / "dist"
@@ -290,6 +416,15 @@ def table(document: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
+    p = commands.add_parser("outdated")
+    p.add_argument("checkers", nargs="*")
+    p = commands.add_parser("bump")
+    p.add_argument("checker")
+    p.add_argument("commit")
+    p.add_argument("tag", nargs="?")
+    p = commands.add_parser("verify")
+    p.add_argument("--base")
+    p.add_argument("--branch", default="")
     p = commands.add_parser("plan")
     p.add_argument("--base")
     p.add_argument("--checkers", default="")
@@ -302,7 +437,13 @@ def main() -> None:
     p.add_argument("directory", type=Path)
     commands.add_parser("table", help="rewrite the table of docs/checkers.md")
     args = parser.parse_args()
-    if args.command == "plan":
+    if args.command == "outdated":
+        outdated(args.checkers)
+    elif args.command == "bump":
+        bump(args.checker, args.commit, args.tag)
+    elif args.command == "verify":
+        verify(args.base, args.branch)
+    elif args.command == "plan":
         print(json.dumps(plan(args.base, args.checkers, args.targets)))
     elif args.command == "build":
         print(build(args.checker, args.target))
