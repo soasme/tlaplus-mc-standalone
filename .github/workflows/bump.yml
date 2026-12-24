@@ -56,12 +56,17 @@ jobs:
             git commit -q -m "$title"
             git push -q --force origin "$branch"
             if [[ -n $(gh pr list --head "$branch" --json number --jq '.[]') ]]; then
-              gh pr edit "$branch" --title "$title" --body "$title." --remove-label bump-failed
+              propose=(gh pr edit "$branch" --title "$title" --body "$title." --remove-label bump-failed)
             else
-              gh pr create --head "$branch" --title "$title" --body "$title."
+              propose=(gh pr create --head "$branch" --title "$title" --body "$title.")
             fi
-            gh pr merge "$branch" --auto --squash
-            gh workflow run check.yml --ref "$branch"
-            gh workflow run build.yml --ref "$branch"
+            # A half-made proposal would be skipped from now on: drop it, to retry.
+            if ! { "${propose[@]}" &&
+              gh pr merge "$branch" --auto --squash &&
+              gh workflow run check.yml --ref "$branch" &&
+              gh workflow run build.yml --ref "$branch"; }; then
+              git push -q origin --delete "$branch"
+              status=1
+            fi
           done < outdated.txt
           exit $status
