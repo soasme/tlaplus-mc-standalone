@@ -488,7 +488,8 @@
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
     },
-    "tag": "tla@*"
+    "tag": "tla@*",
+    "version": "tla@0.0.24"
   },
   "tla-lean": {
     "name": "tla-lean",
