@@ -128,6 +128,25 @@ jobs:
           [[ $PLAN == success ]]
           [[ $BUILD == success || ($BUILD == skipped && $MATRIX == '[]') ]]
 
+  # GitHub leaves the check runs of a dispatched run off the pull request, so a
+  # bump's result has to reach branch protection as a commit status.
+  report:
+    needs: built
+    if: >-
+      always() && github.event_name == 'workflow_dispatch' &&
+      inputs.checkers == '' && inputs.targets == ''
+    runs-on: ubuntu-24.04
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ needs.built.result == 'success' && 'success' || 'failure' }}
+        run: >-
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA"
+          -f context=built -f state="$STATE"
+          -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
   label:
     needs: built
     if: failure() && startsWith(github.head_ref || github.ref_name, 'bump/')
