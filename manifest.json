@@ -21,8 +21,7 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
-    },
-    "version": "v1.8.0"
+    }
   },
   "apalache": {
     "name": "Apalache",
