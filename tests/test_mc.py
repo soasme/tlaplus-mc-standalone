@@ -1,6 +1,9 @@
+import hashlib
+import io
 import json
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 import pytest
@@ -102,6 +105,28 @@ def test_index(tmp_path: Path) -> None:
     assert artifact["sha256"] in (tmp_path / "SHA256SUMS").read_text()
     assert json.loads((tmp_path / "manifest.json").read_text())["manyan"]["version"] == "0.34.0"
     assert not (tmp_path / "manyan-0.34.0-linux-x86_64.json").exists()
+
+
+def test_index_jar(tmp_path: Path) -> None:
+    commit = "a121004b223af0c589db5ec0b128e7dc05811c10"
+    info = {"checker": "tlc", "version": "1.8.0", "target": "linux-x86_64", "commit": commit}
+    (tmp_path / "tlc-1.8.0-linux-x86_64.json").write_text(json.dumps(info))
+    with tarfile.open(tmp_path / "tlc-1.8.0-linux-x86_64.tar.gz", "w:gz") as tar:
+        for name, data in (("lib/tla2tools.jar", b"jar"), ("licenses/LICENSE", b"MIT")):
+            member = tarfile.TarInfo(f"tlc/{name}")
+            member.size = len(data)
+            tar.addfile(member, io.BytesIO(data))
+    mc.index("20260101", tmp_path, "o/r")
+    jar = json.loads((tmp_path / "index.json").read_text())["jar"]
+    name = "tla2tools-a121004b223a.jar"
+    assert jar == {
+        "commit": commit,
+        "url": f"https://github.com/o/r/releases/download/20260101/{name}",
+        "sha256": hashlib.sha256(b"jar").hexdigest(),
+    }
+    assert (tmp_path / name).read_bytes() == b"jar"
+    assert (tmp_path / f"{name}.sha256").read_text() == f"{jar['sha256']}  {name}\n"
+    assert (tmp_path / "tla2tools-a121004b223a-LICENSE").read_bytes() == b"MIT"
 
 
 def test_foreign_libraries(tmp_path: Path) -> None:

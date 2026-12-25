@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Move each checker to its newest upstream release automatically, once its build passes.
+- Publish TLC's `tla2tools.jar` in each release that builds TLC, named after its commit.
 
 ## 20261223
 

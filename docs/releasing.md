@@ -33,6 +33,10 @@ Run `gh workflow run bump.yml`, and release again once the bump has merged.
 
 ## A bad release
 
-Delete it with `gh release delete <tag> --cleanup-tag`, fix the cause, and
-publish again. `releases/latest` then points at the previous release until the
-new one is up.
+Releases are immutable: no asset or tag of a published release can change. To
+withdraw one, delete it with `gh release delete <tag>`, fix the cause, and
+publish again. Keep its git tag: GitHub refuses a new release under that name,
+and the workflow skips the tags that exist. `releases/latest` then points at the
+previous release until the new one is up.
+
+Anything pinned to a release, such as TLC's jar, breaks when it is deleted.

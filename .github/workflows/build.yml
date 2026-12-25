@@ -182,7 +182,11 @@ jobs:
         run: |
           day=$(date -u +%Y%m%d)
           tag=$day n=1
-          while gh release view "$tag" >/dev/null 2>&1; do tag=$day.$n n=$((n + 1)); done
+          # A deleted release's tag stays, and an immutable one cannot be used again.
+          while gh release view "$tag" >/dev/null 2>&1 ||
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; do
+            tag=$day.$n n=$((n + 1))
+          done
           python3 scripts/mc.py index "$tag" dist
           # A draft until every file is up, so that no one sees half a release.
           gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" \
