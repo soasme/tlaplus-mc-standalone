@@ -4,6 +4,7 @@
 
 - Move each checker to its newest upstream release automatically, once its build passes.
 - Publish TLC's `tla2tools.jar` in each release that builds TLC, named after its commit.
+- The Java checkers carry an Azul Zulu runtime in place of Temurin's.
 
 ## 20261223
 
