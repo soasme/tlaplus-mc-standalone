@@ -4,7 +4,7 @@
 work=$(mktemp -d)
 git clone -q "$SRC" "$work/tlaplus"
 (cd "$work/tlaplus/tlatools/org.lamport.tlatools" &&
-  ant -f customBuild.xml -Dtest.skip=true -DISO8601=2026-12-24T19:18:11.646Z -DTODAY=2026-12-24 info compile compile-test dist)
+  ant -f customBuild.xml -Dtest.skip=true -DISO8601=2026-12-24T19:18:11.646Z -DTODAY=2026-12-24 -Dgit.tag= -Dgit.branch=master info compile compile-test dist)
 mkdir -p "$PKG/lib"
 cp "$work/tlaplus/tlatools/org.lamport.tlatools/dist/tla2tools.jar" "$PKG/lib/"
 unzip -p "$PKG/lib/tla2tools.jar" META-INF/MANIFEST.MF | grep "X-Git-Revision: $(git -C "$SRC" rev-parse HEAD)"
