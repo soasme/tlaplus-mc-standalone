@@ -12,6 +12,9 @@ A release holds:
 - `manifest.json`, the version and license of each checker
 - `SHA256SUMS`
 - the source of each GPL checker
+- TLC's jar, when the release holds TLC ([below](#tlcs-jar))
+
+A published release never changes: its assets cannot be replaced.
 
 The latest index has a fixed URL:
 
@@ -38,6 +41,29 @@ https://github.com/soasme/tlaplus-mc-standalone/releases/latest/download/index.j
 
 To install a checker, find the artifact with its id and your target, download
 `url`, and compare the SHA-256 with `sha256`.
+
+## TLC's jar
+
+To run TLC on your own Java (11 or newer), take the plain jar. It is named after
+the upstream commit, the first 12 characters of it:
+
+| Asset | What it is |
+| --- | --- |
+| `tla2tools-a121004b223a.jar` | `lib/tla2tools.jar` of that release's `tlc` `linux-x86_64` archive |
+| `tla2tools-a121004b223a.jar.sha256` | its SHA-256, for `shasum -a 256 -c` |
+| `tla2tools-a121004b223a-LICENSE` | TLC's license |
+
+`index.json` has it under `jar`:
+
+```json
+"jar": { "commit": "a121004b223a...", "url": "https://...", "sha256": "..." }
+```
+
+Pin the URL and the SHA-256 together. Another release can hold a jar of the same
+commit with other bytes, since each build stamps its time in the jar.
+
+A release can hold TLC alone, to publish the jar of one commit. Such a release is
+never `latest`.
 
 ## manifest.json
 
