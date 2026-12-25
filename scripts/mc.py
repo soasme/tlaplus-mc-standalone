@@ -324,7 +324,8 @@ def build(checker_id: str, target: str) -> Path:
             raise SystemExit(f"{checker_id}: the submodule is not at {tag}, which is {released}")
         pinned = tag.removeprefix(checker["tag"].rstrip("*"))
     else:
-        pinned = version(src, checker["tag"])
+        # Upstream's v1.8.0 tag has moved off this commit.
+        pinned = "1.8.0-ga121004"
     out = ROOT / "dist"
     pkg = out / "pkg" / checker_id
     shutil.rmtree(pkg, ignore_errors=True)
