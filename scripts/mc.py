@@ -363,8 +363,26 @@ def build(checker_id: str, target: str) -> Path:
     return archive
 
 
+def extract_jar(info: dict, archive: Path, base: str) -> dict:
+    """Puts TLC's jar beside its archive, with its checksum and license, under
+    names that carry the upstream commit. Returns the jar's entry of index.json."""
+    name = f"tla2tools-{info['commit'][:12]}"
+    jar = archive.with_name(f"{name}.jar")
+    with tarfile.open(archive) as tar:
+        for member, path in (
+            ("tlc/lib/tla2tools.jar", jar),
+            ("tlc/licenses/LICENSE", archive.with_name(f"{name}-LICENSE")),
+        ):
+            with tar.extractfile(member) as f:  # ty: ignore[invalid-context-manager]
+                path.write_bytes(f.read())
+    digest = sha256(jar)
+    archive.with_name(f"{jar.name}.sha256").write_text(f"{digest}  {jar.name}\n")
+    return {"commit": info["commit"], "url": f"{base}/{jar.name}", "sha256": digest}
+
+
 def index(tag: str, directory: Path, repository: str) -> None:
-    """Writes index.json, manifest.json and SHA256SUMS for the archives in directory."""
+    """Writes index.json, manifest.json and SHA256SUMS for the archives in
+    directory, and takes TLC's jar out of its linux-x86_64 archive."""
     built = [
         (json.loads(f.read_text()), f.with_name(f.name.removesuffix(".json") + ".tar.gz"))
         for f in sorted(directory.glob("*.json"))
@@ -372,7 +390,7 @@ def index(tag: str, directory: Path, repository: str) -> None:
     if not built:
         raise SystemExit(f"nothing built in {directory}")
     base = f"https://github.com/{repository}/releases/download/{tag}"
-    artifacts, resolved = [], {}
+    artifacts, resolved, jar = [], {}, {}
     static = manifest()
     for info, archive in built:
         digest = sha256(archive)
@@ -384,10 +402,13 @@ def index(tag: str, directory: Path, repository: str) -> None:
         resolved[info["checker"]] = {
             k: entry[k] for k in ("name", "upstream", "license", "run")
         } | {"version": info["version"], "commit": info["commit"]}
+        # Each target builds its own jar: the release holds one of them.
+        if (info["checker"], info["target"]) == ("tlc", "linux-x86_64"):
+            jar = {"jar": extract_jar(info, archive, base)}
     for f in directory.glob("*.json"):
         f.unlink()
     (directory / "index.json").write_text(
-        json.dumps({"release": tag, "artifacts": artifacts}, indent=2) + "\n"
+        json.dumps({"release": tag, "artifacts": artifacts} | jar, indent=2) + "\n"
     )
     (directory / "manifest.json").write_text(json.dumps(resolved, indent=2) + "\n")
     # Every archive, the source of the GPL checkers included.

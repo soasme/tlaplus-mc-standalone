@@ -451,7 +451,7 @@
     "license": "BSD-2-Clause",
     "toolchain": "llvm",
     "tag": "v*",
-    "version": "v1.3.1",
+    "version": "v1.4.2",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -490,7 +490,7 @@
       "violation": "Invariant BelowThree is violated"
     },
     "tag": "tla@*",
-    "version": "tla@0.0.24"
+    "version": "tla@0.0.25"
   },
   "tla-lean": {
     "name": "tla-lean",

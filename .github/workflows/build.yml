@@ -68,7 +68,7 @@ jobs:
         id: jre
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: "21"
           java-package: jre
       - if: matrix.toolchain == 'java'
@@ -76,7 +76,7 @@ jobs:
       - if: matrix.toolchain == 'java'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: "21"
       - if: matrix.checker == 'apalache'
         uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1
@@ -182,7 +182,11 @@ jobs:
         run: |
           day=$(date -u +%Y%m%d)
           tag=$day n=1
-          while gh release view "$tag" >/dev/null 2>&1; do tag=$day.$n n=$((n + 1)); done
+          # A deleted release's tag stays, and an immutable one cannot be used again.
+          while gh release view "$tag" >/dev/null 2>&1 ||
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; do
+            tag=$day.$n n=$((n + 1))
+          done
           python3 scripts/mc.py index "$tag" dist
           # A draft until every file is up, so that no one sees half a release.
           gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" \
