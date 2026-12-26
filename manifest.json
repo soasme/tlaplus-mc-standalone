@@ -427,7 +427,7 @@
     "license": "MIT",
     "toolchain": "graalvm",
     "tag": "v*",
-    "version": "v2026.12.16.021107",
+    "version": "v2026.12.24.195643",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
