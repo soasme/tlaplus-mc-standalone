@@ -130,6 +130,7 @@ The directory can be moved anywhere.
 | On a tag `v0.34.0` | `0.34.0` |
 | Three commits past it | `0.34.0-3-gabc1234` |
 | No tags | `20261223-gabc1234`, the commit date |
+| A commit before a tag that upstream moves | `1.8.0-pre+26dcc43` |
 
 Treat a version as an opaque string. Order releases by their date, not by the
 versions in them.

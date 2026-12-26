@@ -75,6 +75,17 @@ def tag_commit(refs: dict[str, str], tag: str) -> str | None:
     return refs.get(ref + "^{}", refs.get(ref))
 
 
+def moved(checker_id: str, tag: str, commit: str | None, pinned: str) -> str:
+    where = f"to {commit[:7]}" if commit else "away"
+    return f"{checker_id}: upstream moved the tag {tag} {where}, and the pin is {pinned[:7]}"
+
+
+def held_at(checker: dict, commit: str) -> bool:
+    """Whether commit is the one that a "held" version, such as "1.8.0-pre+26dcc43",
+    names after its "+"."""
+    return commit.startswith(checker["held"].partition("+")[2] or "-")
+
+
 def release_key(tag: str, checker: dict) -> tuple | None:
     """Orders the release tags of a checker. None for a tag that is not a release:
     another pattern, or a pre-release such as "v1.5.0rc1" unless "prereleases" is set."""
@@ -117,6 +128,8 @@ def outdated(only: list[str]) -> None:
     errors = []
     for checker_id in only or checkers:
         checker = checkers[checker_id]
+        if "held" in checker:  # a person moves this pin
+            continue
         try:
             tag, commit = latest(checker, remote_refs(checker["upstream"]))
         except (ValueError, subprocess.CalledProcessError) as error:
@@ -147,11 +160,11 @@ def verify(base: str | None, branch: str) -> None:
     """Checks that each pin that moved since base is the commit of its release tag,
     and that a bump/<checker> branch moves nothing else."""
     checkers = manifest()
-    old, moved = {}, list(checkers)
+    old, changed = {}, list(checkers)
     if base:
         base = git(ROOT, "merge-base", base, "HEAD")
         old = manifest(base)
-        moved = [c for c in checkers if pin(c, base) != pin(c) or old.get(c) != checkers[c]]
+        changed = [c for c in checkers if pin(c, base) != pin(c) or old.get(c) != checkers[c]]
     if branch.startswith("bump/"):
         checker_id = branch.removeprefix("bump/")
         if not base:
@@ -162,12 +175,15 @@ def verify(base: str | None, branch: str) -> None:
         ) != without_version(checkers, checker_id):
             raise SystemExit(f"{branch} may change only the pin and the version of {checker_id}")
     errors = []
-    for checker_id in moved:
+    for checker_id in changed:
         checker = checkers[checker_id]
-        if tag := checker.get("version"):
+        if "held" in checker:
+            if not held_at(checker, pin(checker_id)):
+                errors.append(f"{checker_id}: {checker['held']} is not the pin {pin(checker_id)}")
+        elif tag := checker.get("version"):
             commit = tag_commit(remote_refs(checker["upstream"]), tag)
             if commit != pin(checker_id):
-                errors.append(f"{checker_id}: {tag} is {commit}, the pin is {pin(checker_id)}")
+                errors.append(moved(checker_id, tag, commit, pin(checker_id)))
         elif base and pin(checker_id, base) != pin(checker_id):
             tag, _ = latest(checker, remote_refs(checker["upstream"]))
             if tag:
@@ -319,10 +335,15 @@ def sha256(path: Path) -> str:
 def build(checker_id: str, target: str) -> Path:
     checker = manifest()[checker_id]
     src = ROOT / "upstream" / checker_id
-    if tag := checker.get("version"):
+    head = git(src, "rev-parse", "HEAD")
+    if "held" in checker:
+        if not held_at(checker, head):
+            raise SystemExit(f"{checker_id}: the submodule is at {head}, not {checker['held']}")
+        pinned = checker["held"]
+    elif tag := checker.get("version"):
         released = git(src, "rev-parse", f"refs/tags/{tag}^{{commit}}")
-        if released != git(src, "rev-parse", "HEAD"):
-            raise SystemExit(f"{checker_id}: the submodule is not at {tag}, which is {released}")
+        if released != head:
+            raise SystemExit(moved(checker_id, tag, released, head))
         pinned = tag.removeprefix(checker["tag"].rstrip("*"))
     else:
         pinned = version(src, checker["tag"])

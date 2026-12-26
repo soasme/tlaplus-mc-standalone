@@ -80,7 +80,21 @@ def test_verify_pins(monkeypatch: pytest.MonkeyPatch) -> None:
     mc.verify(None, "")
     # The upstream moved the tag, or the pin was moved by hand.
     monkeypatch.setattr(mc, "remote_refs", lambda url: refs(v1="b"))
-    with pytest.raises(SystemExit, match="v1 is b"):
+    with pytest.raises(SystemExit, match="upstream moved the tag v1 to b, and the pin is a"):
+        mc.verify(None, "")
+
+
+def test_held_pin(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture) -> None:
+    """A held pin follows no tag: bump leaves it, and verify reads its commit."""
+    checkers = {"tlc": {"tag": "v*", "held": "1.8.0-pre+26dcc43", "upstream": "u"}}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: checkers)
+    monkeypatch.setattr(mc, "remote_refs", lambda url: pytest.fail("asked upstream"))
+    monkeypatch.setattr(mc, "pin", lambda checker_id, rev="HEAD": "26dcc43cbc")
+    mc.outdated([])
+    assert capsys.readouterr().out == ""
+    mc.verify(None, "")
+    monkeypatch.setattr(mc, "pin", lambda checker_id, rev="HEAD": "cc8aa015fe")
+    with pytest.raises(SystemExit, match="is not the pin cc8aa015fe"):
         mc.verify(None, "")
 
 

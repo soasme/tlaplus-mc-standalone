@@ -22,7 +22,7 @@
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
     },
-    "version": "v1.8.0"
+    "held": "1.8.0-pre+26dcc43"
   },
   "apalache": {
     "name": "Apalache",
