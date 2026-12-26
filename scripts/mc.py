@@ -427,6 +427,12 @@ def index(tag: str, directory: Path, repository: str) -> None:
         # Each target builds its own jar: the release holds one of them.
         if (info["checker"], info["target"]) == ("tlc", "linux-x86_64"):
             jar = {"jar": extract_jar(info, archive, base)}
+    # Other names of a version, after the real ones: a client takes the first match.
+    artifacts += [
+        a | {"version": alias, "alias_of": a["version"]}
+        for a in artifacts
+        for alias in static[a["checker"]].get("aliases", [])
+    ]
     for f in directory.glob("*.json"):
         f.unlink()
     (directory / "index.json").write_text(

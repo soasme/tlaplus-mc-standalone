@@ -210,6 +210,18 @@ def test_versions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert downloads == [("20260103", "versions.json")]
 
 
+def test_index_alias(tmp_path: Path) -> None:
+    """A bare 1.8.0 pin still finds TLC: the same archive, listed after its own name."""
+    version = mc.manifest()["tlc"]["held"]
+    info = {"checker": "tlc", "version": version, "target": "macos-arm64", "commit": "abc"}
+    (tmp_path / f"tlc-{version}-macos-arm64.json").write_text(json.dumps(info))
+    (tmp_path / f"tlc-{version}-macos-arm64.tar.gz").write_bytes(b"x")
+    mc.index("20260101", tmp_path, "o/r")
+    built, alias = json.loads((tmp_path / "index.json").read_text())["artifacts"]
+    assert alias == built | {"version": "1.8.0", "alias_of": version}
+    assert built["version"] == version
+
+
 def test_foreign_libraries(tmp_path: Path) -> None:
     script = tmp_path / "launcher"
     script.write_text("#!/bin/sh\n")

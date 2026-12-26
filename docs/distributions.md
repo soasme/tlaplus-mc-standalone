@@ -78,6 +78,17 @@ https://github.com/soasme/tlaplus-mc-standalone/releases/download/<release>/inde
 Each release starts from the previous `versions.json` and adds the releases that
 file does not list. It leaves out a release that was deleted.
 
+### Aliases
+
+An artifact with `alias_of` is another name for that version: the same `url` and
+`sha256`. It comes after the artifact it names, so take the first match when no
+version is asked for.
+
+`tlc` `1.8.0` is an alias of `1.8.0-pre+26dcc43`, so that a pin of `1.8.0` still
+installs. It tracks upstream's rolling `v1.8.0` tag: its bytes change when the
+held commit does. It goes away in a release made after a Manyan that reads
+`versions.json` is released.
+
 ## TLC's jar
 
 To run TLC on your own Java (11 or newer), take the plain jar. It is named after
