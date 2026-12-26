@@ -581,5 +581,27 @@
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
     }
+  },
+  "stla": {
+    "name": "sTLA+",
+    "upstream": "https://github.com/vjeux/stlaplus",
+    "license": "MIT",
+    "toolchain": "blood",
+    "tag": "v*",
+    "targets": [
+      "linux-x86_64"
+    ],
+    "run": [
+      "tlc",
+      "-metadir",
+      "{tmp}",
+      "-config",
+      "{config}",
+      "{module}"
+    ],
+    "smoke": {
+      "pass": "No error has been found",
+      "violation": "Invariant BelowThree is violated"
+    }
   }
 }
