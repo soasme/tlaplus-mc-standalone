@@ -176,7 +176,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.6.0",
+    "version": "v0.7.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
