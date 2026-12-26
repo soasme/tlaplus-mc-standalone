@@ -145,7 +145,7 @@ jobs:
           mkdir blood llvm
           tar -xzf blood-0.0.22-linux-x86_64.tar.gz -C blood
           zstd -dc --long=31 LLVM-23.1.8-Linux-X64.tar.zst | tar -x -C llvm --strip-components=1 \
-            --exclude='*.a' --exclude='*/include/*' --exclude='*/bin/flang*' --exclude='*/bin/mlir*' \
+            --exclude='*.a' --exclude='*/include/llvm' --exclude='*/include/llvm-c' --exclude='*/include/clang' --exclude='*/include/clang-c' --exclude='*/include/mlir' --exclude='*/include/mlir-c' --exclude='*/include/lld' --exclude='*/include/lldb' --exclude='*/include/flang' --exclude='*/include/polly' --exclude='*/bin/flang*' --exclude='*/bin/mlir*' \
             --exclude='*/bin/lldb*' --exclude='*/bin/f18*' --exclude='*/bin/bbc'
           rm -f ./*.tar.gz ./*.tar.zst
           echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
