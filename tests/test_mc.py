@@ -129,6 +129,73 @@ def test_index_jar(tmp_path: Path) -> None:
     assert (tmp_path / "tla2tools-a121004b223a-LICENSE").read_bytes() == b"MIT"
 
 
+def release_index(release: str, **sha256: str) -> dict:
+    """The index.json of a release with one tlc version, one artifact per target."""
+    artifacts = [
+        {"checker": "tlc", "version": "1.8.0", "target": t, "sha256": s} for t, s in sha256.items()
+    ]
+    return {"release": release, "artifacts": artifacts}
+
+
+def test_versions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Published in this order, which is not the order of the names. A release of
+    # TLC alone is never latest, and 20260103 rebuilds 1.8.0 with other bytes.
+    published = {
+        "20260102": release_index("20260102", linux="a", macos="b"),
+        "tlc-abc": release_index("tlc-abc", linux="c"),
+    }
+    files: dict[str, dict] = {}
+    downloads = []
+
+    def gh(*args: str) -> str:
+        if args[1] == "list":
+            latest = [t for t in published if not t.startswith("tlc")][-1]
+            return json.dumps(
+                [
+                    {"tagName": t, "publishedAt": str(n), "isLatest": t == latest}
+                    for n, t in reversed(list(enumerate(published)))
+                ]
+            )
+        if args[1] == "view":
+            return json.dumps({"assets": [{"name": name} for name in files]})
+        tag, name = args[2], args[4]
+        downloads.append((tag, name))
+        return json.dumps(published[tag] if name == "index.json" else files[name])
+
+    def release(index: dict) -> dict:
+        (tmp_path / "index.json").write_text(json.dumps(index))
+        mc.versions(tmp_path)
+        return json.loads((tmp_path / "versions.json").read_text())
+
+    monkeypatch.setattr(mc, "gh", gh)
+    # No release has a versions.json yet: every index.json is read.
+    first = release(release_index("20260103", linux="d", macos="b"))
+    assert first == {
+        "format": 1,
+        "release": "20260103",
+        "checkers": {
+            "tlc": {
+                "1.8.0": [
+                    {"release": "20260103", "sha256": {"linux": "d", "macos": "b"}},
+                    {"release": "tlc-abc", "sha256": {"linux": "c"}},
+                    {"release": "20260102", "sha256": {"linux": "a", "macos": "b"}},
+                ]
+            }
+        },
+    }
+    # The next one reads only the previous file, and drops a withdrawn release.
+    published = {"20260102": published["20260102"], "20260103": {}}
+    files["versions.json"] = first
+    downloads.clear()
+    second = release(release_index("20260104", linux="e"))
+    assert [b["release"] for b in second["checkers"]["tlc"]["1.8.0"]] == [
+        "20260104",
+        "20260103",
+        "20260102",
+    ]
+    assert downloads == [("20260103", "versions.json")]
+
+
 def test_foreign_libraries(tmp_path: Path) -> None:
     script = tmp_path / "launcher"
     script.write_text("#!/bin/sh\n")
