@@ -588,6 +588,7 @@
     "license": "MIT",
     "toolchain": "blood",
     "tag": "v*",
+    "version": "v0.1.0",
     "targets": [
       "linux-x86_64"
     ],

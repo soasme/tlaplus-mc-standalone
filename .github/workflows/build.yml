@@ -118,14 +118,14 @@ jobs:
         with:
           distribution: graalvm-community
           java-version: "25.0.2"
-      # Blood's compile of sTLA+ peaks above 19 GB, more than the 16 GB of a hosted runner. A
-      # swapfile on / absorbs the difference, once the preinstalled SDKs have made room.
+      # Blood's compile of sTLA+ needs about 40 GB by upstream's count, far more than the 16 GB of a hosted
+      # runner. A swapfile on / absorbs the difference, once the preinstalled SDKs have made room.
       - if: matrix.toolchain == 'blood'
         run: |
           sudo swapoff -a
           sudo rm -f /swapfile
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
-          sudo fallocate -l 20G /swapfile
+          sudo fallocate -l 28G /swapfile
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
