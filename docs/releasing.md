@@ -37,6 +37,7 @@ Releases are immutable: no asset or tag of a published release can change. To
 withdraw one, delete it with `gh release delete <tag>`, fix the cause, and
 publish again. Keep its git tag: GitHub refuses a new release under that name,
 and the workflow skips the tags that exist. `releases/latest` then points at the
-previous release until the new one is up.
+previous release until the new one is up. A `versions.json` that lists the deleted
+release keeps it until the next release.
 
 Anything pinned to a release, such as TLC's jar, breaks when it is deleted.

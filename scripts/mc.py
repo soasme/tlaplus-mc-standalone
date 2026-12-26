@@ -7,6 +7,7 @@ mc.py verify [--base REV] [--branch NAME]
 mc.py plan [--base REV] [--checkers "a b"] [--targets "t u"]
 mc.py build CHECKER TARGET
 mc.py index TAG DIR
+mc.py versions DIR
 mc.py table
 """
 
@@ -416,6 +417,70 @@ def index(tag: str, directory: Path, repository: str) -> None:
     (directory / "SHA256SUMS").write_text("".join(sums))
 
 
+def add_releases(previous: dict, indexes: list[dict], releases: list[str]) -> dict:
+    """versions.json: the builds of previous and of each index.json. releases names
+    those that exist, oldest first; the builds of any other release are dropped."""
+    found: dict = {}  # checker -> version -> release -> target -> sha256
+
+    def builds(checker: str, version: str) -> dict:
+        return found.setdefault(checker, {}).setdefault(version, {})
+
+    for checker, versions in previous.get("checkers", {}).items():
+        for version, entries in versions.items():
+            for entry in entries:
+                if entry["release"] in releases:
+                    builds(checker, version)[entry["release"]] = entry["sha256"]
+    for index in indexes:
+        for a in index["artifacts"]:
+            release = builds(a["checker"], a["version"]).setdefault(index["release"], {})
+            release[a["target"]] = a["sha256"]
+    checkers = {
+        checker: {
+            version: [
+                {"release": r, "sha256": by_release[r]}
+                for r in sorted(by_release, key=releases.index, reverse=True)
+            ]
+            for version, by_release in sorted(versions.items())
+        }
+        for checker, versions in sorted(found.items())
+    }
+    return {"format": 1, "release": releases[-1], "checkers": checkers}
+
+
+def gh(*args: str) -> str:
+    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
+
+
+def asset(tag: str, name: str) -> dict:
+    return json.loads(gh("release", "download", tag, "--pattern", name, "--output", "-"))
+
+
+def versions(directory: Path) -> None:
+    """Writes versions.json beside the index.json of a release about to be published:
+    the latest release's versions.json, plus every release that it does not list."""
+    new = json.loads((directory / "index.json").read_text())
+    fields = "tagName,publishedAt,isLatest"
+    listed = json.loads(
+        gh("release", "list", "--exclude-drafts", "--limit", "10000", "--json", fields)
+    )
+    tags = [r["tagName"] for r in sorted(listed, key=lambda r: r["publishedAt"])]
+    previous = {}
+    for r in listed:
+        if r["isLatest"]:
+            assets = json.loads(gh("release", "view", r["tagName"], "--json", "assets"))["assets"]
+            if any(a["name"] == "versions.json" for a in assets):
+                previous = asset(r["tagName"], "versions.json")
+    known = {
+        entry["release"]
+        for checker in previous.get("checkers", {}).values()
+        for entries in checker.values()
+        for entry in entries
+    }
+    indexes = [asset(tag, "index.json") for tag in tags if tag not in known]
+    result = add_releases(previous, [*indexes, new], [*tags, new["release"]])
+    (directory / "versions.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
 TABLE_START, TABLE_END = "<!-- checkers -->\n", "<!-- /checkers -->\n"
 
 
@@ -456,6 +521,8 @@ def main() -> None:
     p = commands.add_parser("index")
     p.add_argument("tag")
     p.add_argument("directory", type=Path)
+    p = commands.add_parser("versions")
+    p.add_argument("directory", type=Path)
     commands.add_parser("table", help="rewrite the table of docs/checkers.md")
     args = parser.parse_args()
     if args.command == "outdated":
@@ -468,6 +535,8 @@ def main() -> None:
         print(json.dumps(plan(args.base, args.checkers, args.targets)))
     elif args.command == "build":
         print(build(args.checker, args.target))
+    elif args.command == "versions":
+        versions(args.directory)
     elif args.command == "table":
         page = ROOT / "docs" / "checkers.md"
         page.write_text(table(page.read_text()))

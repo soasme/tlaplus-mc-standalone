@@ -9,6 +9,7 @@ A release holds:
 
 - one `<checker>-<version>-<target>.tar.gz` for each checker and target
 - `index.json`, the list of those archives
+- `versions.json`, the releases that hold each version
 - `manifest.json`, the version and license of each checker
 - `SHA256SUMS`
 - the source of each GPL checker
@@ -41,6 +42,41 @@ https://github.com/soasme/tlaplus-mc-standalone/releases/latest/download/index.j
 
 To install a checker, find the artifact with its id and your target, download
 `url`, and compare the SHA-256 with `sha256`.
+
+## versions.json
+
+`index.json` holds one version of each checker. `versions.json` holds every version
+of every release up to its own, to find one that has left the latest index:
+
+```
+https://github.com/soasme/tlaplus-mc-standalone/releases/latest/download/versions.json
+```
+
+```json
+{
+  "format": 1,
+  "release": "20261228",
+  "checkers": {
+    "tlc": {
+      "1.8.0": [
+        {"release": "20261228", "sha256": {"linux-x86_64": "...", "macos-arm64": "..."}}
+      ]
+    }
+  }
+}
+```
+
+A version has a list of releases, newest first: a later release can rebuild it with
+other bytes. To install a pinned version, take the release whose `sha256` matches the
+pin, or the newest one for your target, and find the artifact in that release's
+`index.json`:
+
+```
+https://github.com/soasme/tlaplus-mc-standalone/releases/download/<release>/index.json
+```
+
+Each release starts from the previous `versions.json` and adds the releases that
+file does not list. It leaves out a release that was deleted.
 
 ## TLC's jar
 
