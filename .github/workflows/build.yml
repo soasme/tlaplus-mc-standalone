@@ -74,7 +74,7 @@ jobs:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.checker }} ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 90
+    timeout-minutes: ${{ matrix.toolchain == 'blood' && 120 || 90 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -118,6 +118,17 @@ jobs:
         with:
           distribution: graalvm-community
           java-version: "25.0.2"
+      # Blood's compile of sTLA+ peaks above 19 GB, more than the 16 GB of a hosted runner. A
+      # swapfile on / absorbs the difference, once the preinstalled SDKs have made room.
+      - if: matrix.toolchain == 'blood'
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+          sudo fallocate -l 20G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -g
+          df -h /
       # Blood and LLVM, from their own releases, each checked against its SHA-256. LLVM's
       # archive holds 12 GB; the build needs only clang, LLD and their libraries.
       - if: matrix.toolchain == 'blood'
