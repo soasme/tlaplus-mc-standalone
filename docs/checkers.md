@@ -78,5 +78,5 @@ of a checker, such as Manyan's `-jit`, is not a separate entry.
 x86-64 with the GNU C library and nothing else. It is one native program with no JVM.
 Its build runs `blood build` with Blood 0.0.22 and LLVM 23.1.8, and leaves out
 `-Dstla.compile`, the compiler for specifications that the upstream calls
-experimental and says may miss states. The upstream has no release tag, so its pin
-follows the default branch.
+experimental and says may miss states. Its pin follows the upstream's `v*` release
+tags, and the build is at v1.0.0.
