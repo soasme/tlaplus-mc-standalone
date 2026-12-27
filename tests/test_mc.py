@@ -80,7 +80,21 @@ def test_verify_pins(monkeypatch: pytest.MonkeyPatch) -> None:
     mc.verify(None, "")
     # The upstream moved the tag, or the pin was moved by hand.
     monkeypatch.setattr(mc, "remote_refs", lambda url: refs(v1="b"))
-    with pytest.raises(SystemExit, match="v1 is b"):
+    with pytest.raises(SystemExit, match="upstream moved the tag v1 to b, and the pin is a"):
+        mc.verify(None, "")
+
+
+def test_held_pin(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture) -> None:
+    """A held pin follows no tag: bump leaves it, and verify reads its commit."""
+    checkers = {"tlc": {"tag": "v*", "held": "1.8.0-pre+26dcc43", "upstream": "u"}}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: checkers)
+    monkeypatch.setattr(mc, "remote_refs", lambda url: pytest.fail("asked upstream"))
+    monkeypatch.setattr(mc, "pin", lambda checker_id, rev="HEAD": "26dcc43cbc")
+    mc.outdated([])
+    assert capsys.readouterr().out == ""
+    mc.verify(None, "")
+    monkeypatch.setattr(mc, "pin", lambda checker_id, rev="HEAD": "cc8aa015fe")
+    with pytest.raises(SystemExit, match="is not the pin cc8aa015fe"):
         mc.verify(None, "")
 
 
@@ -194,6 +208,18 @@ def test_versions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         "20260102",
     ]
     assert downloads == [("20260103", "versions.json")]
+
+
+def test_index_alias(tmp_path: Path) -> None:
+    """A bare 1.8.0 pin still finds TLC: the same archive, listed after its own name."""
+    version = mc.manifest()["tlc"]["held"]
+    info = {"checker": "tlc", "version": version, "target": "macos-arm64", "commit": "abc"}
+    (tmp_path / f"tlc-{version}-macos-arm64.json").write_text(json.dumps(info))
+    (tmp_path / f"tlc-{version}-macos-arm64.tar.gz").write_bytes(b"x")
+    mc.index("20260101", tmp_path, "o/r")
+    built, alias = json.loads((tmp_path / "index.json").read_text())["artifacts"]
+    assert alias == built | {"version": "1.8.0", "alias_of": version}
+    assert built["version"] == version
 
 
 def test_foreign_libraries(tmp_path: Path) -> None:

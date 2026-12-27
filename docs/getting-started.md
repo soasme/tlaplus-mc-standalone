@@ -140,7 +140,7 @@ what else each checker supports. Manyan translates its options for TLC, tlc-rs,
 | `manyan -backend-pin NAME[@VERSION]` | records a version for the project |
 | `manyan -backend-remove NAME[@VERSION]` | deletes a version, or all versions of the checker |
 
-To run one version without a pin, write `manyan -backend tlc@1.8.0 Counter.tla`.
+To run one version without a pin, write `manyan -backend tlc@VERSION Counter.tla`.
 
 Pin the checker so that everyone on the project runs the same version:
 

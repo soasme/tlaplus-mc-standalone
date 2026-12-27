@@ -56,6 +56,7 @@ A `manifest.json` entry has these fields.
 | `toolchain` | What the workflow installs: `java`, `rust`, `go`, `node`, `graalvm` or another |
 | `tag` | The glob of release tags, such as `v*` |
 | `version` | The release tag the submodule is pinned at. Absent for an upstream with no release tag |
+| `held` | In place of `version`, the version of a pin that `bump` leaves alone: it ends with `+` and the commit |
 | `prereleases` | `true` to also pin tags such as `v1.0.0-rc1` |
 | `targets` | The targets to build |
 | `run` | Arguments that check a spec, with `{module}`, `{config}` and `{tmp}` |
@@ -74,6 +75,9 @@ pin.
   upstream moved counts as a new release.
 - `moon-tla` and `tlac` have no tags. Their pins follow the upstream's default
   branch and have no `version`.
+- A checker with `held` instead of `version` is never bumped: a person moves its
+  pin. `held` is the archive's version and ends with `+` and the pinned commit.
+  `tlc` is held, because upstream moves its `v1.8.0` tag with each build.
 
 For each pin to move, the workflow pushes `bump/<checker>`, opens the pull request
 `Bump <checker> to <version>`, and turns on auto-merge. The pull request merges
