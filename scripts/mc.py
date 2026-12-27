@@ -33,9 +33,10 @@ RUNNERS = {
 }
 # A change under one of these rebuilds only that checker; under any other, all of them.
 PER_CHECKER = re.compile(r"^(?:upstream/([^/]+)|recipes/([^/]+)\.sh)$")
-# A change to these rebuilds nothing: no archive depends on them.
+# A change to these rebuilds nothing: no archive depends on them. A submodule change also
+# shows as its own upstream/<id> path, which selects that checker.
 NO_BUILD = re.compile(
-    r"\.md$|^tests/|^(LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
+    r"\.md$|^tests/|^(LICENSE|\.gitmodules|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
     r"|^\.github/(dependabot\.yml|workflows/(check|bump)\.yml)$"
 )
 

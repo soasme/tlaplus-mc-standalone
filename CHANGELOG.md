@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Build at most 8 jobs at once, and drop the push run of a commit that a release builds too, so that a release does not hold every hosted runner.
+- Plan: a change to `.gitmodules` alone no longer rebuilds every checker.
 - Name TLC `1.8.0-pre+26dcc43` and build that commit, because upstream moves its `v1.8.0` tag. `1.8.0` stays as an alias.
 - Publish `versions.json`, which lists the releases that hold each version of each checker.
 - Move each checker to its newest upstream release automatically, once its build passes.
