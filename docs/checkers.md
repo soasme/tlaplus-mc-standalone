@@ -13,6 +13,7 @@
 | [Manyan](https://github.com/soasme/manyan) | `manyan` | MIT | yes | yes | yes | yes |
 | [moon-tla](https://github.com/Sam-Hui-dot/moon-tla) | `moon-tla` | Apache-2.0 | yes | yes | yes | no |
 | [Statehound](https://github.com/allthingssecurity/statehound) | `statehound` | Apache-2.0 AND MIT | yes | yes | yes | yes |
+| [sTLA+](https://github.com/vjeux/stlaplus) | `stla` | MIT | yes | no | no | no |
 | [TLA++](https://github.com/zoratu/tlaplusplus) | `tlaplusplus` | GPL-3.0 | yes | yes | yes | yes |
 | [tla-lean](https://github.com/alok/tla-lean) | `tla-lean` | Apache-2.0 | yes | yes | yes | yes |
 | [tla-mc](https://github.com/ddalton/tla-mc) | `tla-mc` | MIT | yes | yes | yes | yes |
@@ -72,3 +73,10 @@ The Java checkers and `tla-ts` carry their own runtime. These need more:
 The list of candidates is the union of the checkers in
 [TLA+ Arena](https://github.com/soasme/tlaplus-leaderboard) and tlabench. A mode
 of a checker, such as Manyan's `-jit`, is not a separate entry.
+
+`stla` (sTLA+) has only a `linux-x86_64` build: its README supports Linux on
+x86-64 with the GNU C library and nothing else. It is one native program with no JVM.
+Its build runs `blood build` with Blood 0.0.22 and LLVM 23.1.8, and leaves out
+`-Dstla.compile`, the compiler for specifications that the upstream calls
+experimental and says may miss states. Its pin follows the upstream's `v*` release
+tags, and the build is at v1.0.0.

@@ -6,6 +6,7 @@
 - Plan: a change to `.gitmodules` alone no longer rebuilds every checker.
 - Name TLC `1.8.0-pre+26dcc43` and build that commit, because upstream moves its `v1.8.0` tag. `1.8.0` stays as an alias.
 - Publish `versions.json`, which lists the releases that hold each version of each checker.
+- Add sTLA+ (`stla`), TLC ported from Java to Blood as one native program, for Linux x86-64.
 - Move each checker to its newest upstream release automatically, once its build passes.
 - Publish TLC's `tla2tools.jar` in each release that builds TLC, named after its commit.
 - The Java checkers carry an Azul Zulu runtime in place of Temurin's.
