@@ -27,7 +27,10 @@ gh workflow run build.yml -f checkers=irontla -f targets=linux-x86_64
 1. Takes the version from `version` in `manifest.json`, and fails if the
    submodule is not at that tag's commit. With no `version`, it derives one from
    the commit.
-2. Runs `recipes/<checker>.sh`.
+2. For a target under `download`, fetches that upstream release file and checks
+   its SHA-256. With `program`, it copies that program and the license files
+   beside it. Otherwise it runs `recipes/<checker>.sh`, which packs the file in
+   `$DOWNLOAD` or builds the source.
 3. Copies the upstream license files, and for Rust those of the linked crates.
 4. Writes `checker.json` and packs the archive.
 5. Unpacks the archive elsewhere, with no `JAVA_HOME` and a bare `PATH`.
@@ -39,8 +42,9 @@ gh workflow run build.yml -f checkers=irontla -f targets=linux-x86_64
 1. Check that its license allows redistribution.
 2. Add the upstream as a submodule:
    `git submodule add <url> upstream/<checker>`.
-3. Write `recipes/<checker>.sh`. It builds `$SRC` and writes the program to
-   `$PKG/bin/<checker>`. It also gets `$TARGET` and `$VERSION`.
+3. If the upstream publishes release files, list them under `download`. For a
+   target without one, write `recipes/<checker>.sh`. It builds `$SRC` and writes
+   the program to `$PKG/bin/<checker>`. It also gets `$TARGET` and `$VERSION`.
 4. Add an entry to `manifest.json`. If the upstream tags releases, pin the commit
    of the newest release tag and record the tag as `version`.
 5. Run `uv run scripts/mc.py table`.
@@ -58,15 +62,27 @@ A `manifest.json` entry has these fields.
 | `version` | The release tag the submodule is pinned at. Absent for an upstream with no release tag |
 | `held` | In place of `version`, the version of a pin that `bump` leaves alone: it ends with `+` and the commit |
 | `prereleases` | `true` to also pin tags such as `v1.0.0-rc1` |
-| `targets` | The targets to build |
+| `targets` | The targets to publish |
+| `download` | By target, the upstream release file to fetch instead of building: `url`, with `{tag}` and `{version}` for the pin, `sha256`, and `program` ([below](#upstream-release-files)) |
 | `run` | Arguments that check a spec, with `{module}`, `{config}` and `{tmp}` |
 | `smoke` | A pattern the output must match, for `pass` and for `violation` |
+
+## Upstream release files
+
+A target under `download` is not built. `program` is the path of the program in
+the file, under the file's one directory if it has one, or `.` when the file is
+the program. Without `program`, the recipe unpacks `$DOWNLOAD`.
+
+A Linux program from upstream may need glibc 2.34 at most, as the built ones do.
+The build fails on a newer one: remove that target from `download`, and write a
+recipe that builds it.
 
 ## Upstream updates
 
 The `bump` workflow runs each day at 01:17 UTC. For each checker it lists the
 upstream's tags with `git ls-remote`, and compares the newest release tag with the
-pin.
+pin. A new tag waits until every release file under `download` exists. The bump
+then writes the SHA-256 of each.
 
 - A release tag matches the `tag` glob and ends in dotted numbers. A suffix such
   as `rc1` makes it a pre-release, which is skipped unless `prereleases` is set.
@@ -84,7 +100,7 @@ For each pin to move, the workflow pushes `bump/<checker>`, opens the pull reque
 when both required checks pass:
 
 - `check`, which also fails if a moved pin is not the commit of its `version`, or
-  if the branch changes anything but that pin and `version`.
+  if the branch changes anything but that pin, `version` and the SHA-256s.
 - `built`, which passes when the checker built and passed its smoke test on every
   target it lists.
 

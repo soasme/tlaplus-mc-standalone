@@ -1,8 +1,6 @@
-# The npm package as upstream packs it, with a Node.js runtime beside it.
-work=$(mktemp -d)
-(cd "$SRC" && pnpm install --frozen-lockfile && pnpm run build && cd packages/tla-ts && pnpm pack --pack-destination "$work")
+# The npm package that upstream publishes, with a Node.js runtime beside it.
 mkdir -p "$PKG/lib" "$PKG/node/bin" "$PKG/licenses/node"
-npm install --prefix "$PKG/lib" --omit=dev "$work"/*.tgz
+npm install --prefix "$PKG/lib" --omit=dev "$DOWNLOAD"
 node=$(dirname "$(node -p process.execPath)")
 cp -L "$node/node" "$PKG/node/bin/node"
 cp "$node/../LICENSE" "$PKG/licenses/node/"

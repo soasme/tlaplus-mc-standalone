@@ -1,7 +1,6 @@
-# Apalache's distribution, with a Java runtime beside it.
-(cd "$SRC" && make dist)
+# Apalache's release, with a Java runtime beside it.
 mkdir -p "$PKG/lib/apalache"
-tar -xzf "$SRC"/target/universal/apalache-*.tgz -C "$PKG/lib/apalache" --strip-components=1
+tar -xzf "$DOWNLOAD" -C "$PKG/lib/apalache" --strip-components=1
 cp -RL "$JRE" "$PKG/jre"
 cat > "$PKG/bin/apalache" <<'SH'
 #!/bin/sh
