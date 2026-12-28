@@ -23,7 +23,9 @@
       "violation": "Invariant BelowThree is violated"
     },
     "held": "1.8.0-pre+26dcc43",
-    "aliases": ["1.8.0"]
+    "aliases": [
+      "1.8.0"
+    ]
   },
   "apalache": {
     "name": "Apalache",
@@ -55,7 +57,7 @@
     "license": "MIT",
     "toolchain": "c",
     "tag": "v*",
-    "version": "v0.36.7",
+    "version": "v0.37.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
