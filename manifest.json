@@ -590,7 +590,7 @@
     "license": "MIT",
     "toolchain": "blood",
     "tag": "v*",
-    "version": "v1.0.0",
+    "version": "v1.7.0",
     "targets": [
       "linux-x86_64"
     ],
