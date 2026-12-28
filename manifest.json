@@ -493,7 +493,7 @@
       "violation": "Invariant BelowThree is violated"
     },
     "tag": "tla@*",
-    "version": "tla@0.0.29"
+    "version": "tla@0.0.33"
   },
   "tla-lean": {
     "name": "tla-lean",
