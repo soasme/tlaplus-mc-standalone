@@ -103,7 +103,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.3.3",
+    "version": "v0.4.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
