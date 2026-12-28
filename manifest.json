@@ -179,7 +179,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.8.1",
+    "version": "v0.8.2",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
