@@ -1,0 +1,54 @@
+# Adds new releases and new upstream files to registry.json, through a pull
+# request, and downloads every upstream file again once a week.
+name: registry
+
+on:
+  schedule:
+    - cron: "47 5 * * *" # daily, after the bumps of 01:17 UTC
+    - cron: "23 4 * * 3" # Wednesdays: verify
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registry
+
+jobs:
+  verify:
+    if: github.event.schedule == '23 4 * * 3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/registry.py verify
+
+  update:
+    if: github.ref == 'refs/heads/main' && github.event.schedule != '23 4 * * 3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: write # to start the checks: GITHUB_TOKEN's pull requests do not
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/registry.py update
+          [[ $(git status --porcelain registry.json) ]] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          title="Add new builds to the registry"
+          git switch -q -C registry/update
+          git commit -q -m "$title" registry.json
+          git push -q --force origin registry/update
+          if [[ ! $(gh pr list --head registry/update --json number --jq '.[]') ]]; then
+            gh pr create --head registry/update --title "$title" --body "$title."
+          fi
+          gh pr merge registry/update --auto --squash
+          gh workflow run check.yml --ref registry/update
+          gh workflow run build.yml --ref registry/update

@@ -646,15 +646,18 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-linux-amd64.tar.gz",
-        "sha256": "cc9742e82507ffb9888e17927a76fa0afa310e7788d33d6fc75620fbb857096f"
+        "sha256": "cc9742e82507ffb9888e17927a76fa0afa310e7788d33d6fc75620fbb857096f",
+        "upstream_program": "tlc"
       },
       "linux-arm64": {
         "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-linux-arm64.tar.gz",
-        "sha256": "1404e1d74405a377cd1e153aa11418e123f6d0daa08915e22f3a7a9774cd8b01"
+        "sha256": "1404e1d74405a377cd1e153aa11418e123f6d0daa08915e22f3a7a9774cd8b01",
+        "upstream_program": "tlc"
       },
       "macos-arm64": {
         "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-macos-arm64.tar.gz",
-        "sha256": "136f35efac629e967f9fade0c9072995764d8711a29a40adea8024263cf11310"
+        "sha256": "136f35efac629e967f9fade0c9072995764d8711a29a40adea8024263cf11310",
+        "upstream_program": "tlc"
       }
     }
   },
@@ -837,7 +840,8 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/vjeux/stlaplus/releases/download/{tag}/stla-linux-x86_64.tar.gz",
-        "sha256": "2dcb4021370d2314091ef4af1bf0178855be473bf6b29f7f45ee41adf1813b6f"
+        "sha256": "2dcb4021370d2314091ef4af1bf0178855be473bf6b29f7f45ee41adf1813b6f",
+        "upstream_program": "stla"
       }
     }
   }

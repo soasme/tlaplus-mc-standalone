@@ -69,7 +69,8 @@ A `manifest.json` entry has these fields.
 
 ## Upstream release files
 
-A target under `download` is not built. `program` is the path of the program in
+A target under `download` is not built. `upstream_program` names the program of a
+file whose recipe only adds to it, so that `registry.json` can point at the file. `program` is the path of the program in
 the file, under the file's one directory if it has one, or `.` when the file is
 the program. Without `program`, the recipe unpacks `$DOWNLOAD`.
 

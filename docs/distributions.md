@@ -10,6 +10,7 @@ A release holds:
 - one `<checker>-<version>-<target>.tar.gz` for each checker and target
 - `index.json`, the list of those archives
 - `versions.json`, the releases that hold each version
+- `registry.json`, every build of every checker ([below](#registryjson))
 - `manifest.json`, the version and license of each checker
 - `SHA256SUMS`
 - the source of each GPL checker
@@ -88,6 +89,38 @@ version is asked for.
 installs. It tracks upstream's rolling `v1.8.0` tag: its bytes change when the
 held commit does. It goes away in a release made after a Manyan that reads
 `versions.json` is released.
+
+## registry.json
+
+Every build of every checker, at a URL that serves it: one of our release assets,
+or an upstream's own release file. It only grows: a listed build is never changed
+or removed. The repository holds it, and each release has a copy.
+
+```json
+{
+  "format": 1,
+  "artifacts": [
+    {
+      "checker": "manyan",
+      "version": "0.38.0",
+      "target": "linux-x86_64",
+      "commit": "...",
+      "url": "https://github.com/soasme/manyan/releases/download/v0.38.0/...",
+      "sha256": "...",
+      "format": "tar.gz",
+      "path": "manyan-0.38.0-linux-x86_64/manyan",
+      "run": ["..."]
+    }
+  ]
+}
+```
+
+`format` is `tar.gz`, or `binary` when the file is the program. `path` is the
+program in the archive, and is empty for a `binary`. `run` is its arguments. A
+version can have more than one build for a target: the last one is the newest.
+
+An upstream file is listed only when its program runs as it is. It comes with
+what the upstream ships, so it may lack the `licenses/` of our own archive.
 
 ## TLC's jar
 
