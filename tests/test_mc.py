@@ -102,7 +102,12 @@ def test_held_pin(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 
 def test_manifest() -> None:
     for checker_id, checker in mc.manifest().items():
-        assert (mc.ROOT / "recipes" / f"{checker_id}.sh").is_file()
+        downloads = checker.get("download", {})
+        assert set(downloads) <= set(checker["targets"])
+        assert all(len(d["sha256"]) == 64 for d in downloads.values())
+        # A recipe builds or packs every target that names no program to take.
+        needs_recipe = any("program" not in downloads.get(t, {}) for t in checker["targets"])
+        assert (mc.ROOT / "recipes" / f"{checker_id}.sh").is_file() == needs_recipe, checker_id
         assert set(checker["targets"]) <= set(mc.RUNNERS)
         assert set(checker["smoke"]) == {"pass", "violation"}
     gitmodules = (mc.ROOT / ".gitmodules").read_text()
@@ -237,3 +242,82 @@ def test_foreign_libraries(tmp_path: Path) -> None:
 def test_checker_table_is_current() -> None:
     page = (mc.ROOT / "docs" / "checkers.md").read_text()
     assert mc.table(page) == page, "run: uv run scripts/mc.py table"
+
+
+def test_release_urls() -> None:
+    url = "https://x/{tag}/tool-{version}.tar.gz"
+    checker = {"tag": "v*", "download": {"linux-x86_64": {"url": url, "sha256": "a"}}}
+    assert mc.release_urls(checker, "v1.2") == {"linux-x86_64": "https://x/v1.2/tool-1.2.tar.gz"}
+    assert mc.release_urls({"tag": "v*"}, "v1.2") == {}
+
+
+def test_take_program(tmp_path: Path) -> None:
+    release = tmp_path / "release.tar.gz"
+    with tarfile.open(release, "w:gz") as tar:
+        for name in ("tool-1.2/tool", "tool-1.2/LICENSE", "tool-1.2/README.md"):
+            member = tarfile.TarInfo(name)
+            member.size = len(name)
+            tar.addfile(member, io.BytesIO(name.encode()))
+    pkg = tmp_path / "pkg"
+    (pkg / "bin").mkdir(parents=True)
+    mc.take_program(release, "tool", pkg, "checker")
+    assert (pkg / "bin" / "checker").read_text() == "tool-1.2/tool"
+    assert [f.name for f in (pkg / "licenses" / "upstream").iterdir()] == ["LICENSE"]
+    # A release file can be the program itself.
+    mc.take_program(release, ".", pkg, "raw")
+    assert (pkg / "bin" / "raw").read_bytes() == release.read_bytes()
+
+
+def test_newer_glibc(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    program = tmp_path / "program"
+    program.write_bytes(b"\x7fELF")
+    dump = "  0x0 0x00 05 GLIBC_2.2.5\n  0x0 0x00 04 GLIBC_2.34\n"
+    monkeypatch.setattr(subprocess, "check_output", lambda *a, **k: dump)
+    assert mc.newer_glibc(program) == ""
+    dump += "  0x0 0x00 03 GLIBC_2.39\n"
+    assert mc.newer_glibc(program) == "2.39"
+
+
+def test_outdated_waits_for_files(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+) -> None:
+    """A tag without its release files is an error, and the other checkers still move."""
+    fetched = {"download": {"linux-x86_64": {"url": "https://x/{tag}", "sha256": "a"}}}
+    checker = {"tag": "v*", "version": "v1", "upstream": "u"}
+    checkers = {"early": checker | fetched, "built": checker}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: checkers)
+    monkeypatch.setattr(mc, "pin", lambda checker_id, rev="HEAD": "a")
+    monkeypatch.setattr(mc, "remote_refs", lambda url: refs(v1="a", v2="b"))
+
+    def curl(*args: str) -> None:
+        raise subprocess.CalledProcessError(22, "curl")
+
+    monkeypatch.setattr(mc, "curl", curl)
+    with pytest.raises(SystemExit, match="early: v2 has no https://x/v2 yet"):
+        mc.outdated([])
+    assert capsys.readouterr().out == "built b v2\n"
+
+
+def test_bump_may_change_hashes() -> None:
+    old = {"tlx": {"version": "v1", "download": {"l": {"url": "u", "sha256": "a"}}}}
+    new = {"tlx": {"version": "v2", "download": {"l": {"url": "u", "sha256": "b"}}}}
+    assert mc.without_version(old, "tlx") == mc.without_version(new, "tlx")
+    new["tlx"]["download"]["l"]["url"] = "elsewhere"
+    assert mc.without_version(old, "tlx") != mc.without_version(new, "tlx")
+
+
+def test_crate_licenses_lock_only_a_committed_lock_file(tmp_path, monkeypatch):
+    commands = []
+
+    def check_output(command, **kwargs):
+        commands.append(command)
+        if command[0] == "rustc":
+            return "host: x86_64-unknown-linux-gnu\n"
+        return json.dumps({"resolve": {"nodes": []}, "packages": []})
+
+    monkeypatch.setattr(mc.subprocess, "check_output", check_output)
+    mc.copy_crate_licenses(tmp_path, tmp_path / "licenses")
+    assert "--locked" not in commands[-1]
+    (tmp_path / "Cargo.lock").touch()
+    mc.copy_crate_licenses(tmp_path, tmp_path / "licenses")
+    assert "--locked" in commands[-1]

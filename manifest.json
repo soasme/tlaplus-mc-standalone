@@ -49,6 +49,24 @@
     "smoke": {
       "pass": "Checker reports no error",
       "violation": "Checker has found an error"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/apalache-mc/apalache/releases/download/{tag}/apalache-{version}.tgz",
+        "sha256": "a756e96af249bf33cd7629667a49472cb26ac8227c48583da139b414834d59df"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/apalache-mc/apalache/releases/download/{tag}/apalache-{version}.tgz",
+        "sha256": "a756e96af249bf33cd7629667a49472cb26ac8227c48583da139b414834d59df"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/apalache-mc/apalache/releases/download/{tag}/apalache-{version}.tgz",
+        "sha256": "a756e96af249bf33cd7629667a49472cb26ac8227c48583da139b414834d59df"
+      },
+      "macos-x86_64": {
+        "url": "https://github.com/apalache-mc/apalache/releases/download/{tag}/apalache-{version}.tgz",
+        "sha256": "a756e96af249bf33cd7629667a49472cb26ac8227c48583da139b414834d59df"
+      }
     }
   },
   "manyan": {
@@ -72,6 +90,28 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/soasme/manyan/releases/download/{tag}/manyan-{version}-linux-x86_64.tar.gz",
+        "sha256": "2837eff1f726e67b0e7528fb249bb409ccc09bbb29ad5f3447c7855efbd76878",
+        "program": "manyan"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/soasme/manyan/releases/download/{tag}/manyan-{version}-linux-arm64.tar.gz",
+        "sha256": "f5c158e2ae90133591855e3586fd5068c6a1f9f89f504ad33b7e3b507b7d0a65",
+        "program": "manyan"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/soasme/manyan/releases/download/{tag}/manyan-{version}-macos-arm64.tar.gz",
+        "sha256": "ea58971e19736c536570b92af2f7f2e2b0888f1ad33425c229a70fcb7fde98f2",
+        "program": "manyan"
+      },
+      "macos-x86_64": {
+        "url": "https://github.com/soasme/manyan/releases/download/{tag}/manyan-{version}-macos-x86_64.tar.gz",
+        "sha256": "55f68c463b8268cb7f5ce2df9dc0ac6fbb347ab461b71a6d007a593c737a6d6c",
+        "program": "manyan"
+      }
     }
   },
   "everystate": {
@@ -95,6 +135,28 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/mattzcarey/everystate/releases/download/{tag}/everystate-linux-x64.tar.gz",
+        "sha256": "ea859928a337615de7eb28498c0788bdbe705238134728af9c25c62d435dcb6e",
+        "program": "everystate"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/mattzcarey/everystate/releases/download/{tag}/everystate-linux-arm64.tar.gz",
+        "sha256": "0cedff4c1bf5a1e8aa1476937c176260637018f1984640fbf2c4fedb18041869",
+        "program": "everystate"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/mattzcarey/everystate/releases/download/{tag}/everystate-darwin-arm64.tar.gz",
+        "sha256": "add05a1632a573fd7b93a1b1e070fc1b9599831146fa3ee2b0ab0a573329d9ff",
+        "program": "everystate"
+      },
+      "macos-x86_64": {
+        "url": "https://github.com/mattzcarey/everystate/releases/download/{tag}/everystate-darwin-x64.tar.gz",
+        "sha256": "856fbb62f983933bd91bedbd42a7e4933b9a8f111352f7fd96e7609579d80981",
+        "program": "everystate"
+      }
     }
   },
   "tlx": {
@@ -122,6 +184,13 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "macos-arm64": {
+        "url": "https://github.com/tlaplus-x/tlx/releases/download/{tag}/tlx-aarch64-apple-darwin-{tag}.tar.gz",
+        "sha256": "99032b7daf8165cc19ec6a231c7fa208b3ff05710426ec6b525232826e5b39f8",
+        "program": "tlx"
+      }
     }
   },
   "tla-rs": {
@@ -145,6 +214,18 @@
     "smoke": {
       "pass": "Model checking complete. No errors found",
       "violation": "Invariant .*violated"
+    },
+    "download": {
+      "macos-arm64": {
+        "url": "https://github.com/fabracht/tla-rs/releases/download/{tag}/tla-macos-arm64",
+        "sha256": "e82b7d47af95027ae0a131c13dfbc38fc551a37075f86b6ec50378440d99ed92",
+        "program": "."
+      },
+      "macos-x86_64": {
+        "url": "https://github.com/fabracht/tla-rs/releases/download/{tag}/tla-macos-amd64",
+        "sha256": "da766fdbe3de2ef990af4bd988bf8c8e3990474d3924c5e781ab2a094ab8c2e5",
+        "program": "."
+      }
     }
   },
   "warpspec": {
@@ -171,6 +252,28 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/praveenperera/warpspec/releases/download/{tag}/warpspec-{tag}-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "ef6fe7338a276a4936b3f1e4e0f47a827a7a6c0215e137bdb3c5d51cc1b9c81d",
+        "program": "warpspec"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/praveenperera/warpspec/releases/download/{tag}/warpspec-{tag}-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "4c6001508ae10813f6c120aac82727f97ebc7efa165b84bfe88c9e9d693232b8",
+        "program": "warpspec"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/praveenperera/warpspec/releases/download/{tag}/warpspec-{tag}-aarch64-apple-darwin.tar.gz",
+        "sha256": "4795b1d4b353813606e0f367c047681911af9fc641a188cd7c2d0807bbc151cd",
+        "program": "warpspec"
+      },
+      "macos-x86_64": {
+        "url": "https://github.com/praveenperera/warpspec/releases/download/{tag}/warpspec-{tag}-x86_64-apple-darwin.tar.gz",
+        "sha256": "90a20d7f5009c14a7fd4c459bc9d426ddbbb84e57ec6cd68248022b3d2189c6a",
+        "program": "warpspec"
+      }
     }
   },
   "tlc-rs": {
@@ -194,6 +297,18 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "macos-arm64": {
+        "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-aarch64-apple-darwin.tar.gz",
+        "sha256": "ccd43c2e3bf4ac7247ba83d0c258980f2761519bac9a0e8f396256eec4e77154",
+        "program": "tlc-rs"
+      },
+      "macos-x86_64": {
+        "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-x86_64-apple-darwin.tar.gz",
+        "sha256": "c4c6828da26029956f197f8bdc77d86d67ce070c2f4361978de4409833f98e1d",
+        "program": "tlc-rs"
+      }
     }
   },
   "bbcvc-tla-rs": {
@@ -219,6 +334,28 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/bbcvc/tla-rs/releases/download/{tag}/tla-rs-{tag}-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "1de391defd5609edd127440926e5a176cc071df430c0f7351a722462bc058449",
+        "program": "tla-rs"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/bbcvc/tla-rs/releases/download/{tag}/tla-rs-{tag}-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "cd1289e24bd50b165ac2d76b1774c0587a02b9b808cb9b74c63b9500f4e9af54",
+        "program": "tla-rs"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/bbcvc/tla-rs/releases/download/{tag}/tla-rs-{tag}-aarch64-apple-darwin.tar.gz",
+        "sha256": "e35de4888ebb82d6d5fd3fe63928ffd4383de9515c3f0da6dfebfcdc91d5a735",
+        "program": "tla-rs"
+      },
+      "macos-x86_64": {
+        "url": "https://github.com/bbcvc/tla-rs/releases/download/{tag}/tla-rs-{tag}-x86_64-apple-darwin.tar.gz",
+        "sha256": "00060e091508645a91c6d6499f39388cf9ebb6f500cb69b92de02e1f44328e3c",
+        "program": "tla-rs"
+      }
     }
   },
   "diodor": {
@@ -245,6 +382,23 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "61c5abdb18302d05bce771bf5d2b91462d6f330318190cfe64fbd62648e01a48",
+        "program": "diodor"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "3e65a7af2b026a1ab202bc3e460226e1419754a031a274560421bc7fb27ea361",
+        "program": "diodor"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-aarch64-apple-darwin.tar.gz",
+        "sha256": "b1c533bb87f1fd9cbea0bb1ea865bf6520de254e394ef9a5bf67d5373d5a5aca",
+        "program": "diodor"
+      }
     }
   },
   "dive": {
@@ -269,6 +423,18 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/jeffreykentjr/dive/releases/download/{tag}/dive-{tag}-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "8abcda6054362f0a34fd7a72c026d3b058650e901ea4d29b196c6ffdb77d737b",
+        "program": "dive"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/jeffreykentjr/dive/releases/download/{tag}/dive-{tag}-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "0170fb6275727a0455186ad8f0fcaf0068b26eaacd9101980c9230793a3d9c87",
+        "program": "dive"
+      }
     }
   },
   "fasttlc": {
@@ -292,6 +458,13 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "macos-arm64": {
+        "url": "https://github.com/danialhasan/fasttlc/releases/download/{tag}/fasttlc-aarch64-apple-darwin.tar.gz",
+        "sha256": "1a92e8fd0147846bd1a74b31ad76bcd427979b1bd48a6e4d8e8d71e3956fcee2",
+        "program": "fasttlc"
+      }
     }
   },
   "taehoon-tla-rs": {
@@ -318,6 +491,23 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/taehoon1lee/tla-rs/releases/download/{tag}/tlc-rs-{tag}-linux-x86_64.tar.gz",
+        "sha256": "fba595446081ce6cc93c7eae0c73fb6842f394bba5d2d1710612efbdf7247108",
+        "program": "tlc-rs"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/taehoon1lee/tla-rs/releases/download/{tag}/tlc-rs-{tag}-macos-arm64.tar.gz",
+        "sha256": "a336f35de9bf3695168412b166c49500096260284727834225b3294717e692e0",
+        "program": "tlc-rs"
+      },
+      "macos-x86_64": {
+        "url": "https://github.com/taehoon1lee/tla-rs/releases/download/{tag}/tlc-rs-{tag}-macos-x86_64.tar.gz",
+        "sha256": "2b6a2a5e1949e36f8ce944811b1eb409edc30b948223cf8810844c5f36d65310",
+        "program": "tlc-rs"
+      }
     }
   },
   "tla-mc": {
@@ -397,6 +587,12 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "macos-arm64": {
+        "url": "https://github.com/allthingssecurity/statehound/releases/download/{tag}/statehound-{version}-macos-arm64.tar.gz",
+        "sha256": "911ee5306623d5beba9cab4e7c2d98b66fb7fc78fb4229694edac7b9aa81a566"
+      }
     }
   },
   "tlago": {
@@ -446,6 +642,20 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-linux-amd64.tar.gz",
+        "sha256": "cc9742e82507ffb9888e17927a76fa0afa310e7788d33d6fc75620fbb857096f"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-linux-arm64.tar.gz",
+        "sha256": "1404e1d74405a377cd1e153aa11418e123f6d0daa08915e22f3a7a9774cd8b01"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-macos-arm64.tar.gz",
+        "sha256": "136f35efac629e967f9fade0c9072995764d8711a29a40adea8024263cf11310"
+      }
     }
   },
   "irontla": {
@@ -493,7 +703,25 @@
       "violation": "Invariant BelowThree is violated"
     },
     "tag": "tla@*",
-    "version": "tla@0.0.29"
+    "version": "tla@0.0.29",
+    "download": {
+      "linux-x86_64": {
+        "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
+        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+      },
+      "linux-arm64": {
+        "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
+        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+      },
+      "macos-arm64": {
+        "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
+        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+      },
+      "macos-x86_64": {
+        "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
+        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+      }
+    }
   },
   "tla-lean": {
     "name": "tla-lean",
@@ -605,6 +833,12 @@
     "smoke": {
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
+    },
+    "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/vjeux/stlaplus/releases/download/{tag}/stla-linux-x86_64.tar.gz",
+        "sha256": "2dcb4021370d2314091ef4af1bf0178855be473bf6b29f7f45ee41adf1813b6f"
+      }
     }
   }
 }

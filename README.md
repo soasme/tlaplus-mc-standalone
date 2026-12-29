@@ -3,7 +3,8 @@
 Prebuilt TLA+ model checkers, published as GitHub release assets. Download a
 checker at a pinned version and run it without building or installing it.
 
-CI builds the checkers from their upstream sources every week. Each build must
+CI releases the checkers every week. It packs the upstream's own release files
+where they exist, and builds the source where they do not. Each archive must
 pass one correct spec and report the violated invariant of another before it is
 published. The release layout can change while the project is young.
 

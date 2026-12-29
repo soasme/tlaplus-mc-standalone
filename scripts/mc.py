@@ -137,6 +137,12 @@ def outdated(only: list[str]) -> None:
             errors.append(f"{checker_id}: {error}")
             continue
         if commit != pin(checker_id) or (tag and tag != checker.get("version")):
+            try:  # a tag can come before its release files
+                for url in release_urls(checker, tag).values() if tag else []:
+                    curl("-I", "-o", os.devnull, url)
+            except subprocess.CalledProcessError:
+                errors.append(f"{checker_id}: {tag} has no {url} yet")
+                continue
             print(checker_id, commit, tag or "-")
     if errors:
         raise SystemExit("\n".join(errors))
@@ -148,12 +154,19 @@ def bump(checker_id: str, commit: str, tag: str | None) -> None:
     if tag:
         checkers = manifest()
         checkers[checker_id]["version"] = tag
+        with tempfile.TemporaryDirectory() as tmp:
+            for target, url in release_urls(checkers[checker_id], tag).items():
+                got = download(url, Path(tmp))
+                checkers[checker_id]["download"][target]["sha256"] = sha256(got)
         (ROOT / "manifest.json").write_text(json.dumps(checkers, indent=2) + "\n")
         git(ROOT, "add", "manifest.json")
 
 
 def without_version(checkers: dict, checker_id: str) -> dict:
+    """checkers less what a bump of checker_id writes."""
     entry = {k: v for k, v in checkers[checker_id].items() if k != "version"}
+    if "download" in entry:
+        entry["download"] = {t: d | {"sha256": ""} for t, d in entry["download"].items()}
     return checkers | {checker_id: entry}
 
 
@@ -221,7 +234,13 @@ def plan(base: str | None, only: str, targets: str) -> list[dict]:
         else:
             selected = changed_checkers(paths, old, checkers)
     return [
-        {"checker": c, "target": t, "runner": RUNNERS[t], "toolchain": checkers[c]["toolchain"]}
+        {
+            "checker": c,
+            "target": t,
+            "runner": RUNNERS[t],
+            "toolchain": checkers[c]["toolchain"],
+            "fetch": t in checkers[c].get("download", {}),
+        }
         for c in selected
         for t in checkers[c]["targets"]
         if not targets.split() or t in targets.split()
@@ -248,12 +267,11 @@ def copy_crate_licenses(src: Path, dest: Path) -> None:
     """The licenses of the crates a Rust binary links statically."""
     rustc = subprocess.check_output(["rustc", "-vV"], text=True)
     host = next(line.split()[1] for line in rustc.splitlines() if line.startswith("host:"))
-    meta = json.loads(
-        subprocess.check_output(
-            ["cargo", "metadata", "--format-version", "1", "--locked", "--filter-platform", host],
-            cwd=src,
-        )
-    )
+    command = ["cargo", "metadata", "--format-version", "1", "--filter-platform", host]
+    # An upstream may commit no Cargo.lock, and a fetched target builds none.
+    if (src / "Cargo.lock").is_file():
+        command.append("--locked")
+    meta = json.loads(subprocess.check_output(command, cwd=src))
     used = {node["id"] for node in meta["resolve"]["nodes"]}
     listing = []
     for package in meta["packages"]:
@@ -268,6 +286,60 @@ def copy_crate_licenses(src: Path, dest: Path) -> None:
                 shutil.copy(f, dest / name / f.name)
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "CRATES.txt").write_text("\n".join(sorted(listing)) + "\n")
+
+
+def release_urls(checker: dict, tag: str) -> dict[str, str]:
+    """The upstream release file of each target that is fetched and not built."""
+    version = tag.removeprefix(checker["tag"].rstrip("*"))
+    return {
+        target: entry["url"].format(tag=tag, version=version)
+        for target, entry in checker.get("download", {}).items()
+    }
+
+
+def curl(*args: str) -> None:
+    subprocess.run(["curl", "-fsSL", "--retry", "3", *args], check=True)
+
+
+def download(url: str, directory: Path) -> Path:
+    path = directory / url.rsplit("/", 1)[1]
+    curl("-o", str(path), url)
+    return path
+
+
+def take_program(download: Path, program: str, pkg: Path, checker_id: str) -> None:
+    """Copies the program out of an upstream release, and the license files beside
+    it. program is its path in the archive, under the archive's one directory if
+    there is one, or "." for a release file that is the program."""
+    if program == ".":
+        shutil.copy(download, pkg / "bin" / checker_id)
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        with tarfile.open(download) as tar:
+            tar.extractall(tmp, filter="data")
+        root = Path(tmp)
+        if len(entries := list(root.iterdir())) == 1 and entries[0].is_dir():
+            root = entries[0]
+        shutil.copy(root / program, pkg / "bin" / checker_id)
+        for f in root.iterdir():
+            if re.match(r"(?i)licen|copying|notice|third.?party", f.name):
+                copy = shutil.copytree if f.is_dir() else shutil.copy
+                (pkg / "licenses" / "upstream").mkdir(parents=True, exist_ok=True)
+                copy(f, pkg / "licenses" / "upstream" / f.name)
+
+
+# The newest glibc that a downloaded program may ask for: what the built ones ask for.
+GLIBC = (2, 34)
+
+
+def newer_glibc(program: Path) -> str:
+    """The glibc version a program needs, if it is newer than GLIBC."""
+    with program.open("rb") as f:
+        if f.read(4) != b"\x7fELF":
+            return ""
+    dump = subprocess.check_output(["objdump", "-p", program], text=True)
+    needed = [tuple(map(int, v)) for v in re.findall(r"GLIBC_(\d+)\.(\d+)", dump)]
+    return ".".join(map(str, max(needed))) if needed and max(needed) > GLIBC else ""
 
 
 # What a Linux program may load: the C and C++ runtimes of every distribution.
@@ -359,14 +431,28 @@ def build(checker_id: str, target: str) -> Path:
         "VERSION": pinned,
         "MACOSX_DEPLOYMENT_TARGET": "12.0",
     }
-    subprocess.run(
-        ["bash", "-euxo", "pipefail", ROOT / "recipes" / f"{checker_id}.sh"], check=True, env=env
-    )
+    fetch = checker.get("download", {}).get(target)
+    with tempfile.TemporaryDirectory() as tmp:
+        if fetch:
+            url = release_urls(checker, checker["version"])[target]
+            got = download(url, Path(tmp))
+            if sha256(got) != fetch["sha256"]:
+                raise SystemExit(f"{url} has SHA-256 {sha256(got)}, not {fetch['sha256']}")
+            env["DOWNLOAD"] = str(got)
+        if fetch and "program" in fetch:
+            take_program(got, fetch["program"], pkg, checker_id)
+        else:
+            recipe = ROOT / "recipes" / f"{checker_id}.sh"
+            subprocess.run(["bash", "-euxo", "pipefail", recipe], check=True, env=env)
     (pkg / "bin" / checker_id).chmod(0o755)
     copy_licenses(src, pkg / "licenses")
     if checker["toolchain"] == "rust":
         copy_crate_licenses(src, pkg / "licenses" / "crates")
     check_portable(pkg)
+    if fetch:
+        for program in sorted([*pkg.glob("bin/*"), *pkg.glob("lib/*")]):
+            if program.is_file() and (glibc := newer_glibc(program)):
+                raise SystemExit(f"{program.name} needs glibc {glibc}: build {target} instead")
     info = {
         "checker": checker_id,
         "version": pinned,
