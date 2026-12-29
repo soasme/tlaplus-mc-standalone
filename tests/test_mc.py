@@ -304,3 +304,20 @@ def test_bump_may_change_hashes() -> None:
     assert mc.without_version(old, "tlx") == mc.without_version(new, "tlx")
     new["tlx"]["download"]["l"]["url"] = "elsewhere"
     assert mc.without_version(old, "tlx") != mc.without_version(new, "tlx")
+
+
+def test_crate_licenses_lock_only_a_committed_lock_file(tmp_path, monkeypatch):
+    commands = []
+
+    def check_output(command, **kwargs):
+        commands.append(command)
+        if command[0] == "rustc":
+            return "host: x86_64-unknown-linux-gnu\n"
+        return json.dumps({"resolve": {"nodes": []}, "packages": []})
+
+    monkeypatch.setattr(mc.subprocess, "check_output", check_output)
+    mc.copy_crate_licenses(tmp_path, tmp_path / "licenses")
+    assert "--locked" not in commands[-1]
+    (tmp_path / "Cargo.lock").touch()
+    mc.copy_crate_licenses(tmp_path, tmp_path / "licenses")
+    assert "--locked" in commands[-1]

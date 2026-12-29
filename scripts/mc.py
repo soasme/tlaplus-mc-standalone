@@ -267,12 +267,11 @@ def copy_crate_licenses(src: Path, dest: Path) -> None:
     """The licenses of the crates a Rust binary links statically."""
     rustc = subprocess.check_output(["rustc", "-vV"], text=True)
     host = next(line.split()[1] for line in rustc.splitlines() if line.startswith("host:"))
-    meta = json.loads(
-        subprocess.check_output(
-            ["cargo", "metadata", "--format-version", "1", "--locked", "--filter-platform", host],
-            cwd=src,
-        )
-    )
+    command = ["cargo", "metadata", "--format-version", "1", "--filter-platform", host]
+    # An upstream may commit no Cargo.lock, and a fetched target builds none.
+    if (src / "Cargo.lock").is_file():
+        command.append("--locked")
+    meta = json.loads(subprocess.check_output(command, cwd=src))
     used = {node["id"] for node in meta["resolve"]["nodes"]}
     listing = []
     for package in meta["packages"]:
