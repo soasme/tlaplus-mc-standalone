@@ -192,6 +192,7 @@ jobs:
           done
           python3 scripts/mc.py index "$tag" dist
           python3 scripts/mc.py versions dist
+          python3 scripts/registry.py update dist
           # A draft until every file is up, so that no one sees half a release.
           gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" \
             --notes "TLA+ model checkers built at ${GITHUB_SHA::12}. index.json lists the files."

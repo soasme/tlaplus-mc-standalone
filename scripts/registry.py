@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Keep registry.json: every build of every checker, at a URL that serves it.
+
+registry.py update [DIR]
+registry.py check BASE
+registry.py verify [BASE]
+"""
+
+import argparse
+import json
+import subprocess
+import tarfile
+import tempfile
+from pathlib import Path
+
+import mc
+
+# A build under this URL is our own release asset, which cannot change.
+OURS = "https://github.com/soasme/tlaplus-mc-standalone/"
+
+
+def load(rev: str | None = None) -> list[dict]:
+    """The artifacts of the working tree's registry, or of a commit's."""
+    if not rev:
+        path = mc.ROOT / "registry.json"
+        return json.loads(path.read_text())["artifacts"] if path.exists() else []
+    if not mc.git(mc.ROOT, "ls-tree", rev, "registry.json"):
+        return []
+    return json.loads(mc.git(mc.ROOT, "show", f"{rev}:registry.json"))["artifacts"]
+
+
+def hosted(index: dict, resolved: dict) -> list[dict]:
+    """The entries of one of our releases, from its index.json and manifest.json."""
+    return [
+        {k: a[k] for k in ("checker", "version", "target")}
+        | {"commit": resolved[a["checker"]]["commit"], "url": a["url"], "sha256": a["sha256"]}
+        | {"format": "tar.gz", "path": f"{a['checker']}/bin/{a['checker']}"}
+        | {"run": resolved[a["checker"]]["run"]}
+        for a in index["artifacts"]
+    ]
+
+
+def add(artifacts: list[dict], found: list[dict]) -> None:
+    """Appends each build that is not listed. A later release that holds the same
+    bytes again adds nothing."""
+    keys = ("checker", "version", "target", "sha256")
+    known = {tuple(a[k] for k in keys) for a in artifacts}
+    for a in found:
+        if (key := tuple(a[k] for k in keys)) not in known:
+            known.add(key)
+            artifacts.append(a)
+
+
+def member(archive: Path, program: str) -> str:
+    """The program's path in the archive, which may hold one directory."""
+    with tarfile.open(archive) as tar:
+        names = [m.name.removeprefix("./") for m in tar if m.isfile()]
+    found = [n for n in names if n == program or n.split("/", 1)[1:] == [program]]
+    if len(found) != 1:
+        raise SystemExit(f"{archive.name} has no single {program}")
+    return found[0]
+
+
+def upstream(checker_id: str, checker: dict, listed: set[str]) -> list[dict]:
+    """The entries of the pin's upstream release files that run as they are. A
+    target that needs more, such as a Java runtime, is only hosted."""
+    found = []
+    urls = mc.release_urls(checker, checker["version"]) if "download" in checker else {}
+    for target, url in urls.items():
+        entry = checker["download"][target]
+        program = entry.get("program") or entry.get("upstream_program")
+        if not program or url in listed:
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            got = mc.download(url, Path(tmp))
+            if mc.sha256(got) != entry["sha256"]:
+                raise SystemExit(f"{url} has SHA-256 {mc.sha256(got)}, not {entry['sha256']}")
+            form, path = ("binary", "") if program == "." else ("tar.gz", member(got, program))
+        found.append(
+            {
+                "checker": checker_id,
+                "version": checker["version"].removeprefix(checker["tag"].rstrip("*")),
+                "target": target,
+                "commit": mc.pin(checker_id),
+                "url": url,
+                "sha256": entry["sha256"],
+                "format": form,
+                "path": path,
+                "run": checker["run"],
+            }
+        )
+    return found
+
+
+def releases() -> list[str]:
+    """The tags of our releases, oldest first."""
+    fields = "tagName,publishedAt"
+    listed = json.loads(
+        mc.gh("release", "list", "--exclude-drafts", "--limit", "10000", "--json", fields)
+    )
+    return [r["tagName"] for r in sorted(listed, key=lambda r: r["publishedAt"])]
+
+
+def update(directory: Path | None) -> None:
+    """Adds what the registry does not list: the builds of each release, those of
+    the release in directory, which is about to be published, and the pins'
+    upstream files. Writes registry.json there, or in the repository."""
+    artifacts = load()
+    listed = {a["url"] for a in artifacts}
+    for tag in releases():
+        # A release's URLs hold its tag: one that is listed was read before.
+        if any(url.startswith(f"{OURS}releases/download/{tag}/") for url in listed):
+            continue
+        add(artifacts, hosted(mc.asset(tag, "index.json"), mc.asset(tag, "manifest.json")))
+    if directory:
+        index, resolved = (
+            json.loads((directory / name).read_text()) for name in ("index.json", "manifest.json")
+        )
+        add(artifacts, hosted(index, resolved))
+    for checker_id, checker in mc.manifest().items():
+        add(artifacts, upstream(checker_id, checker, listed))
+    out = (directory or mc.ROOT) / "registry.json"
+    # One build a line, so that a diff shows which were added.
+    lines = ",\n".join(f"    {json.dumps(a)}" for a in artifacts)
+    out.write_text(f'{{\n  "format": 1,\n  "artifacts": [\n{lines}\n  ]\n}}\n')
+
+
+def changes(old: list[dict], new: list[dict]) -> list[str]:
+    """What new does that a registry must not: a listed build never changes."""
+    errors = [f"changed or removed: {a['url']}" for a in old if a not in new]
+    hashes: dict[str, set[str]] = {}
+    for a in new:
+        hashes.setdefault(a["url"], set()).add(a["sha256"])
+    return errors + [f"two SHA-256 for {url}" for url, found in hashes.items() if len(found) > 1]
+
+
+def check(base: str) -> None:
+    if errors := changes(load(mc.git(mc.ROOT, "merge-base", base, "HEAD")), load()):
+        raise SystemExit("\n".join(errors))
+
+
+def verify(base: str | None) -> None:
+    """Downloads each upstream file, or each one added since base, and compares
+    its SHA-256."""
+    old = load(mc.git(mc.ROOT, "merge-base", base, "HEAD")) if base else []
+    files = {a["url"]: a["sha256"] for a in load() if a not in old}
+    errors = []
+    for url, digest in files.items():
+        if url.startswith(OURS):
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                got = mc.sha256(mc.download(url, Path(tmp)))
+            except subprocess.CalledProcessError:
+                errors.append(f"{url} cannot be downloaded")
+                continue
+        if got != digest:
+            errors.append(f"{url} has SHA-256 {got}, not {digest}")
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("update").add_argument("directory", nargs="?", type=Path)
+    commands.add_parser("check").add_argument("base")
+    commands.add_parser("verify").add_argument("base", nargs="?")
+    args = parser.parse_args()
+    if args.command == "update":
+        update(args.directory)
+    elif args.command == "check":
+        check(args.base)
+    else:
+        verify(args.base)
+
+
+if __name__ == "__main__":
+    main()

@@ -46,6 +46,7 @@ def test_changed_checkers() -> None:
     assert mc.changed_checkers(["recipes/tlc.sh"], old, old) == ["tlc"]
     assert mc.changed_checkers(["README.md"], old, old) == []
     assert mc.changed_checkers([".gitmodules"], old, old) == []
+    assert mc.changed_checkers(["registry.json", "scripts/registry.py"], old, old) == []
     assert mc.changed_checkers([".gitmodules", "upstream/tlx"], old, old) == ["tlx"]
     assert mc.changed_checkers(["scripts/mc.py"], old, old) == ["tlc", "tlx"]
     new = old | {"tlx": {"version": "v2"}}
