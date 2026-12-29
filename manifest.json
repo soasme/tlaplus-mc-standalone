@@ -75,7 +75,7 @@
     "license": "MIT",
     "toolchain": "c",
     "tag": "v*",
-    "version": "v0.38.0",
+    "version": "v0.38.2",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -94,22 +94,22 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/soasme/manyan/releases/download/{tag}/manyan-{version}-linux-x86_64.tar.gz",
-        "sha256": "2837eff1f726e67b0e7528fb249bb409ccc09bbb29ad5f3447c7855efbd76878",
+        "sha256": "30e54ac42c44fd5e4d3de292137f65dba187cdc7968530dd16d70b3e7ca50a2a",
         "program": "manyan"
       },
       "linux-arm64": {
         "url": "https://github.com/soasme/manyan/releases/download/{tag}/manyan-{version}-linux-arm64.tar.gz",
-        "sha256": "f5c158e2ae90133591855e3586fd5068c6a1f9f89f504ad33b7e3b507b7d0a65",
+        "sha256": "35fb21a382ee3d0e3a56208ba68ef9e2125907725656a26e473b39f1eb0ab2d5",
         "program": "manyan"
       },
       "macos-arm64": {
         "url": "https://github.com/soasme/manyan/releases/download/{tag}/manyan-{version}-macos-arm64.tar.gz",
-        "sha256": "ea58971e19736c536570b92af2f7f2e2b0888f1ad33425c229a70fcb7fde98f2",
+        "sha256": "d17db37c1e14301d8b6a4db8ef46798b11818a6fa82ab488ac0fe4401b290b74",
         "program": "manyan"
       },
       "macos-x86_64": {
         "url": "https://github.com/soasme/manyan/releases/download/{tag}/manyan-{version}-macos-x86_64.tar.gz",
-        "sha256": "55f68c463b8268cb7f5ce2df9dc0ac6fbb347ab461b71a6d007a593c737a6d6c",
+        "sha256": "808f08a8e6a2cb37d419b30b2d9cf7078a4d4b38ce953610694a8fa17d5d61f4",
         "program": "manyan"
       }
     }
