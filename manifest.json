@@ -837,8 +837,7 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/vjeux/stlaplus/releases/download/{tag}/stla-linux-x86_64.tar.gz",
-        "sha256": "2dcb4021370d2314091ef4af1bf0178855be473bf6b29f7f45ee41adf1813b6f",
-        "program": "stla"
+        "sha256": "2dcb4021370d2314091ef4af1bf0178855be473bf6b29f7f45ee41adf1813b6f"
       }
     }
   }
