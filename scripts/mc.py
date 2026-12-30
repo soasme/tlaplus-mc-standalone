@@ -537,7 +537,7 @@ def reuse(release: str, directory: Path) -> None:
             if sha256(archive) != found["sha256"]:
                 raise SystemExit(f"{found['url']} does not have SHA-256 {found['sha256']}")
             with tarfile.open(archive) as tar:
-                info = tar.extractfile(f"{checker_id}/checker.json").read()  # ty: ignore[missing-attribute]
+                info = tar.extractfile(f"{checker_id}/checker.json").read()  # ty: ignore[missing-union-attribute]
             archive.with_name(archive.name.removesuffix(".tar.gz") + ".json").write_bytes(info)
             source = f"{checker_id}-{found['version']}-source.tar.gz"
             if source in urls and not (directory / source).exists():
