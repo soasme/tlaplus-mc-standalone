@@ -1,6 +1,6 @@
 # TLC from tla2tools.jar, with a Java runtime beside it.
 # The build stamps the jar with the commit of the repository around the current
-# directory. Build a clone of $SRC, apart from this repository.
+# directory. Its old Git library cannot read a submodule, so build a plain clone.
 work=$(mktemp -d)
 git clone -q "$SRC" "$work/tlaplus"
 (cd "$work/tlaplus/tlatools/org.lamport.tlatools" &&
