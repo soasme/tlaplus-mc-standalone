@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A release copies the archive of a checker that did not change since the previous one, instead of building it again.
+- The upstream pins are the `commit` fields of `manifest.json`, in place of submodules.
 - Publish `registry.json`, every build of every checker with its URL and SHA-256, our own and upstream's. It only grows.
 - Pack the release files of an upstream that publishes them, and build the source only for the other targets.
 - Build at most 8 jobs at once, and drop the push run of a commit that a release builds too, so that a release does not hold every hosted runner.

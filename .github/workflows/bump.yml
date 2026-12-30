@@ -44,7 +44,7 @@ jobs:
             branch=bump/$checker
             # Proposed already: merging, failed, or closed by a person.
             if head=$(git rev-parse -q --verify "origin/$branch") &&
-              [[ $(git rev-parse "$head:upstream/$checker") == "$commit" ]] &&
+              [[ $(git show "$head:manifest.json" | jq -r --arg c "$checker" '.[$c].commit') == "$commit" ]] &&
               [[ -n $(gh pr list --head "$branch" --state all --json headRefOid \
                 --jq ".[] | select(.headRefOid == \"$head\")") ]]; then
               continue

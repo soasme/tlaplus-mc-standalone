@@ -2,8 +2,17 @@
 
 ## When
 
-The `build` workflow runs each Monday at 03:17 UTC. It builds every checker for
-every target, and publishes a release only if all of them pass.
+The `build` workflow runs each Monday at 03:17 UTC. It builds each checker whose
+`manifest.json` entry or recipe changed since the latest release, copies the other
+archives from that release, and publishes a release only if every build passes.
+With nothing to build, it publishes nothing.
+
+A change to a script or a workflow rebuilds nothing by itself. After one that
+changes the archives, name the checkers:
+
+```sh
+gh workflow run build.yml -f release=true -f rebuild=all
+```
 
 A push to `main` or a pull request builds the checkers it changes and publishes
 nothing.
@@ -26,7 +35,7 @@ For a failure that can pass on a second try, such as a download, rerun the faile
 jobs: `gh run rerun <run> --failed`. The run publishes when they pass.
 
 For a failure that comes from an upstream change, fix the recipe, or move the
-submodule and its `version` back to the last release that built.
+`commit` and `version` in `manifest.json` back to the last release that built.
 
 If an upstream moved a tag after its last bump, the build fails on the old pin.
 Run `gh workflow run bump.yml`, and release again once the bump has merged.

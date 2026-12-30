@@ -5,7 +5,10 @@ mc.py outdated [CHECKER...]
 mc.py bump CHECKER COMMIT [TAG]
 mc.py verify [--base REV] [--branch NAME]
 mc.py plan [--base REV] [--checkers "a b"] [--targets "t u"]
+mc.py plan --release TAG [--rebuild "a b"]
+mc.py clone CHECKER
 mc.py build CHECKER TARGET
+mc.py reuse TAG DIR
 mc.py index TAG DIR
 mc.py versions DIR
 mc.py table
@@ -32,11 +35,10 @@ RUNNERS = {
     "macos-x86_64": "macos-15-intel",
 }
 # A change under one of these rebuilds only that checker; under any other, all of them.
-PER_CHECKER = re.compile(r"^(?:upstream/([^/]+)|recipes/([^/]+)\.sh)$")
-# A change to these rebuilds nothing: no archive depends on them. A submodule change also
-# shows as its own upstream/<id> path, which selects that checker.
+PER_CHECKER = re.compile(r"^recipes/([^/]+)\.sh$")
+# A change to these rebuilds nothing: no archive depends on them.
 NO_BUILD = re.compile(
-    r"\.md$|^tests/|^(scripts/registry\.py|registry\.json|LICENSE|\.gitmodules|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
+    r"\.md$|^tests/|^(scripts/registry\.py|registry\.json|LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
     r"|^\.github/(dependabot\.yml|workflows/(check|bump|registry)\.yml)$"
 )
 
@@ -117,10 +119,21 @@ def latest(checker: dict, refs: dict[str, str]) -> tuple[str | None, str]:
     return tag, refs.get(f"refs/tags/{tag}^{{}}", refs[f"refs/tags/{tag}"])
 
 
-def pin(checker_id: str, rev: str = "HEAD") -> str:
-    """The commit of a submodule, which need not be checked out."""
-    entry = git(ROOT, "ls-tree", rev, f"upstream/{checker_id}")
-    return entry.split()[2] if entry else ""
+def pin(checker_id: str, rev: str | None = None) -> str:
+    """The pinned commit of a checker, or "" if rev has none."""
+    return manifest(rev).get(checker_id, {}).get("commit", "")
+
+
+def clone(checker_id: str) -> None:
+    """Clones the upstream into upstream/<id> at the pinned commit, with the history
+    and the tags that `git describe` needs."""
+    checker = manifest()[checker_id]
+    src = ROOT / "upstream" / checker_id
+    shutil.rmtree(src, ignore_errors=True)
+    subprocess.run(["git", "clone", "-q", "--no-checkout", checker["upstream"], src], check=True)
+    # A pinned commit may have left every branch and tag.
+    git(src, "fetch", "-q", "origin", checker["commit"])
+    git(src, "checkout", "-q", checker["commit"])
 
 
 def outdated(only: list[str]) -> None:
@@ -149,22 +162,22 @@ def outdated(only: list[str]) -> None:
 
 
 def bump(checker_id: str, commit: str, tag: str | None) -> None:
-    """Stages the pin and writes its tag to the manifest."""
-    git(ROOT, "update-index", "--cacheinfo", f"160000,{commit},upstream/{checker_id}")
+    """Writes the pin and its tag to the manifest, and stages it."""
+    checkers = manifest()
+    checkers[checker_id]["commit"] = commit
     if tag:
-        checkers = manifest()
         checkers[checker_id]["version"] = tag
         with tempfile.TemporaryDirectory() as tmp:
             for target, url in release_urls(checkers[checker_id], tag).items():
                 got = download(url, Path(tmp))
                 checkers[checker_id]["download"][target]["sha256"] = sha256(got)
-        (ROOT / "manifest.json").write_text(json.dumps(checkers, indent=2) + "\n")
-        git(ROOT, "add", "manifest.json")
+    (ROOT / "manifest.json").write_text(json.dumps(checkers, indent=2) + "\n")
+    git(ROOT, "add", "manifest.json")
 
 
 def without_version(checkers: dict, checker_id: str) -> dict:
     """checkers less what a bump of checker_id writes."""
-    entry = {k: v for k, v in checkers[checker_id].items() if k != "version"}
+    entry = {k: v for k, v in checkers[checker_id].items() if k not in ("commit", "version")}
     if "download" in entry:
         entry["download"] = {t: d | {"sha256": ""} for t, d in entry["download"].items()}
     return checkers | {checker_id: entry}
@@ -178,15 +191,15 @@ def verify(base: str | None, branch: str) -> None:
     if base:
         base = git(ROOT, "merge-base", base, "HEAD")
         old = manifest(base)
-        changed = [c for c in checkers if pin(c, base) != pin(c) or old.get(c) != checkers[c]]
+        changed = [c for c in checkers if old.get(c) != checkers[c]]
     if branch.startswith("bump/"):
         checker_id = branch.removeprefix("bump/")
         if not base:
             raise SystemExit("a bump branch needs --base")
         paths = set(git(ROOT, "diff", "--name-only", base, "HEAD").splitlines())
-        if paths - {f"upstream/{checker_id}", "manifest.json"} or without_version(
-            old, checker_id
-        ) != without_version(checkers, checker_id):
+        if paths - {"manifest.json"} or without_version(old, checker_id) != without_version(
+            checkers, checker_id
+        ):
             raise SystemExit(f"{branch} may change only the pin and the version of {checker_id}")
     errors = []
     for checker_id in changed:
@@ -206,17 +219,30 @@ def verify(base: str | None, branch: str) -> None:
         raise SystemExit("\n".join(errors))
 
 
-def changed_checkers(paths: list[str], old: dict, new: dict) -> list[str]:
+def changed_checkers(paths: list[str], old: dict, new: dict, shared: bool = True) -> list[str]:
+    """The checkers that the paths change. Without shared, a path that no one checker
+    owns changes none."""
     known = list(new)
     hit = set()
     for path in paths:
         if path == "manifest.json":
             hit.update(c for c in known if old.get(c) != new[c])
         elif match := PER_CHECKER.match(path):
-            hit.add(match[1] or match[2])
-        elif not NO_BUILD.search(path):
+            hit.add(match[1])
+        elif shared and not NO_BUILD.search(path):
             return known
     return [c for c in known if c in hit]
+
+
+def since(release: str, rebuild: str) -> str:
+    """The checkers that a release after this one has to build: those whose manifest
+    entry or recipe changed, and those in rebuild ("all" for every one)."""
+    checkers = manifest()
+    if rebuild == "all":
+        return " ".join(checkers)
+    paths = git(ROOT, "diff", "--name-only", release, "HEAD").splitlines()
+    changed = changed_checkers(paths, manifest(release), checkers, shared=False)
+    return " ".join(dict.fromkeys([*changed, *rebuild.split()]))
 
 
 def plan(base: str | None, only: str, targets: str) -> list[dict]:
@@ -411,7 +437,9 @@ def build(checker_id: str, target: str) -> Path:
     head = git(src, "rev-parse", "HEAD")
     if "held" in checker:
         if not held_at(checker, head):
-            raise SystemExit(f"{checker_id}: the submodule is at {head}, not {checker['held']}")
+            raise SystemExit(
+                f"{checker_id}: upstream/{checker_id} is at {head}, not {checker['held']}"
+            )
         pinned = checker["held"]
     elif tag := checker.get("version"):
         released = git(src, "rev-parse", f"refs/tags/{tag}^{{commit}}")
@@ -487,6 +515,33 @@ def extract_jar(info: dict, archive: Path, base: str) -> dict:
     digest = sha256(jar)
     archive.with_name(f"{jar.name}.sha256").write_text(f"{digest}  {jar.name}\n")
     return {"commit": info["commit"], "url": f"{base}/{jar.name}", "sha256": digest}
+
+
+def reuse(release: str, directory: Path) -> None:
+    """Takes into directory, from the release, each checker and target of the manifest
+    that was not built there: its archive, and its source archive if it has one."""
+    built = [json.loads(f.read_text()) for f in directory.glob("*.json")]
+    have = {(info["checker"], info["target"]) for info in built}
+    index, resolved = asset(release, "index.json"), asset(release, "manifest.json")
+    listed = json.loads(gh("release", "view", release, "--json", "assets"))["assets"]
+    urls = {a["name"]: a["url"] for a in listed}
+    old = {(a["checker"], a["target"]): a for a in index["artifacts"] if "alias_of" not in a}
+    for checker_id, checker in manifest().items():
+        for target in checker["targets"]:
+            if (checker_id, target) in have:
+                continue
+            found = old.get((checker_id, target))
+            if not found or resolved[checker_id]["commit"] != checker["commit"]:
+                raise SystemExit(f"{checker_id} {target} is not built, and not in {release}")
+            archive = download(found["url"], directory)
+            if sha256(archive) != found["sha256"]:
+                raise SystemExit(f"{found['url']} does not have SHA-256 {found['sha256']}")
+            with tarfile.open(archive) as tar:
+                info = tar.extractfile(f"{checker_id}/checker.json").read()  # ty: ignore[missing-attribute]
+            archive.with_name(archive.name.removesuffix(".tar.gz") + ".json").write_bytes(info)
+            source = f"{checker_id}-{found['version']}-source.tar.gz"
+            if source in urls and not (directory / source).exists():
+                download(urls[source], directory)
 
 
 def index(tag: str, directory: Path, repository: str) -> None:
@@ -629,6 +684,12 @@ def main() -> None:
     p.add_argument("--base")
     p.add_argument("--checkers", default="")
     p.add_argument("--targets", default="")
+    p.add_argument("--release")
+    p.add_argument("--rebuild", default="")
+    commands.add_parser("clone").add_argument("checker")
+    p = commands.add_parser("reuse")
+    p.add_argument("tag")
+    p.add_argument("directory", type=Path)
     p = commands.add_parser("build")
     p.add_argument("checker")
     p.add_argument("target", choices=RUNNERS)
@@ -646,7 +707,16 @@ def main() -> None:
     elif args.command == "verify":
         verify(args.base, args.branch)
     elif args.command == "plan":
-        print(json.dumps(plan(args.base, args.checkers, args.targets)))
+        only = args.checkers
+        if args.release:
+            only = since(args.release, args.rebuild)
+        # A release with nothing to build has an empty plan, not the plan of everything.
+        planned = plan(args.base, only, args.targets) if only or not args.release else []
+        print(json.dumps(planned))
+    elif args.command == "clone":
+        clone(args.checker)
+    elif args.command == "reuse":
+        reuse(args.tag, args.directory)
     elif args.command == "build":
         print(build(args.checker, args.target))
     elif args.command == "versions":
