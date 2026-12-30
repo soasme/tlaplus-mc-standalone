@@ -1,0 +1,5 @@
+{
+  "https://github.com/praveenperera/warpspec/releases/download/v0.1.0/warpspec-v0.1.0-aarch64-apple-darwin.tar.gz": "smoke pass: exit 1, wanted /No error has been found/\nwarpspec 0.1.0: checking Smoke.tla with pass.cfg on the CPU (2 threads)\nwarpspec: build: compiling the runner: run cargo: No such file or directory (os error 2)\nwarpspec: compiling the model runner (CPU build)\n",
+  "https://github.com/praveenperera/warpspec/releases/download/v0.1.0/warpspec-v0.1.0-aarch64-unknown-linux-gnu.tar.gz": "smoke pass: exit 1, wanted /No error has been found/\nwarpspec 0.1.0: checking Smoke.tla with pass.cfg on the CPU (2 threads)\nwarpspec: build: compiling the runner: run cargo: No such file or directory (os error 2)\nwarpspec: compiling the model runner (CPU build)\n",
+  "https://github.com/praveenperera/warpspec/releases/download/v0.1.0/warpspec-v0.1.0-x86_64-unknown-linux-gnu.tar.gz": "smoke pass: exit 1, wanted /No error has been found/\nwarpspec 0.1.0: checking Smoke.tla with pass.cfg on the CPU (2 threads)\nwarpspec: build: compiling the runner: run cargo: No such file or directory (os error 2)\nwarpspec: compiling the model runner (CPU build)\n"
+}
