@@ -480,7 +480,11 @@ def build(checker_id: str, target: str) -> Path:
         if fetch and "program" in fetch:
             take_program(got, fetch["program"], pkg, checker_id)
         else:
-            recipe = ROOT / "recipes" / f"{checker_id}.sh"
+            # An upstream's own build may need another recipe than the source does.
+            release = ROOT / "recipes" / f"{checker_id}-release.sh"
+            recipe = (
+                release if fetch and release.exists() else release.with_name(f"{checker_id}.sh")
+            )
             subprocess.run(["bash", "-euxo", "pipefail", recipe], check=True, env=env)
     (pkg / "bin" / checker_id).chmod(0o755)
     copy_licenses(src, pkg / "licenses")

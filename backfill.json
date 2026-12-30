@@ -109,29 +109,6 @@
           "sha256": "8cce75caa1e59d0b0483bb8fb881ba33825edce8b2d98aba59d66ce685dd3d1a"
         }
       }
-    },
-    "1.8.0-20261224-ga121004": {
-      "tag": "v1.8.0",
-      "commit": "a121004b223af0c589db5ec0b128e7dc05811c10",
-      "snapshot": true,
-      "download": {
-        "linux-x86_64": {
-          "url": "https://github.com/soasme/tlaplus-mc-standalone/releases/download/tlc-a121004b223a/tla2tools-a121004b223a.jar",
-          "sha256": "ffccf8498352b26b793177914e6a53c9093a829f557bfb702bc625c75da7f140"
-        },
-        "linux-arm64": {
-          "url": "https://github.com/soasme/tlaplus-mc-standalone/releases/download/tlc-a121004b223a/tla2tools-a121004b223a.jar",
-          "sha256": "ffccf8498352b26b793177914e6a53c9093a829f557bfb702bc625c75da7f140"
-        },
-        "macos-arm64": {
-          "url": "https://github.com/soasme/tlaplus-mc-standalone/releases/download/tlc-a121004b223a/tla2tools-a121004b223a.jar",
-          "sha256": "ffccf8498352b26b793177914e6a53c9093a829f557bfb702bc625c75da7f140"
-        },
-        "macos-x86_64": {
-          "url": "https://github.com/soasme/tlaplus-mc-standalone/releases/download/tlc-a121004b223a/tla2tools-a121004b223a.jar",
-          "sha256": "ffccf8498352b26b793177914e6a53c9093a829f557bfb702bc625c75da7f140"
-        }
-      }
     }
   },
   "apalache": {

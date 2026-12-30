@@ -10,7 +10,6 @@ backfill.py snapshot [URL] [--keep DIR]
 
 import argparse
 import json
-import re
 import shutil
 import tempfile
 import zipfile
@@ -79,13 +78,12 @@ def pin(checker_id: str, tags: list[str]) -> None:
     (mc.ROOT / "backfill.json").write_text(json.dumps(pins, indent=2) + "\n")
 
 
-def jar_build(jar: Path) -> tuple[str, str]:
-    """The commit and the day, as YYYYMMDD, that a tla2tools.jar was built from and on."""
+def jar_commit(jar: Path) -> str:
+    """The commit that a tla2tools.jar was built from."""
     with zipfile.ZipFile(jar) as z:
         lines = z.read("META-INF/MANIFEST.MF").decode().splitlines()
     attributes = dict(line.split(": ", 1) for line in lines if ": " in line)
-    day = attributes["Build-TimeStamp"][:10].replace("-", "")
-    return attributes["X-Git-Revision"], day
+    return attributes["X-Git-Revision"]
 
 
 def snapshot(url: str, keep: Path | None = None) -> str:
@@ -94,22 +92,18 @@ def snapshot(url: str, keep: Path | None = None) -> str:
     Copies the jar into keep, as upstream may replace it before it is built."""
     with tempfile.TemporaryDirectory() as tmp:
         jar = mc.download(url, Path(tmp))
-        commit, day = jar_build(jar)
+        commit = jar_commit(jar)
         digest = mc.sha256(jar)
         if keep:
             keep.mkdir(exist_ok=True)
             shutil.copy(jar, keep / "tla2tools.jar")
     checker = mc.manifest()["tlc"]
+    version = f"1.8.0-g{commit[:7]}"
     if url == ROLLING:
-        # A pre-build of the same commit has another jar and name: not a snapshot.
-        form = rf"1\.8\.0-\d{{8}}-g{commit[:7]}"
-        cached = any(
-            a["checker"] == "tlc" and re.fullmatch(form, a["version"]) for a in registry.load()
-        )
+        cached = any(a["checker"] == "tlc" and a["version"] == version for a in registry.load())
         # registry.json follows a release by up to a day: its tag is there at once.
         if cached or f"refs/tags/tlc-{commit[:12]}" in mc.remote_refs(registry.OURS):
             return ""
-    version = f"1.8.0-{day}-g{commit[:7]}"
     pins = load()
     pins.setdefault("tlc", {})[version] = {
         "tag": "v1.8.0",
@@ -122,8 +116,10 @@ def snapshot(url: str, keep: Path | None = None) -> str:
 
 
 def plan(wanted: str) -> list[dict]:
-    """The build matrix of each CHECKER@VERSION."""
+    """The build matrix of each CHECKER@VERSION, less what is published: a name keeps
+    the archive it has."""
     checkers, pins = mc.manifest(), load()
+    published = {(a["checker"], a["version"], a["target"]) for a in registry.load()}
     matrix = []
     for item in wanted.split():
         checker_id, _, version = item.partition("@")
@@ -140,6 +136,7 @@ def plan(wanted: str) -> list[dict]:
                 "fetch": True,
             }
             for target in entry["download"]
+            if (checker_id, version, target) not in published
         ]
     return matrix
 

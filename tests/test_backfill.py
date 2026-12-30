@@ -34,6 +34,10 @@ def test_plan_and_apply(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     assert [(m["target"], m["version"]) for m in backfill.plan("tlc@1.7.4")] == [
         ("linux-arm64", "1.7.4")
     ]
+    built = {"checker": "tlc", "version": "1.7.4", "target": "linux-arm64"}
+    with monkeypatch.context() as patch:
+        patch.setattr(registry, "load", lambda: [built])
+        assert backfill.plan("tlc@1.7.4") == []
     with pytest.raises(SystemExit, match="no tlc@9"):
         backfill.plan("tlc@9")
     backfill.apply("tlc", "1.7.4")
@@ -70,8 +74,8 @@ def test_snapshot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(mc, "ROOT", tmp_path)
     monkeypatch.setattr(mc, "download", lambda url, directory: jar)
     monkeypatch.setattr(mc, "remote_refs", lambda url: {})
-    assert backfill.snapshot(backfill.ROLLING) == "tlc@1.8.0-20261227-g5555555"
-    assert backfill.load()["tlc"]["1.8.0-20261227-g5555555"]["commit"] == "5" * 40
+    assert backfill.snapshot(backfill.ROLLING) == "tlc@1.8.0-g5555555"
+    assert backfill.load()["tlc"]["1.8.0-g5555555"]["commit"] == "5" * 40
     # The rolling release is published once: by its tag, then by registry.json.
     monkeypatch.setattr(mc, "remote_refs", lambda url: {f"refs/tags/tlc-{'5' * 12}": ""})
     assert backfill.snapshot(backfill.ROLLING) == ""
@@ -80,5 +84,5 @@ def test_snapshot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(registry, "load", lambda: [built])
     assert backfill.snapshot(backfill.ROLLING, tmp_path / "keep") != ""
     assert (tmp_path / "keep" / "tla2tools.jar").is_file()
-    built["version"] = "1.8.0-20261227-g5555555"
+    built["version"] = "1.8.0-g5555555"
     assert backfill.snapshot(backfill.ROLLING) == ""

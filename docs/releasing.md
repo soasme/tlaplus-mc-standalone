@@ -55,8 +55,19 @@ Anything pinned to a release, such as TLC's jar, breaks when it is deleted.
 
 Upstream rebuilds the `tla2tools.jar` of its `v1.8.0` release in place. The
 `backfill` workflow reads it daily. A commit that the repository does not have is
-published once, in the release `tlc-<commit>`, as
-`tlc@1.8.0-<build day>-g<commit>`. No snapshot is ever removed.
+published once, in the release `tlc-<commit>`, as `tlc@1.8.0-g<commit>`. No
+snapshot is ever removed.
+
+## What TLC's names mean
+
+- `tlc`: the current pin, from the latest release. A client that has builds
+  installed may prefer one of those.
+- `tlc@1.8.0`: another name of the current pin, today `1.8.0-pre+26dcc43`. It
+  moves only when a person moves the pin.
+- `tlc@1.8.0-g<commit>` and `tlc@1.8.0-pre+<commit>`: one build each, for good.
+
+A snapshot changes neither `tlc` nor `tlc@1.8.0`: its release is never the
+latest, and no published name gets another archive.
 
 ## Older versions
 
