@@ -32,7 +32,7 @@ NAMES = {
 
 def load() -> dict:
     """checker -> version -> the tag, its commit and the release file of each target.
-    "java" names the runtime of a version that needs a newer one than JAVA."""
+    "java" names the runtime of a version that does not run on JAVA."""
     path = mc.ROOT / "backfill.json"
     return json.loads(path.read_text()) if path.exists() else {}
 

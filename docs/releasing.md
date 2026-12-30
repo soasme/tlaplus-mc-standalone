@@ -88,8 +88,9 @@ other. A version that fails stays out, and the rest are published in a `backfill
 the latest. The workflow then dispatches a release, so that the latest
 `versions.json` lists them.
 
-An archive carries Java 21. A version compiled for a newer Java names it in its
-`backfill.json` entry, such as `"java": "25"` for Apalache 0.60.0.
+An archive carries Java 21. A version that needs another Java names it in its
+`backfill.json` entry: `"25"` for Apalache 0.60.0, which is compiled for it, and
+`"8"` for TLC 1.5.6 and 1.5.7, which use `javax.activation`.
 
 ## Upstream's own files
 
