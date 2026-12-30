@@ -56,6 +56,19 @@ def add(artifacts: list[dict], found: list[dict]) -> None:
             artifacts.append(a)
 
 
+def recommend(artifacts: list[dict], index: dict) -> tuple[dict, list[dict]]:
+    """What a client with no pin takes: the version of each checker that the latest
+    release's index.json serves, and the artifacts ordered so that the last entry of
+    a checker, version and target is that release's build, else one of ours."""
+    keys = ("checker", "version", "target", "sha256")
+    served = {tuple(a[k] for k in keys) for a in index["artifacts"]}
+    latest = {a["checker"]: a["version"] for a in index["artifacts"] if "alias_of" not in a}
+    order = sorted(
+        artifacts, key=lambda a: (tuple(a[k] for k in keys) in served, a["url"].startswith(OURS))
+    )
+    return dict(sorted(latest.items())), order
+
+
 def member(archive: Path, program: str) -> str:
     """The program's path in the archive, which may hold one directory."""
     with tarfile.open(archive) as tar:
@@ -124,10 +137,16 @@ def update(directory: Path | None) -> None:
         add(artifacts, hosted(index, resolved))
     for checker_id, checker in mc.manifest().items():
         add(artifacts, upstream(checker_id, checker, listed))
+    if not directory:
+        current = json.loads(mc.gh("release", "view", "--json", "tagName"))["tagName"]
+        index = mc.asset(current, "index.json")
+    latest, artifacts = recommend(artifacts, index)
     out = (directory or mc.ROOT) / "registry.json"
     # One build a line, so that a diff shows which were added.
     lines = ",\n".join(f"    {json.dumps(a)}" for a in artifacts)
-    out.write_text(f'{{\n  "format": 1,\n  "artifacts": [\n{lines}\n  ]\n}}\n')
+    out.write_text(
+        f'{{\n  "format": 1,\n  "latest": {json.dumps(latest)},\n  "artifacts": [\n{lines}\n  ]\n}}\n'
+    )
 
 
 def changes(old: list[dict], new: list[dict]) -> list[str]:

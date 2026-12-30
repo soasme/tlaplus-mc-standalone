@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `registry.json` names the current version of each checker in `latest`, and lists the build to take last.
 - Keep each build of TLC's rolling `v1.8.0` release, as `tlc@1.8.0-g<commit>`. `tlc` and `tlc@1.8.0` mean what they did.
 - Publish older upstream versions, which `backfill.json` pins, starting with TLC 1.7.x.
 - A release copies the archive of a checker that did not change since the previous one, instead of building it again.

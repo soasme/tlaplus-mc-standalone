@@ -109,3 +109,18 @@ def test_old_names_keep_their_archives() -> None:
                 served.setdefault(a["version"], {})[a["target"]] = a["sha256"]
         assert served == {name: TLC_NAMES[name] for name in served}
     assert mc.KEPT["tlc"] == "20261229"
+
+
+def test_recommend() -> None:
+    def entry(version: str, sha: str, url: str) -> dict:
+        return {"checker": "c", "version": version, "target": "t", "sha256": sha, "url": url}
+
+    ours = registry.OURS + "releases/download/"
+    served = entry("2", "a", ours + "1/c")
+    rebuilt = entry("2", "b", ours + "2/c")
+    pointer = entry("2", "c", "https://upstream/c")
+    older = entry("1", "d", ours + "backfill-1/c")
+    index = {"artifacts": [served, served | {"version": "two", "alias_of": "2"}]}
+    latest, order = registry.recommend([served, rebuilt, pointer, older], index)
+    assert latest == {"c": "2"}
+    assert order == [pointer, rebuilt, older, served]
