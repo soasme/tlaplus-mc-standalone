@@ -48,6 +48,12 @@ def test_plan_and_apply(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
         assert [(m["java"], m["versions"]) for m in jobs] == [("21", "1.7.4"), ("25", "2.0")]
     with pytest.raises(SystemExit, match="no tlc@9"):
         backfill.plan("tlc@9")
+    with monkeypatch.context() as patch:
+        old = {"tlc": {"1.7.4": pins["tlc"]["1.7.4"] | {"violation_exit_code": 0}}}
+        patch.setattr(backfill, "load", lambda: old)
+        backfill.apply("tlc", "1.7.4")
+        assert mc.manifest()["tlc"]["violation_exit_code"] == 0
+    (tmp_path / "manifest.json").write_text(json.dumps({"tlc": checker}))
     backfill.apply("tlc", "1.7.4")
     assert mc.manifest()["tlc"] == {
         "toolchain": "java",

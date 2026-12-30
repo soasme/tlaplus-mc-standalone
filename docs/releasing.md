@@ -92,6 +92,10 @@ An archive carries Java 21. A version that needs another Java names it in its
 `backfill.json` entry: `"25"` for Apalache 0.60.0, which is compiled for it, and
 `"8"` for TLC 1.5.6 and 1.5.7, which use `javax.activation`.
 
+Those two also exit 0 on a violation. Their entries say `"violation_exit_code": 0`,
+which the smoke test then accepts beside the message, and `index.json`,
+`registry.json` and the release notes carry it.
+
 ## Upstream's own files
 
 The other checkers that publish release files are not packaged again. The `point`

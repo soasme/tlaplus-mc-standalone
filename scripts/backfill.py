@@ -32,7 +32,8 @@ NAMES = {
 
 def load() -> dict:
     """checker -> version -> the tag, its commit and the release file of each target.
-    "java" names the runtime of a version that does not run on JAVA."""
+    "java" names the runtime of a version that does not run on JAVA, and
+    "violation_exit_code" is 0 for one that exits 0 on a violation."""
     path = mc.ROOT / "backfill.json"
     return json.loads(path.read_text()) if path.exists() else {}
 
@@ -75,7 +76,7 @@ def pin(checker_id: str, tags: list[str]) -> None:
         }
         found = pins.setdefault(checker_id, {})
         old = found.setdefault(version, entry)
-        if {k: v for k, v in old.items() if k != "java"} != entry:
+        if {k: v for k, v in old.items() if k not in ("java", mc.QUIRK)} != entry:
             raise SystemExit(f"{checker_id} {version}: upstream no longer matches backfill.json")
         print(checker_id, version, *urls)
     (mc.ROOT / "backfill.json").write_text(json.dumps(pins, indent=2) + "\n")
@@ -178,6 +179,7 @@ def apply(checker_id: str, version: str) -> None:
         "commit": entry["commit"],
         "download": {t: old.get(t, {}) | found for t, found in entry["download"].items()},
     }
+    checker |= {k: entry[k] for k in (mc.QUIRK,) if k in entry}
     if entry.get("snapshot"):  # its version is not a tag of upstream
         checker["snapshot"] = version
     (mc.ROOT / "manifest.json").write_text(json.dumps(checkers, indent=2) + "\n")

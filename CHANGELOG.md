@@ -6,6 +6,7 @@
 - `registry.json` names the current version of each checker in `latest`, and lists the build to take last.
 - Keep each build of TLC's rolling `v1.8.0` release, as `tlc@1.8.0-g<commit>`. `tlc` and `tlc@1.8.0` mean what they did.
 - Publish older upstream versions, which `backfill.json` pins, starting with TLC 1.7.x.
+- TLC 1.5.6 and 1.5.7 exit 0 on a violation, as upstream shipped them. Their entries say `violation_exit_code: 0`.
 - A release copies the archive of a checker that did not change since the previous one, instead of building it again.
 - The upstream pins are the `commit` fields of `manifest.json`, in place of submodules.
 - Publish `registry.json`, every build of every checker with its URL and SHA-256, our own and upstream's. It only grows.

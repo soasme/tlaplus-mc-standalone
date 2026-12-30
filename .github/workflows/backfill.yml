@@ -164,8 +164,12 @@ jobs:
             tag=backfill-$day.$n n=$((n + 1))
           done
           python3 scripts/mc.py index --backfill "$tag" dist
+          quirks=$(jq -r '[.artifacts[] | select(.violation_exit_code == 0) |
+              "- \(.checker) \(.version) exits 0 on a violation: read its output, not its exit status."]
+            | unique | join("\n")' dist/index.json)
           gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" \
-            --notes "Upstream versions beside the current pins. index.json lists the files."
+            --notes "Upstream versions beside the current pins. index.json lists the files.
+          $quirks"
           gh release edit "$tag" --draft=false --latest=false
       # versions.json of the latest release is what clients read, so one more
       # release has to list this one.
