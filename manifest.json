@@ -191,6 +191,18 @@
       "violation": "Invariant BelowThree is violated"
     },
     "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/tlaplus-x/tlx/releases/download/{tag}/tlx-x86_64-unknown-linux-gnu-{tag}.tar.gz",
+        "sha256": "8230379c2880c438c32c12e2e5776868cce8c0b8e568df6b2a9e5d99eb340639",
+        "upstream_program": "tlx",
+        "point": true
+      },
+      "linux-arm64": {
+        "url": "https://github.com/tlaplus-x/tlx/releases/download/{tag}/tlx-aarch64-unknown-linux-gnu-{tag}.tar.gz",
+        "sha256": "cefc86ec9535c65e8e99362ab8072974f7ff33a0ad6e1f626e41f6c6dd1285cd",
+        "upstream_program": "tlx",
+        "point": true
+      },
       "macos-arm64": {
         "url": "https://github.com/tlaplus-x/tlx/releases/download/{tag}/tlx-aarch64-apple-darwin-{tag}.tar.gz",
         "sha256": "6bbeb5a4a418bb07f49e82ab610a821d701944bfb0af43f58eac0a50f0371ce1",
@@ -222,6 +234,12 @@
       "violation": "Invariant .*violated"
     },
     "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/fabracht/tla-rs/releases/download/{tag}/tla-linux-amd64",
+        "sha256": "7b7eedbfa5f1712c5000b0d4125c3f4c1aeb6f68d688afba8a294d23681633ec",
+        "upstream_program": ".",
+        "point": true
+      },
       "macos-arm64": {
         "url": "https://github.com/fabracht/tla-rs/releases/download/{tag}/tla-macos-arm64",
         "sha256": "e82b7d47af95027ae0a131c13dfbc38fc551a37075f86b6ec50378440d99ed92",
@@ -307,6 +325,18 @@
       "violation": "Invariant BelowThree is violated"
     },
     "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "c6206bce82330345088ddfb205455dec5687e5fc84af649a4233534f27ec06ae",
+        "upstream_program": "tlc-rs",
+        "point": true
+      },
+      "linux-arm64": {
+        "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "90bf2e24a349d720183dd17b10f98c596b00e0ce4daf0597805491bc4455bc75",
+        "upstream_program": "tlc-rs",
+        "point": true
+      },
       "macos-arm64": {
         "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-aarch64-apple-darwin.tar.gz",
         "sha256": "d676f3f102d174298f849c39f012d189ecc21624d6aad2cca85eb0d64f685ff8",
@@ -472,6 +502,12 @@
       "violation": "Invariant BelowThree is violated"
     },
     "download": {
+      "linux-x86_64": {
+        "url": "https://github.com/danialhasan/fasttlc/releases/download/{tag}/fasttlc-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "ad6ec5369b0cedc99cf391925760ad465c3f38087c29e672cd1e45be20faddae",
+        "upstream_program": "fasttlc",
+        "point": true
+      },
       "macos-arm64": {
         "url": "https://github.com/danialhasan/fasttlc/releases/download/{tag}/fasttlc-aarch64-apple-darwin.tar.gz",
         "sha256": "1a92e8fd0147846bd1a74b31ad76bcd427979b1bd48a6e4d8e8d71e3956fcee2",

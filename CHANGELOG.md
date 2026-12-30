@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stop building tlx and tlc-rs for Linux, and tla-rs and fasttlc for Linux x86-64: `registry.json` points at upstream's files, which need glibc 2.39. `index.json` has no such build from the next release for tlx and tlc-rs, and for the others once their pins move.
 - `registry.json` points at the release files of the native checkers' older versions, in place of packaging them. Linux entries name their `glibc` floor.
 - `registry.json` names the current version of each checker in `latest`, and lists the build to take last.
 - Keep each build of TLC's rolling `v1.8.0` release, as `tlc@1.8.0-g<commit>`. `tlc` and `tlc@1.8.0` mean what they did.
