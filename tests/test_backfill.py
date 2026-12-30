@@ -1,6 +1,7 @@
 import json
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import backfill
 import mc
+import registry
 
 
 def test_release_file() -> None:
@@ -57,3 +59,22 @@ def test_backfill_index(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
         ("1.7.3", "a"),
         ("1.7.4", "b"),
     ]
+
+
+def test_snapshot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    jar = tmp_path / "tla2tools.jar"
+    with zipfile.ZipFile(jar, "w") as z:
+        lines = f"Build-TimeStamp: 2026-12-27T01:43:09Z\r\nX-Git-Revision: {'5' * 40}\r\n"
+        z.writestr("META-INF/MANIFEST.MF", lines)
+    (tmp_path / "manifest.json").write_text(json.dumps({"tlc": {"targets": ["linux-x86_64"]}}))
+    monkeypatch.setattr(mc, "ROOT", tmp_path)
+    monkeypatch.setattr(mc, "download", lambda url, directory: jar)
+    monkeypatch.setattr(mc, "remote_refs", lambda url: {})
+    assert backfill.snapshot(backfill.ROLLING) == "tlc@1.8.0-20261227-g5555555"
+    assert backfill.load()["tlc"]["1.8.0-20261227-g5555555"]["commit"] == "5" * 40
+    # The rolling release is published once: by its tag, then by registry.json.
+    monkeypatch.setattr(mc, "remote_refs", lambda url: {f"refs/tags/tlc-{'5' * 12}": ""})
+    assert backfill.snapshot(backfill.ROLLING) == ""
+    monkeypatch.setattr(mc, "remote_refs", lambda url: {})
+    monkeypatch.setattr(registry, "load", lambda: [{"checker": "tlc", "commit": "5" * 40}])
+    assert backfill.snapshot(backfill.ROLLING) == ""

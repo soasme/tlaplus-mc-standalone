@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Keep each build of TLC's rolling `v1.8.0` release, as `tlc@1.8.0-<day>-g<commit>`.
 - Publish older upstream versions, which `backfill.json` pins, starting with TLC 1.7.x.
 - A release copies the archive of a checker that did not change since the previous one, instead of building it again.
 - The upstream pins are the `commit` fields of `manifest.json`, in place of submodules.

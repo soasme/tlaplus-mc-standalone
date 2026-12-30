@@ -51,6 +51,13 @@ release keeps it until the next release.
 
 Anything pinned to a release, such as TLC's jar, breaks when it is deleted.
 
+## TLC's rolling release
+
+Upstream rebuilds the `tla2tools.jar` of its `v1.8.0` release in place. The
+`backfill` workflow reads it daily. A commit that the repository does not have is
+published once, in the release `tlc-<commit>`, as
+`tlc@1.8.0-<build day>-g<commit>`. No snapshot is ever removed.
+
 ## Older versions
 
 `backfill.json` pins older upstream versions: the tag, its commit, and the

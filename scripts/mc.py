@@ -436,7 +436,9 @@ def build(checker_id: str, target: str) -> Path:
     checker = manifest()[checker_id]
     src = ROOT / "upstream" / checker_id
     head = git(src, "rev-parse", "HEAD")
-    if "held" in checker:
+    if "snapshot" in checker:  # backfill.py's, of a rolling release
+        pinned = checker["snapshot"]
+    elif "held" in checker:
         if not held_at(checker, head):
             raise SystemExit(
                 f"{checker_id}: upstream/{checker_id} is at {head}, not {checker['held']}"

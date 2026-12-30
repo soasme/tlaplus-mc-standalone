@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""Publish older upstream versions, which backfill.json pins.
+"""Publish upstream versions beside the current pins: older releases, which
+backfill.json pins, and each build of TLC's rolling release.
 
 backfill.py pin CHECKER TAG...
 backfill.py plan "CHECKER@VERSION..."
 backfill.py apply CHECKER VERSION
+backfill.py snapshot [URL]
 """
 
 import argparse
 import json
 import tempfile
+import zipfile
 from pathlib import Path
 
 import mc
+import registry
+
+# Upstream replaces the jar of this release with each new build.
+ROLLING = "https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar"
 
 # Upstream's names for the release file, where the manifest's one does not serve
 # every version.
@@ -70,6 +77,40 @@ def pin(checker_id: str, tags: list[str]) -> None:
     (mc.ROOT / "backfill.json").write_text(json.dumps(pins, indent=2) + "\n")
 
 
+def jar_build(jar: Path) -> tuple[str, str]:
+    """The commit and the day, as YYYYMMDD, that a tla2tools.jar was built from and on."""
+    with zipfile.ZipFile(jar) as z:
+        lines = z.read("META-INF/MANIFEST.MF").decode().splitlines()
+    attributes = dict(line.split(": ", 1) for line in lines if ": " in line)
+    day = attributes["Build-TimeStamp"][:10].replace("-", "")
+    return attributes["X-Git-Revision"], day
+
+
+def snapshot(url: str) -> str:
+    """Pins TLC's jar at url in backfill.json and returns its "tlc@VERSION". For
+    the rolling release, "" if this repository already has its commit."""
+    with tempfile.TemporaryDirectory() as tmp:
+        jar = mc.download(url, Path(tmp))
+        commit, day = jar_build(jar)
+        digest = mc.sha256(jar)
+    checker = mc.manifest()["tlc"]
+    if url == ROLLING:
+        cached = any(a["checker"] == "tlc" and a["commit"] == commit for a in registry.load())
+        # registry.json follows a release by up to a day: its tag is there at once.
+        if cached or f"refs/tags/tlc-{commit[:12]}" in mc.remote_refs(registry.OURS):
+            return ""
+    version = f"1.8.0-{day}-g{commit[:7]}"
+    pins = load()
+    pins.setdefault("tlc", {})[version] = {
+        "tag": "v1.8.0",
+        "commit": commit,
+        "snapshot": True,
+        "download": {t: {"url": url, "sha256": digest} for t in checker["targets"]},
+    }
+    (mc.ROOT / "backfill.json").write_text(json.dumps(pins, indent=2) + "\n")
+    return f"tlc@{version}"
+
+
 def plan(wanted: str) -> list[dict]:
     """The build matrix of each CHECKER@VERSION."""
     checkers, pins = mc.manifest(), load()
@@ -107,6 +148,8 @@ def apply(checker_id: str, version: str) -> None:
         "commit": entry["commit"],
         "download": {t: old.get(t, {}) | found for t, found in entry["download"].items()},
     }
+    if entry.get("snapshot"):  # its version is not a tag of upstream
+        checker["snapshot"] = version
     (mc.ROOT / "manifest.json").write_text(json.dumps(checkers, indent=2) + "\n")
 
 
@@ -120,13 +163,16 @@ def main() -> None:
     p = commands.add_parser("apply")
     p.add_argument("checker")
     p.add_argument("version")
+    commands.add_parser("snapshot").add_argument("url", nargs="?", default=ROLLING)
     args = parser.parse_args()
     if args.command == "pin":
         pin(args.checker, args.tags)
     elif args.command == "plan":
         print(json.dumps(plan(args.wanted)))
-    else:
+    elif args.command == "apply":
         apply(args.checker, args.version)
+    else:
+        print(snapshot(args.url))
 
 
 if __name__ == "__main__":
