@@ -282,7 +282,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.8.1",
+    "version": "v0.9.0",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -301,12 +301,12 @@
     "download": {
       "macos-arm64": {
         "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-aarch64-apple-darwin.tar.gz",
-        "sha256": "ccd43c2e3bf4ac7247ba83d0c258980f2761519bac9a0e8f396256eec4e77154",
+        "sha256": "d676f3f102d174298f849c39f012d189ecc21624d6aad2cca85eb0d64f685ff8",
         "program": "tlc-rs"
       },
       "macos-x86_64": {
         "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-x86_64-apple-darwin.tar.gz",
-        "sha256": "c4c6828da26029956f197f8bdc77d86d67ce070c2f4361978de4409833f98e1d",
+        "sha256": "08fbd00a1e967943ef4c2ad2b9fba9e694e9447a9d13175a1f507d01727493d7",
         "program": "tlc-rs"
       }
     }
