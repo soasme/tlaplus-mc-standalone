@@ -351,12 +351,16 @@ def test_reuse(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     found = {"index.json": {"artifacts": [artifact]}, "manifest.json": {"c": {"commit": "1"}}}
     checkers = {"c": {"commit": "1", "targets": ["linux-x86_64"]}}
     monkeypatch.setattr(mc, "manifest", lambda rev=None: checkers)
-    monkeypatch.setattr(mc, "asset", lambda tag, name: found[name])
+    asked = []
+    monkeypatch.setattr(mc, "asset", lambda tag, name: asked.append(tag) or found[name])
     monkeypatch.setattr(mc, "gh", lambda *args: json.dumps({"assets": assets}))
     monkeypatch.setattr(mc, "download", lambda url, d: Path(shutil.copy(published / url, d / url)))
     mc.reuse("20260101", out)
     assert (out / "c-1-linux-x86_64.json").read_bytes() == info
     assert (out / "c-1-source.tar.gz").read_bytes() == b"source"
+    monkeypatch.setattr(mc, "KEPT", {"c": "20251231"})
+    mc.reuse("20260101", tmp_path / "kept")
+    assert asked[-1] == "20251231"
     checkers["c"]["commit"] = "2"
     with pytest.raises(SystemExit, match="not built"):
         mc.reuse("20260101", tmp_path / "published")

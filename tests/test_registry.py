@@ -77,8 +77,8 @@ def test_upstream(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         registry.upstream("c", checker, set())
 
 
-# What every TLC name published so far installs. Projects pin these: a change here
-# breaks them.
+# What each TLC name installs: the archives of release 20261229, and of the one
+# release of a121004. Projects pin these, so a change here breaks them.
 TLC_NAMES = {
     "1.8.0": {
         "linux-arm64": "35c530ec3076aeed986e3481cb855bc5d221de44fa735fae7e0f80daea59a01b",
@@ -102,8 +102,10 @@ TLC_NAMES = {
 
 
 def test_old_names_keep_their_archives() -> None:
-    served: dict[str, dict[str, str]] = {}
-    for a in registry.load():
-        if a["checker"] == "tlc":
-            served.setdefault(a["version"], {})[a["target"]] = a["sha256"]
-    assert {name: served[name] for name in TLC_NAMES} == TLC_NAMES
+    for release in ("20261229", "tlc-a121004b223a"):
+        served: dict[str, dict[str, str]] = {}
+        for a in registry.load():
+            if a["checker"] == "tlc" and f"/download/{release}/" in a["url"]:
+                served.setdefault(a["version"], {})[a["target"]] = a["sha256"]
+        assert served == {name: TLC_NAMES[name] for name in served}
+    assert mc.KEPT["tlc"] == "20261229"

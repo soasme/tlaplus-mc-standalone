@@ -67,7 +67,8 @@ snapshot is ever removed.
 - `tlc@1.8.0-g<commit>` and `tlc@1.8.0-pre+<commit>`: one build each, for good.
 
 A snapshot changes neither `tlc` nor `tlc@1.8.0`: its release is never the
-latest, and no published name gets another archive.
+latest, and no published name gets another archive. Each release copies TLC's
+archives from release `20261229` (`KEPT` in `scripts/mc.py`) until the pin moves.
 
 ## Older versions
 

@@ -17,6 +17,7 @@ mc.py table
 
 import argparse
 import fnmatch
+import functools
 import hashlib
 import json
 import os
@@ -531,23 +532,36 @@ def extract_jar(info: dict, archive: Path, base: str) -> dict:
     return {"commit": info["commit"], "url": f"{base}/{jar.name}", "sha256": digest}
 
 
+# A release copies these from the release named, not from the latest one, so that the
+# names they have keep the same archive. Remove one when its pin moves.
+KEPT = {"tlc": "20261229"}
+
+
 def reuse(release: str, directory: Path) -> None:
     """Takes into directory, from the release, each checker and target of the manifest
-    that was not built there: its archive, and its source archive if it has one."""
+    that was not built there: its archive, and its source archive if it has one.
+    A checker in KEPT comes from the release named there."""
     directory.mkdir(exist_ok=True)
     built = [json.loads(f.read_text()) for f in directory.glob("*.json")]
     have = {(info["checker"], info["target"]) for info in built}
-    index, resolved = asset(release, "index.json"), asset(release, "manifest.json")
-    listed = json.loads(gh("release", "view", release, "--json", "assets"))["assets"]
-    urls = {a["name"]: a["url"] for a in listed}
-    old = {(a["checker"], a["target"]): a for a in index["artifacts"] if "alias_of" not in a}
+
+    @functools.cache
+    def published(tag: str) -> tuple[dict, dict, dict]:
+        index, resolved = asset(tag, "index.json"), asset(tag, "manifest.json")
+        listed = json.loads(gh("release", "view", tag, "--json", "assets"))["assets"]
+        artifacts = [a for a in index["artifacts"] if "alias_of" not in a]
+        old = {(a["checker"], a["target"]): a for a in artifacts}
+        return old, resolved, {a["name"]: a["url"] for a in listed}
+
     for checker_id, checker in manifest().items():
+        source_release = KEPT.get(checker_id, release)
         for target in checker["targets"]:
             if (checker_id, target) in have:
                 continue
+            old, resolved, urls = published(source_release)
             found = old.get((checker_id, target))
             if not found or resolved[checker_id]["commit"] != checker["commit"]:
-                raise SystemExit(f"{checker_id} {target} is not built, and not in {release}")
+                raise SystemExit(f"{checker_id} {target} is not built, and not in {source_release}")
             archive = download(found["url"], directory)
             if sha256(archive) != found["sha256"]:
                 raise SystemExit(f"{found['url']} does not have SHA-256 {found['sha256']}")
