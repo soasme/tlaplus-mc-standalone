@@ -109,6 +109,72 @@
           "sha256": "8cce75caa1e59d0b0483bb8fb881ba33825edce8b2d98aba59d66ce685dd3d1a"
         }
       }
+    },
+    "1.6.0": {
+      "tag": "v1.6.0",
+      "commit": "0cae24f399ef687032220bceb9926806ad14de3b",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.6.0/tla2tools.jar",
+          "sha256": "71ce43150b6ee0a76cc33849ec45b2c6ae4323dc933b0acaef0928668ed0de72"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.6.0/tla2tools.jar",
+          "sha256": "71ce43150b6ee0a76cc33849ec45b2c6ae4323dc933b0acaef0928668ed0de72"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.6.0/tla2tools.jar",
+          "sha256": "71ce43150b6ee0a76cc33849ec45b2c6ae4323dc933b0acaef0928668ed0de72"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.6.0/tla2tools.jar",
+          "sha256": "71ce43150b6ee0a76cc33849ec45b2c6ae4323dc933b0acaef0928668ed0de72"
+        }
+      }
+    },
+    "1.5.7": {
+      "tag": "v1.5.7",
+      "commit": "bfdbe00e3d0638b46a29ca408c91c0e17d832661",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.5.7/tla2tools.jar",
+          "sha256": "1626add371f8e198ea23f86d16d0c72166978456baaa61f1afec901283b92595"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.5.7/tla2tools.jar",
+          "sha256": "1626add371f8e198ea23f86d16d0c72166978456baaa61f1afec901283b92595"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.5.7/tla2tools.jar",
+          "sha256": "1626add371f8e198ea23f86d16d0c72166978456baaa61f1afec901283b92595"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.5.7/tla2tools.jar",
+          "sha256": "1626add371f8e198ea23f86d16d0c72166978456baaa61f1afec901283b92595"
+        }
+      }
+    },
+    "1.5.6": {
+      "tag": "v1.5.6",
+      "commit": "2cf41975209078368ae974e1af519c1aeb1cf4be",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.5.6/tla2tools.jar",
+          "sha256": "a5400b857b1e4d9e17bf0a3e1c4b57fa3e98c657e3791bfba93f7013bc5574c1"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.5.6/tla2tools.jar",
+          "sha256": "a5400b857b1e4d9e17bf0a3e1c4b57fa3e98c657e3791bfba93f7013bc5574c1"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.5.6/tla2tools.jar",
+          "sha256": "a5400b857b1e4d9e17bf0a3e1c4b57fa3e98c657e3791bfba93f7013bc5574c1"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.5.6/tla2tools.jar",
+          "sha256": "a5400b857b1e4d9e17bf0a3e1c4b57fa3e98c657e3791bfba93f7013bc5574c1"
+        }
+      }
     }
   },
   "apalache": {
@@ -175,6 +241,3152 @@
         "macos-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.60.0/apalache-0.60.0.tgz",
           "sha256": "a44f4eab0ce833accc35f029a11734403fabe21595391cb496fd13cce04e4136"
+        }
+      }
+    },
+    "0.62.4": {
+      "tag": "v0.62.4",
+      "commit": "7954daf7563a69cce9d0b89c8542e40bf46f7c6e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.4/apalache-0.62.4.tgz",
+          "sha256": "b781b53bba32fac14ac2e02b0332e1dc2edc64cb7b850c0608d8142cc7aa2ef4"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.4/apalache-0.62.4.tgz",
+          "sha256": "b781b53bba32fac14ac2e02b0332e1dc2edc64cb7b850c0608d8142cc7aa2ef4"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.4/apalache-0.62.4.tgz",
+          "sha256": "b781b53bba32fac14ac2e02b0332e1dc2edc64cb7b850c0608d8142cc7aa2ef4"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.4/apalache-0.62.4.tgz",
+          "sha256": "b781b53bba32fac14ac2e02b0332e1dc2edc64cb7b850c0608d8142cc7aa2ef4"
+        }
+      }
+    },
+    "0.62.3": {
+      "tag": "v0.62.3",
+      "commit": "3eb15b253482005222fabbf50bb7aae501eb9f8d",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.3/apalache-0.62.3.tgz",
+          "sha256": "14482cc91a3184cf5612d304a245c25126c01cf7ef0a8fe9d56bcf174167850e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.3/apalache-0.62.3.tgz",
+          "sha256": "14482cc91a3184cf5612d304a245c25126c01cf7ef0a8fe9d56bcf174167850e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.3/apalache-0.62.3.tgz",
+          "sha256": "14482cc91a3184cf5612d304a245c25126c01cf7ef0a8fe9d56bcf174167850e"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.3/apalache-0.62.3.tgz",
+          "sha256": "14482cc91a3184cf5612d304a245c25126c01cf7ef0a8fe9d56bcf174167850e"
+        }
+      }
+    },
+    "0.62.2": {
+      "tag": "v0.62.2",
+      "commit": "f0dec9869147626c1bf9375b94d3603826b5b847",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.2/apalache-0.62.2.tgz",
+          "sha256": "765f610537281a0f25b8c30f2554f19523e2859c824e80e62276653ee23c10e2"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.2/apalache-0.62.2.tgz",
+          "sha256": "765f610537281a0f25b8c30f2554f19523e2859c824e80e62276653ee23c10e2"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.2/apalache-0.62.2.tgz",
+          "sha256": "765f610537281a0f25b8c30f2554f19523e2859c824e80e62276653ee23c10e2"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.2/apalache-0.62.2.tgz",
+          "sha256": "765f610537281a0f25b8c30f2554f19523e2859c824e80e62276653ee23c10e2"
+        }
+      }
+    },
+    "0.62.1": {
+      "tag": "v0.62.1",
+      "commit": "a321771ffe60fc4ef13aa8766b94c89f83a14d1b",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.1/apalache-0.62.1.tgz",
+          "sha256": "93fef2f381d30465eff906a2d6afa3358cb2c9adf6a8aad3bec0ded4f45432bb"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.1/apalache-0.62.1.tgz",
+          "sha256": "93fef2f381d30465eff906a2d6afa3358cb2c9adf6a8aad3bec0ded4f45432bb"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.1/apalache-0.62.1.tgz",
+          "sha256": "93fef2f381d30465eff906a2d6afa3358cb2c9adf6a8aad3bec0ded4f45432bb"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.1/apalache-0.62.1.tgz",
+          "sha256": "93fef2f381d30465eff906a2d6afa3358cb2c9adf6a8aad3bec0ded4f45432bb"
+        }
+      }
+    },
+    "0.59.0": {
+      "tag": "v0.59.0",
+      "commit": "ade8a9dff9fc3ea9df1a520d56f68e3274cca006",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.59.0/apalache-0.59.0.tgz",
+          "sha256": "e8946fc511cac091f63f65da854f720be955f19dfe703ebbfef3095700c920d0"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.59.0/apalache-0.59.0.tgz",
+          "sha256": "e8946fc511cac091f63f65da854f720be955f19dfe703ebbfef3095700c920d0"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.59.0/apalache-0.59.0.tgz",
+          "sha256": "e8946fc511cac091f63f65da854f720be955f19dfe703ebbfef3095700c920d0"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.59.0/apalache-0.59.0.tgz",
+          "sha256": "e8946fc511cac091f63f65da854f720be955f19dfe703ebbfef3095700c920d0"
+        }
+      }
+    },
+    "0.58.3": {
+      "tag": "v0.58.3",
+      "commit": "f4ac7ff7ab9554946266361c3bfdaf82fae1bacf",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.3/apalache-0.58.3.tgz",
+          "sha256": "ba622db9538aebf942cc7a7815f942a6b2b419012707e16dfdc25a73ff95d0a5"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.3/apalache-0.58.3.tgz",
+          "sha256": "ba622db9538aebf942cc7a7815f942a6b2b419012707e16dfdc25a73ff95d0a5"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.3/apalache-0.58.3.tgz",
+          "sha256": "ba622db9538aebf942cc7a7815f942a6b2b419012707e16dfdc25a73ff95d0a5"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.3/apalache-0.58.3.tgz",
+          "sha256": "ba622db9538aebf942cc7a7815f942a6b2b419012707e16dfdc25a73ff95d0a5"
+        }
+      }
+    },
+    "0.58.2": {
+      "tag": "v0.58.2",
+      "commit": "850292ff6f038b52c9b12052eb5479e218168276",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.2/apalache-0.58.2.tgz",
+          "sha256": "1c59bd176815743431a21fc0281c384416a6bdefb253243df28a1592b7161794"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.2/apalache-0.58.2.tgz",
+          "sha256": "1c59bd176815743431a21fc0281c384416a6bdefb253243df28a1592b7161794"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.2/apalache-0.58.2.tgz",
+          "sha256": "1c59bd176815743431a21fc0281c384416a6bdefb253243df28a1592b7161794"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.2/apalache-0.58.2.tgz",
+          "sha256": "1c59bd176815743431a21fc0281c384416a6bdefb253243df28a1592b7161794"
+        }
+      }
+    },
+    "0.58.0": {
+      "tag": "v0.58.0",
+      "commit": "711dce6b65eb91ff1b5be5bd8490f0dba44dcc97",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.0/apalache-0.58.0.tgz",
+          "sha256": "55b4da129140b3b6b4106b31eddf36b5f49d896bf2ec8b4cf81c93bc37b9b3d7"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.0/apalache-0.58.0.tgz",
+          "sha256": "55b4da129140b3b6b4106b31eddf36b5f49d896bf2ec8b4cf81c93bc37b9b3d7"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.0/apalache-0.58.0.tgz",
+          "sha256": "55b4da129140b3b6b4106b31eddf36b5f49d896bf2ec8b4cf81c93bc37b9b3d7"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.58.0/apalache-0.58.0.tgz",
+          "sha256": "55b4da129140b3b6b4106b31eddf36b5f49d896bf2ec8b4cf81c93bc37b9b3d7"
+        }
+      }
+    },
+    "0.57.1": {
+      "tag": "v0.57.1",
+      "commit": "a9d9f8267db1c9d24f864eaf7610450496447f25",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.57.1/apalache-0.57.1.tgz",
+          "sha256": "90031a3339e2e998f544131f6464627bb370403afaa498c3402954bb660a448d"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.57.1/apalache-0.57.1.tgz",
+          "sha256": "90031a3339e2e998f544131f6464627bb370403afaa498c3402954bb660a448d"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.57.1/apalache-0.57.1.tgz",
+          "sha256": "90031a3339e2e998f544131f6464627bb370403afaa498c3402954bb660a448d"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.57.1/apalache-0.57.1.tgz",
+          "sha256": "90031a3339e2e998f544131f6464627bb370403afaa498c3402954bb660a448d"
+        }
+      }
+    },
+    "0.57.0": {
+      "tag": "v0.57.0",
+      "commit": "635865a13998751a2955bf76552a79bb43d69bc5",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.57.0/apalache-0.57.0.tgz",
+          "sha256": "b0eab09c832750cb731786480c48a2768a48d77016b48475fb3945166e350244"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.57.0/apalache-0.57.0.tgz",
+          "sha256": "b0eab09c832750cb731786480c48a2768a48d77016b48475fb3945166e350244"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.57.0/apalache-0.57.0.tgz",
+          "sha256": "b0eab09c832750cb731786480c48a2768a48d77016b48475fb3945166e350244"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.57.0/apalache-0.57.0.tgz",
+          "sha256": "b0eab09c832750cb731786480c48a2768a48d77016b48475fb3945166e350244"
+        }
+      }
+    },
+    "0.56.1": {
+      "tag": "v0.56.1",
+      "commit": "70cdaf4bbf491c1741f2b489158d630a2c51239d",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.56.1/apalache-0.56.1.tgz",
+          "sha256": "a61c07569d7195ddc589f01037fa10fafef4fb0796af2f1c9cb45226375dfbfc"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.56.1/apalache-0.56.1.tgz",
+          "sha256": "a61c07569d7195ddc589f01037fa10fafef4fb0796af2f1c9cb45226375dfbfc"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.56.1/apalache-0.56.1.tgz",
+          "sha256": "a61c07569d7195ddc589f01037fa10fafef4fb0796af2f1c9cb45226375dfbfc"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.56.1/apalache-0.56.1.tgz",
+          "sha256": "a61c07569d7195ddc589f01037fa10fafef4fb0796af2f1c9cb45226375dfbfc"
+        }
+      }
+    },
+    "0.56.0": {
+      "tag": "v0.56.0",
+      "commit": "cd7a205df8a6ff00230016eaa644913a9081812c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.56.0/apalache-0.56.0.tgz",
+          "sha256": "62603e840896eeca6538e11152435b456067a1f5e82fd58b297e383405526e73"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.56.0/apalache-0.56.0.tgz",
+          "sha256": "62603e840896eeca6538e11152435b456067a1f5e82fd58b297e383405526e73"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.56.0/apalache-0.56.0.tgz",
+          "sha256": "62603e840896eeca6538e11152435b456067a1f5e82fd58b297e383405526e73"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.56.0/apalache-0.56.0.tgz",
+          "sha256": "62603e840896eeca6538e11152435b456067a1f5e82fd58b297e383405526e73"
+        }
+      }
+    },
+    "0.55.0": {
+      "tag": "v0.55.0",
+      "commit": "40852842d495319b122e9ef58de5ffbbfd981dfb",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.55.0/apalache-0.55.0.tgz",
+          "sha256": "b81f1c51310c0117819ad5325de030bdddbb2697c0a7a3c17efaecd883bc896c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.55.0/apalache-0.55.0.tgz",
+          "sha256": "b81f1c51310c0117819ad5325de030bdddbb2697c0a7a3c17efaecd883bc896c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.55.0/apalache-0.55.0.tgz",
+          "sha256": "b81f1c51310c0117819ad5325de030bdddbb2697c0a7a3c17efaecd883bc896c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.55.0/apalache-0.55.0.tgz",
+          "sha256": "b81f1c51310c0117819ad5325de030bdddbb2697c0a7a3c17efaecd883bc896c"
+        }
+      }
+    },
+    "0.54.0": {
+      "tag": "v0.54.0",
+      "commit": "22b5815175aa556db4d95008cd67713c7a501529",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.54.0/apalache-0.54.0.tgz",
+          "sha256": "cd43472a1e391af33027bd452dc825ab521cfec877ee67291dc72909150112e3"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.54.0/apalache-0.54.0.tgz",
+          "sha256": "cd43472a1e391af33027bd452dc825ab521cfec877ee67291dc72909150112e3"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.54.0/apalache-0.54.0.tgz",
+          "sha256": "cd43472a1e391af33027bd452dc825ab521cfec877ee67291dc72909150112e3"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.54.0/apalache-0.54.0.tgz",
+          "sha256": "cd43472a1e391af33027bd452dc825ab521cfec877ee67291dc72909150112e3"
+        }
+      }
+    },
+    "0.52.2": {
+      "tag": "v0.52.2",
+      "commit": "91035608a3a4e2157962c22606f45f41af6a6be8",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.2/apalache-0.52.2.tgz",
+          "sha256": "e0ebea7e45c8f99df8d92f2755101dda84ab71df06d1ec3a21955d3b53a886e2"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.2/apalache-0.52.2.tgz",
+          "sha256": "e0ebea7e45c8f99df8d92f2755101dda84ab71df06d1ec3a21955d3b53a886e2"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.2/apalache-0.52.2.tgz",
+          "sha256": "e0ebea7e45c8f99df8d92f2755101dda84ab71df06d1ec3a21955d3b53a886e2"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.2/apalache-0.52.2.tgz",
+          "sha256": "e0ebea7e45c8f99df8d92f2755101dda84ab71df06d1ec3a21955d3b53a886e2"
+        }
+      }
+    },
+    "0.52.1": {
+      "tag": "v0.52.1",
+      "commit": "26d199a2ca64ff18996b103821396742ac16604a",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.1/apalache-0.52.1.tgz",
+          "sha256": "c539711703fd2550d8e065e486f0cbc8286846e14c16e92ef93ba3ece0149ef3"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.1/apalache-0.52.1.tgz",
+          "sha256": "c539711703fd2550d8e065e486f0cbc8286846e14c16e92ef93ba3ece0149ef3"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.1/apalache-0.52.1.tgz",
+          "sha256": "c539711703fd2550d8e065e486f0cbc8286846e14c16e92ef93ba3ece0149ef3"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.1/apalache-0.52.1.tgz",
+          "sha256": "c539711703fd2550d8e065e486f0cbc8286846e14c16e92ef93ba3ece0149ef3"
+        }
+      }
+    },
+    "0.52.0": {
+      "tag": "v0.52.0",
+      "commit": "0e3ce9043bb314efd13aaa4f0e12553397992c31",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.0/apalache-0.52.0.tgz",
+          "sha256": "9d7161467359bafcbed342691fc60648f514231ee6a51572ed375c6775b3dc6c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.0/apalache-0.52.0.tgz",
+          "sha256": "9d7161467359bafcbed342691fc60648f514231ee6a51572ed375c6775b3dc6c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.0/apalache-0.52.0.tgz",
+          "sha256": "9d7161467359bafcbed342691fc60648f514231ee6a51572ed375c6775b3dc6c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.52.0/apalache-0.52.0.tgz",
+          "sha256": "9d7161467359bafcbed342691fc60648f514231ee6a51572ed375c6775b3dc6c"
+        }
+      }
+    },
+    "0.51.1": {
+      "tag": "v0.51.1",
+      "commit": "48b9aca0ca43fea1753075ae5630bd83f4dace48",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.51.1/apalache-0.51.1.tgz",
+          "sha256": "517fab97dec08509e83d66c1ff6b1f0bca3abad49ff3596a82b45fec8b436cfa"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.51.1/apalache-0.51.1.tgz",
+          "sha256": "517fab97dec08509e83d66c1ff6b1f0bca3abad49ff3596a82b45fec8b436cfa"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.51.1/apalache-0.51.1.tgz",
+          "sha256": "517fab97dec08509e83d66c1ff6b1f0bca3abad49ff3596a82b45fec8b436cfa"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.51.1/apalache-0.51.1.tgz",
+          "sha256": "517fab97dec08509e83d66c1ff6b1f0bca3abad49ff3596a82b45fec8b436cfa"
+        }
+      }
+    },
+    "0.50.3": {
+      "tag": "v0.50.3",
+      "commit": "be354704c4788696e9ed9bb262ebca778956a726",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.3/apalache-0.50.3.tgz",
+          "sha256": "4e1321a9a5e59b1601186e80684baa74e101dd6d94a5eb9703a11b6c37149725"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.3/apalache-0.50.3.tgz",
+          "sha256": "4e1321a9a5e59b1601186e80684baa74e101dd6d94a5eb9703a11b6c37149725"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.3/apalache-0.50.3.tgz",
+          "sha256": "4e1321a9a5e59b1601186e80684baa74e101dd6d94a5eb9703a11b6c37149725"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.3/apalache-0.50.3.tgz",
+          "sha256": "4e1321a9a5e59b1601186e80684baa74e101dd6d94a5eb9703a11b6c37149725"
+        }
+      }
+    },
+    "0.50.2": {
+      "tag": "v0.50.2",
+      "commit": "7556c99038a909d93a2c9de1835e49d989b16333",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.2/apalache-0.50.2.tgz",
+          "sha256": "5ae75f25292eccf50336010dc4f06e04f19d00df6b62cd30b49cd52bcbc76588"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.2/apalache-0.50.2.tgz",
+          "sha256": "5ae75f25292eccf50336010dc4f06e04f19d00df6b62cd30b49cd52bcbc76588"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.2/apalache-0.50.2.tgz",
+          "sha256": "5ae75f25292eccf50336010dc4f06e04f19d00df6b62cd30b49cd52bcbc76588"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.2/apalache-0.50.2.tgz",
+          "sha256": "5ae75f25292eccf50336010dc4f06e04f19d00df6b62cd30b49cd52bcbc76588"
+        }
+      }
+    },
+    "0.50.1": {
+      "tag": "v0.50.1",
+      "commit": "cd359190fd55961cf921e3458449918af379dfde",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.1/apalache-0.50.1.tgz",
+          "sha256": "4601ae8d1ac3f5e226ce8dc1db2df3d1bbdb9d904f3763eb982a244ed9f6ea6b"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.1/apalache-0.50.1.tgz",
+          "sha256": "4601ae8d1ac3f5e226ce8dc1db2df3d1bbdb9d904f3763eb982a244ed9f6ea6b"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.1/apalache-0.50.1.tgz",
+          "sha256": "4601ae8d1ac3f5e226ce8dc1db2df3d1bbdb9d904f3763eb982a244ed9f6ea6b"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.1/apalache-0.50.1.tgz",
+          "sha256": "4601ae8d1ac3f5e226ce8dc1db2df3d1bbdb9d904f3763eb982a244ed9f6ea6b"
+        }
+      }
+    },
+    "0.50.0": {
+      "tag": "v0.50.0",
+      "commit": "4826e53f10fa7b909270587081a032f45f37faea",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.0/apalache-0.50.0.tgz",
+          "sha256": "441c45653cc6f8938a645ab6f1561a288f16c8d49b137d52bdf906690c3f79b4"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.0/apalache-0.50.0.tgz",
+          "sha256": "441c45653cc6f8938a645ab6f1561a288f16c8d49b137d52bdf906690c3f79b4"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.0/apalache-0.50.0.tgz",
+          "sha256": "441c45653cc6f8938a645ab6f1561a288f16c8d49b137d52bdf906690c3f79b4"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.50.0/apalache-0.50.0.tgz",
+          "sha256": "441c45653cc6f8938a645ab6f1561a288f16c8d49b137d52bdf906690c3f79b4"
+        }
+      }
+    },
+    "0.49.1": {
+      "tag": "v0.49.1",
+      "commit": "d811bb05afa75d7b26ce6979b13a9fb57dda7570",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.49.1/apalache-0.49.1.tgz",
+          "sha256": "d5ae979bbb028891d0d37b70def2f7cf5aa0b44694fc6c7b237861c58e6d7ab0"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.49.1/apalache-0.49.1.tgz",
+          "sha256": "d5ae979bbb028891d0d37b70def2f7cf5aa0b44694fc6c7b237861c58e6d7ab0"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.49.1/apalache-0.49.1.tgz",
+          "sha256": "d5ae979bbb028891d0d37b70def2f7cf5aa0b44694fc6c7b237861c58e6d7ab0"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.49.1/apalache-0.49.1.tgz",
+          "sha256": "d5ae979bbb028891d0d37b70def2f7cf5aa0b44694fc6c7b237861c58e6d7ab0"
+        }
+      }
+    },
+    "0.49.0": {
+      "tag": "v0.49.0",
+      "commit": "14e338b702b731f3140d407e9dac3649b0ea2edf",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.49.0/apalache-0.49.0.tgz",
+          "sha256": "1c34d88c6d2e8053509499ffef9ab3ec086ae4af282d65b25d529d887d177562"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.49.0/apalache-0.49.0.tgz",
+          "sha256": "1c34d88c6d2e8053509499ffef9ab3ec086ae4af282d65b25d529d887d177562"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.49.0/apalache-0.49.0.tgz",
+          "sha256": "1c34d88c6d2e8053509499ffef9ab3ec086ae4af282d65b25d529d887d177562"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.49.0/apalache-0.49.0.tgz",
+          "sha256": "1c34d88c6d2e8053509499ffef9ab3ec086ae4af282d65b25d529d887d177562"
+        }
+      }
+    },
+    "0.48.1": {
+      "tag": "v0.48.1",
+      "commit": "e24d57544f5f73ef738f56dc332a6e5451e629ec",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.48.1/apalache-0.48.1.tgz",
+          "sha256": "cd0bf8aa09c3e1f0c941a25aeef90ce093873d19bcd181e6dc68d859c4da5b8c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.48.1/apalache-0.48.1.tgz",
+          "sha256": "cd0bf8aa09c3e1f0c941a25aeef90ce093873d19bcd181e6dc68d859c4da5b8c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.48.1/apalache-0.48.1.tgz",
+          "sha256": "cd0bf8aa09c3e1f0c941a25aeef90ce093873d19bcd181e6dc68d859c4da5b8c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.48.1/apalache-0.48.1.tgz",
+          "sha256": "cd0bf8aa09c3e1f0c941a25aeef90ce093873d19bcd181e6dc68d859c4da5b8c"
+        }
+      }
+    },
+    "0.48.0": {
+      "tag": "v0.48.0",
+      "commit": "8adbe7424a02bb0def46e871d8302f61e0df3831",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.48.0/apalache-0.48.0.tgz",
+          "sha256": "f92ac87d6e23a5f964608605fe7256b80efeb90a2257ed31a0ad98b9c4178a0f"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.48.0/apalache-0.48.0.tgz",
+          "sha256": "f92ac87d6e23a5f964608605fe7256b80efeb90a2257ed31a0ad98b9c4178a0f"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.48.0/apalache-0.48.0.tgz",
+          "sha256": "f92ac87d6e23a5f964608605fe7256b80efeb90a2257ed31a0ad98b9c4178a0f"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.48.0/apalache-0.48.0.tgz",
+          "sha256": "f92ac87d6e23a5f964608605fe7256b80efeb90a2257ed31a0ad98b9c4178a0f"
+        }
+      }
+    },
+    "0.47.3": {
+      "tag": "v0.47.3",
+      "commit": "68d1bfa8eb6c15a39805c51261dbf48004c86050",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.3/apalache-0.47.3.tgz",
+          "sha256": "31ca9e93071d90f224284a41f2a0d01f441683a7b9b0b1e7ed6a922b3f2f9429"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.3/apalache-0.47.3.tgz",
+          "sha256": "31ca9e93071d90f224284a41f2a0d01f441683a7b9b0b1e7ed6a922b3f2f9429"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.3/apalache-0.47.3.tgz",
+          "sha256": "31ca9e93071d90f224284a41f2a0d01f441683a7b9b0b1e7ed6a922b3f2f9429"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.3/apalache-0.47.3.tgz",
+          "sha256": "31ca9e93071d90f224284a41f2a0d01f441683a7b9b0b1e7ed6a922b3f2f9429"
+        }
+      }
+    },
+    "0.47.2": {
+      "tag": "v0.47.2",
+      "commit": "def5e8e5e3882e43fece04487e3745a94dcbf109",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.2/apalache-0.47.2.tgz",
+          "sha256": "de2e8ae4cbb38d74bd329cb77e6433289f2a149d1e6d2cbc51055a8ca80b2fb4"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.2/apalache-0.47.2.tgz",
+          "sha256": "de2e8ae4cbb38d74bd329cb77e6433289f2a149d1e6d2cbc51055a8ca80b2fb4"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.2/apalache-0.47.2.tgz",
+          "sha256": "de2e8ae4cbb38d74bd329cb77e6433289f2a149d1e6d2cbc51055a8ca80b2fb4"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.2/apalache-0.47.2.tgz",
+          "sha256": "de2e8ae4cbb38d74bd329cb77e6433289f2a149d1e6d2cbc51055a8ca80b2fb4"
+        }
+      }
+    },
+    "0.47.0": {
+      "tag": "v0.47.0",
+      "commit": "2c576d8a885ec4e9a3de0865e71b89a89beea1f7",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.0/apalache-0.47.0.tgz",
+          "sha256": "ebcf51df055ee145ff46e41d7d6eee347386a11533a8a9f80b3f9fcf8f6a1508"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.0/apalache-0.47.0.tgz",
+          "sha256": "ebcf51df055ee145ff46e41d7d6eee347386a11533a8a9f80b3f9fcf8f6a1508"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.0/apalache-0.47.0.tgz",
+          "sha256": "ebcf51df055ee145ff46e41d7d6eee347386a11533a8a9f80b3f9fcf8f6a1508"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.47.0/apalache-0.47.0.tgz",
+          "sha256": "ebcf51df055ee145ff46e41d7d6eee347386a11533a8a9f80b3f9fcf8f6a1508"
+        }
+      }
+    },
+    "0.46.2": {
+      "tag": "v0.46.2",
+      "commit": "b3ee88a1915c4c96142f50064dc1bc341b3aaa1c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.46.2/apalache-0.46.2.tgz",
+          "sha256": "d65322b44b5c9d4c9421279bc93b494ea60a507a6b6daa7d7c0e8aadf8ff0cfd"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.46.2/apalache-0.46.2.tgz",
+          "sha256": "d65322b44b5c9d4c9421279bc93b494ea60a507a6b6daa7d7c0e8aadf8ff0cfd"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.46.2/apalache-0.46.2.tgz",
+          "sha256": "d65322b44b5c9d4c9421279bc93b494ea60a507a6b6daa7d7c0e8aadf8ff0cfd"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.46.2/apalache-0.46.2.tgz",
+          "sha256": "d65322b44b5c9d4c9421279bc93b494ea60a507a6b6daa7d7c0e8aadf8ff0cfd"
+        }
+      }
+    },
+    "0.46.1": {
+      "tag": "v0.46.1",
+      "commit": "0d72eb197263cc944095817fe5c70c32a2e774b0",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.46.1/apalache-0.46.1.tgz",
+          "sha256": "de79dd9c3f07073eec2f4a4158c187c30e4071f14e168cc486fb8702adfb0ec5"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.46.1/apalache-0.46.1.tgz",
+          "sha256": "de79dd9c3f07073eec2f4a4158c187c30e4071f14e168cc486fb8702adfb0ec5"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.46.1/apalache-0.46.1.tgz",
+          "sha256": "de79dd9c3f07073eec2f4a4158c187c30e4071f14e168cc486fb8702adfb0ec5"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.46.1/apalache-0.46.1.tgz",
+          "sha256": "de79dd9c3f07073eec2f4a4158c187c30e4071f14e168cc486fb8702adfb0ec5"
+        }
+      }
+    },
+    "0.45.6": {
+      "tag": "v0.45.6",
+      "commit": "6ae92f7d5c55e8362a00e236f6e3e0be80fbf6a5",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.6/apalache-0.45.6.tgz",
+          "sha256": "f9e31cd25794e0f1438a71279b0f8a68e96a26376a09683464b6f06620ff87aa"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.6/apalache-0.45.6.tgz",
+          "sha256": "f9e31cd25794e0f1438a71279b0f8a68e96a26376a09683464b6f06620ff87aa"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.6/apalache-0.45.6.tgz",
+          "sha256": "f9e31cd25794e0f1438a71279b0f8a68e96a26376a09683464b6f06620ff87aa"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.6/apalache-0.45.6.tgz",
+          "sha256": "f9e31cd25794e0f1438a71279b0f8a68e96a26376a09683464b6f06620ff87aa"
+        }
+      }
+    },
+    "0.45.4": {
+      "tag": "v0.45.4",
+      "commit": "99508e467ca6c82d9fce6d88f142642e20f59778",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.4/apalache-0.45.4.tgz",
+          "sha256": "9de25b544200a8eadfb8fff80d1d8c1212c9767b61c4dc78295a02ca8195750e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.4/apalache-0.45.4.tgz",
+          "sha256": "9de25b544200a8eadfb8fff80d1d8c1212c9767b61c4dc78295a02ca8195750e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.4/apalache-0.45.4.tgz",
+          "sha256": "9de25b544200a8eadfb8fff80d1d8c1212c9767b61c4dc78295a02ca8195750e"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.4/apalache-0.45.4.tgz",
+          "sha256": "9de25b544200a8eadfb8fff80d1d8c1212c9767b61c4dc78295a02ca8195750e"
+        }
+      }
+    },
+    "0.45.3": {
+      "tag": "v0.45.3",
+      "commit": "0b3ae56b2bc0eb624968022bdb16bedd686d108f",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.3/apalache-0.45.3.tgz",
+          "sha256": "cde87b5023e427715312ed98e5695e8bac0e8608976de0d233560dfa13377a3f"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.3/apalache-0.45.3.tgz",
+          "sha256": "cde87b5023e427715312ed98e5695e8bac0e8608976de0d233560dfa13377a3f"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.3/apalache-0.45.3.tgz",
+          "sha256": "cde87b5023e427715312ed98e5695e8bac0e8608976de0d233560dfa13377a3f"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.3/apalache-0.45.3.tgz",
+          "sha256": "cde87b5023e427715312ed98e5695e8bac0e8608976de0d233560dfa13377a3f"
+        }
+      }
+    },
+    "0.45.2": {
+      "tag": "v0.45.2",
+      "commit": "f2813879198d7a2de0a7f8d90f81e89558d128d2",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.2/apalache-0.45.2.tgz",
+          "sha256": "d5aca2c7b3cc07b37b73a1f4bee8ccbbd0baf4c7bb7669cf6342930e2d6ff4b3"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.2/apalache-0.45.2.tgz",
+          "sha256": "d5aca2c7b3cc07b37b73a1f4bee8ccbbd0baf4c7bb7669cf6342930e2d6ff4b3"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.2/apalache-0.45.2.tgz",
+          "sha256": "d5aca2c7b3cc07b37b73a1f4bee8ccbbd0baf4c7bb7669cf6342930e2d6ff4b3"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.2/apalache-0.45.2.tgz",
+          "sha256": "d5aca2c7b3cc07b37b73a1f4bee8ccbbd0baf4c7bb7669cf6342930e2d6ff4b3"
+        }
+      }
+    },
+    "0.45.1": {
+      "tag": "v0.45.1",
+      "commit": "fb281ea125ad4778b56d5269991e3fd59698817c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.1/apalache-0.45.1.tgz",
+          "sha256": "882003aebcacfe3a0a6cb0e87ea920c2ca4de83ce5e94fe49d1f0192a74fbe27"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.1/apalache-0.45.1.tgz",
+          "sha256": "882003aebcacfe3a0a6cb0e87ea920c2ca4de83ce5e94fe49d1f0192a74fbe27"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.1/apalache-0.45.1.tgz",
+          "sha256": "882003aebcacfe3a0a6cb0e87ea920c2ca4de83ce5e94fe49d1f0192a74fbe27"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.45.1/apalache-0.45.1.tgz",
+          "sha256": "882003aebcacfe3a0a6cb0e87ea920c2ca4de83ce5e94fe49d1f0192a74fbe27"
+        }
+      }
+    },
+    "0.44.11": {
+      "tag": "v0.44.11",
+      "commit": "5dee24e4d05dc3476977a2e49f4963e3802fae2f",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.11/apalache-0.44.11.tgz",
+          "sha256": "173a683707c2a639c955328746461cad39e4b8a5adff95e156ce3bf376ba293b"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.11/apalache-0.44.11.tgz",
+          "sha256": "173a683707c2a639c955328746461cad39e4b8a5adff95e156ce3bf376ba293b"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.11/apalache-0.44.11.tgz",
+          "sha256": "173a683707c2a639c955328746461cad39e4b8a5adff95e156ce3bf376ba293b"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.11/apalache-0.44.11.tgz",
+          "sha256": "173a683707c2a639c955328746461cad39e4b8a5adff95e156ce3bf376ba293b"
+        }
+      }
+    },
+    "0.44.10": {
+      "tag": "v0.44.10",
+      "commit": "df60e0edac993c4bcdaf825c32a891ae3b9b224c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.10/apalache-0.44.10.tgz",
+          "sha256": "6c67fbf5521daea4da26dc8f93c50f4a704590778b463dab8b7c03952e1972af"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.10/apalache-0.44.10.tgz",
+          "sha256": "6c67fbf5521daea4da26dc8f93c50f4a704590778b463dab8b7c03952e1972af"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.10/apalache-0.44.10.tgz",
+          "sha256": "6c67fbf5521daea4da26dc8f93c50f4a704590778b463dab8b7c03952e1972af"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.10/apalache-0.44.10.tgz",
+          "sha256": "6c67fbf5521daea4da26dc8f93c50f4a704590778b463dab8b7c03952e1972af"
+        }
+      }
+    },
+    "0.44.9": {
+      "tag": "v0.44.9",
+      "commit": "fb882771a742cd4d920c2d62af4bc8554087958a",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.9/apalache-0.44.9.tgz",
+          "sha256": "c736da72224a0c4db3925c20ad3204b3dfa2e0b2839ed39f480614736944c933"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.9/apalache-0.44.9.tgz",
+          "sha256": "c736da72224a0c4db3925c20ad3204b3dfa2e0b2839ed39f480614736944c933"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.9/apalache-0.44.9.tgz",
+          "sha256": "c736da72224a0c4db3925c20ad3204b3dfa2e0b2839ed39f480614736944c933"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.9/apalache-0.44.9.tgz",
+          "sha256": "c736da72224a0c4db3925c20ad3204b3dfa2e0b2839ed39f480614736944c933"
+        }
+      }
+    },
+    "0.44.8": {
+      "tag": "v0.44.8",
+      "commit": "2509f9b75697fd990ac2fcee2381de9b56a3d9d3",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.8/apalache-0.44.8.tgz",
+          "sha256": "bdc2d40e6027dcb63bbeb8dadedc13b3cde6c626ab3966136ab430644c607d00"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.8/apalache-0.44.8.tgz",
+          "sha256": "bdc2d40e6027dcb63bbeb8dadedc13b3cde6c626ab3966136ab430644c607d00"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.8/apalache-0.44.8.tgz",
+          "sha256": "bdc2d40e6027dcb63bbeb8dadedc13b3cde6c626ab3966136ab430644c607d00"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.8/apalache-0.44.8.tgz",
+          "sha256": "bdc2d40e6027dcb63bbeb8dadedc13b3cde6c626ab3966136ab430644c607d00"
+        }
+      }
+    },
+    "0.44.7": {
+      "tag": "v0.44.7",
+      "commit": "0327eaf647ea96edf1f6c9a406e9db949d01b82a",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.7/apalache-0.44.7.tgz",
+          "sha256": "db8342a62559bfa8d1923acbaf0baee8352df41e37d7a9e71298bc842fd1ef12"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.7/apalache-0.44.7.tgz",
+          "sha256": "db8342a62559bfa8d1923acbaf0baee8352df41e37d7a9e71298bc842fd1ef12"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.7/apalache-0.44.7.tgz",
+          "sha256": "db8342a62559bfa8d1923acbaf0baee8352df41e37d7a9e71298bc842fd1ef12"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.7/apalache-0.44.7.tgz",
+          "sha256": "db8342a62559bfa8d1923acbaf0baee8352df41e37d7a9e71298bc842fd1ef12"
+        }
+      }
+    },
+    "0.44.6": {
+      "tag": "v0.44.6",
+      "commit": "9d1e07b3b38ae4def241132b9690606ce8266dc6",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.6/apalache-0.44.6.tgz",
+          "sha256": "28a608b7b5f06fe0e69117f4544be6729c125ffaf1cf9748c0856061540f3543"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.6/apalache-0.44.6.tgz",
+          "sha256": "28a608b7b5f06fe0e69117f4544be6729c125ffaf1cf9748c0856061540f3543"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.6/apalache-0.44.6.tgz",
+          "sha256": "28a608b7b5f06fe0e69117f4544be6729c125ffaf1cf9748c0856061540f3543"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.6/apalache-0.44.6.tgz",
+          "sha256": "28a608b7b5f06fe0e69117f4544be6729c125ffaf1cf9748c0856061540f3543"
+        }
+      }
+    },
+    "0.44.5": {
+      "tag": "v0.44.5",
+      "commit": "16bce3653f1b65647c8983190815bdd51775d891",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.5/apalache-0.44.5.tgz",
+          "sha256": "1401ba777c506efa645045017be20803c56e66c61c1f19607dbb3abc1fd401ef"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.5/apalache-0.44.5.tgz",
+          "sha256": "1401ba777c506efa645045017be20803c56e66c61c1f19607dbb3abc1fd401ef"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.5/apalache-0.44.5.tgz",
+          "sha256": "1401ba777c506efa645045017be20803c56e66c61c1f19607dbb3abc1fd401ef"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.5/apalache-0.44.5.tgz",
+          "sha256": "1401ba777c506efa645045017be20803c56e66c61c1f19607dbb3abc1fd401ef"
+        }
+      }
+    },
+    "0.44.4": {
+      "tag": "v0.44.4",
+      "commit": "f5b97f3b71dc974de8f449f2a1583f339a200029",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.4/apalache-0.44.4.tgz",
+          "sha256": "d82d8670e3e050c00261b5f29936626bcbb3ae7923bf25645827c349dc71f52c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.4/apalache-0.44.4.tgz",
+          "sha256": "d82d8670e3e050c00261b5f29936626bcbb3ae7923bf25645827c349dc71f52c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.4/apalache-0.44.4.tgz",
+          "sha256": "d82d8670e3e050c00261b5f29936626bcbb3ae7923bf25645827c349dc71f52c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.4/apalache-0.44.4.tgz",
+          "sha256": "d82d8670e3e050c00261b5f29936626bcbb3ae7923bf25645827c349dc71f52c"
+        }
+      }
+    },
+    "0.44.3": {
+      "tag": "v0.44.3",
+      "commit": "2288309cd714dfb840ae44865bc79cbebad18021",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.3/apalache-0.44.3.tgz",
+          "sha256": "7a93db8d1429b668e2b1ef20c6a882acfbb78ae6509ddb6a74e6d28377d01d60"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.3/apalache-0.44.3.tgz",
+          "sha256": "7a93db8d1429b668e2b1ef20c6a882acfbb78ae6509ddb6a74e6d28377d01d60"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.3/apalache-0.44.3.tgz",
+          "sha256": "7a93db8d1429b668e2b1ef20c6a882acfbb78ae6509ddb6a74e6d28377d01d60"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.3/apalache-0.44.3.tgz",
+          "sha256": "7a93db8d1429b668e2b1ef20c6a882acfbb78ae6509ddb6a74e6d28377d01d60"
+        }
+      }
+    },
+    "0.44.2": {
+      "tag": "v0.44.2",
+      "commit": "3360796913fe2e1b27b76cc4dc005a57b1592104",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.2/apalache-0.44.2.tgz",
+          "sha256": "d76af654963a7b3d1136074c02ea7d261631a53857fa1ce63caef072c0a1dbe9"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.2/apalache-0.44.2.tgz",
+          "sha256": "d76af654963a7b3d1136074c02ea7d261631a53857fa1ce63caef072c0a1dbe9"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.2/apalache-0.44.2.tgz",
+          "sha256": "d76af654963a7b3d1136074c02ea7d261631a53857fa1ce63caef072c0a1dbe9"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.2/apalache-0.44.2.tgz",
+          "sha256": "d76af654963a7b3d1136074c02ea7d261631a53857fa1ce63caef072c0a1dbe9"
+        }
+      }
+    },
+    "0.44.1": {
+      "tag": "v0.44.1",
+      "commit": "392252c75da23ada73f7d41e8211a8219ba4a61b",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.1/apalache-0.44.1.tgz",
+          "sha256": "fb4205f84028c1c07c405a3602b3498ed1b14e3c30afa8406000a45381ac6603"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.1/apalache-0.44.1.tgz",
+          "sha256": "fb4205f84028c1c07c405a3602b3498ed1b14e3c30afa8406000a45381ac6603"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.1/apalache-0.44.1.tgz",
+          "sha256": "fb4205f84028c1c07c405a3602b3498ed1b14e3c30afa8406000a45381ac6603"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.1/apalache-0.44.1.tgz",
+          "sha256": "fb4205f84028c1c07c405a3602b3498ed1b14e3c30afa8406000a45381ac6603"
+        }
+      }
+    },
+    "0.44.0": {
+      "tag": "v0.44.0",
+      "commit": "82ee71bb7e2f0fe76b4c1265f145c27b13c2463d",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.0/apalache-0.44.0.tgz",
+          "sha256": "699c687f69db2eeaeddff1f6800cd8e2a22db164bd1a619391848d9f0ef23b8c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.0/apalache-0.44.0.tgz",
+          "sha256": "699c687f69db2eeaeddff1f6800cd8e2a22db164bd1a619391848d9f0ef23b8c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.0/apalache-0.44.0.tgz",
+          "sha256": "699c687f69db2eeaeddff1f6800cd8e2a22db164bd1a619391848d9f0ef23b8c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.44.0/apalache-0.44.0.tgz",
+          "sha256": "699c687f69db2eeaeddff1f6800cd8e2a22db164bd1a619391848d9f0ef23b8c"
+        }
+      }
+    },
+    "0.43.0": {
+      "tag": "v0.43.0",
+      "commit": "1db427e43d0292a5aaf098175a10b4d8a51801b5",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.43.0/apalache-0.43.0.tgz",
+          "sha256": "23457424b16ea58f0f05c04537c575645c078205b5ea7261d16647fa18da947d"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.43.0/apalache-0.43.0.tgz",
+          "sha256": "23457424b16ea58f0f05c04537c575645c078205b5ea7261d16647fa18da947d"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.43.0/apalache-0.43.0.tgz",
+          "sha256": "23457424b16ea58f0f05c04537c575645c078205b5ea7261d16647fa18da947d"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.43.0/apalache-0.43.0.tgz",
+          "sha256": "23457424b16ea58f0f05c04537c575645c078205b5ea7261d16647fa18da947d"
+        }
+      }
+    },
+    "0.42.0": {
+      "tag": "v0.42.0",
+      "commit": "ec979d4554360faf9d73ddf72dccf350614076d5",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.42.0/apalache-0.42.0.tgz",
+          "sha256": "0840ff35c1018f83073f26d5509f59dd91ff05bca00e9a4ae82e339de4323557"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.42.0/apalache-0.42.0.tgz",
+          "sha256": "0840ff35c1018f83073f26d5509f59dd91ff05bca00e9a4ae82e339de4323557"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.42.0/apalache-0.42.0.tgz",
+          "sha256": "0840ff35c1018f83073f26d5509f59dd91ff05bca00e9a4ae82e339de4323557"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.42.0/apalache-0.42.0.tgz",
+          "sha256": "0840ff35c1018f83073f26d5509f59dd91ff05bca00e9a4ae82e339de4323557"
+        }
+      }
+    },
+    "0.41.3": {
+      "tag": "v0.41.3",
+      "commit": "6ffe450de13940f0ad665662666b1fc92d09e0d4",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.3/apalache-0.41.3.tgz",
+          "sha256": "126e7ab4ba1b4ad6d902f3fc0e9c59d8fd2858d18df04a720c796f618f411fe2"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.3/apalache-0.41.3.tgz",
+          "sha256": "126e7ab4ba1b4ad6d902f3fc0e9c59d8fd2858d18df04a720c796f618f411fe2"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.3/apalache-0.41.3.tgz",
+          "sha256": "126e7ab4ba1b4ad6d902f3fc0e9c59d8fd2858d18df04a720c796f618f411fe2"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.3/apalache-0.41.3.tgz",
+          "sha256": "126e7ab4ba1b4ad6d902f3fc0e9c59d8fd2858d18df04a720c796f618f411fe2"
+        }
+      }
+    },
+    "0.41.2": {
+      "tag": "v0.41.2",
+      "commit": "f7e7e9156d15357ea3e630a47521e3e28b2a42a6",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.2/apalache-0.41.2.tgz",
+          "sha256": "63bab89498fb7b7aeb1fbfcc298d8c3e9c924cad426fa27f1c05fb97362977bc"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.2/apalache-0.41.2.tgz",
+          "sha256": "63bab89498fb7b7aeb1fbfcc298d8c3e9c924cad426fa27f1c05fb97362977bc"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.2/apalache-0.41.2.tgz",
+          "sha256": "63bab89498fb7b7aeb1fbfcc298d8c3e9c924cad426fa27f1c05fb97362977bc"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.2/apalache-0.41.2.tgz",
+          "sha256": "63bab89498fb7b7aeb1fbfcc298d8c3e9c924cad426fa27f1c05fb97362977bc"
+        }
+      }
+    },
+    "0.41.0": {
+      "tag": "v0.41.0",
+      "commit": "08bfe997932aed19c5a6a8879ca53535084f5615",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.0/apalache-0.41.0.tgz",
+          "sha256": "3142b33c2a7666e49b7e94b707f663274f58db0d59caf60e597f98726b85a071"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.0/apalache-0.41.0.tgz",
+          "sha256": "3142b33c2a7666e49b7e94b707f663274f58db0d59caf60e597f98726b85a071"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.0/apalache-0.41.0.tgz",
+          "sha256": "3142b33c2a7666e49b7e94b707f663274f58db0d59caf60e597f98726b85a071"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.41.0/apalache-0.41.0.tgz",
+          "sha256": "3142b33c2a7666e49b7e94b707f663274f58db0d59caf60e597f98726b85a071"
+        }
+      }
+    },
+    "0.40.7": {
+      "tag": "v0.40.7",
+      "commit": "e4ec2f65b04eec7c1222c23da9036fc9be28c501",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.7/apalache-0.40.7.tgz",
+          "sha256": "d31e51c49f91277c8fd87ff27a659149aeb8308b23b2c66c2074c9d3937fa301"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.7/apalache-0.40.7.tgz",
+          "sha256": "d31e51c49f91277c8fd87ff27a659149aeb8308b23b2c66c2074c9d3937fa301"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.7/apalache-0.40.7.tgz",
+          "sha256": "d31e51c49f91277c8fd87ff27a659149aeb8308b23b2c66c2074c9d3937fa301"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.7/apalache-0.40.7.tgz",
+          "sha256": "d31e51c49f91277c8fd87ff27a659149aeb8308b23b2c66c2074c9d3937fa301"
+        }
+      }
+    },
+    "0.40.6": {
+      "tag": "v0.40.6",
+      "commit": "626668c1f8fba978d563c90224b16f372bb9c685",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.6/apalache-0.40.6.tgz",
+          "sha256": "f1adf6404c4c1f35a61d5107ab7a644f2da7450781c56c768e54839a8de69087"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.6/apalache-0.40.6.tgz",
+          "sha256": "f1adf6404c4c1f35a61d5107ab7a644f2da7450781c56c768e54839a8de69087"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.6/apalache-0.40.6.tgz",
+          "sha256": "f1adf6404c4c1f35a61d5107ab7a644f2da7450781c56c768e54839a8de69087"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.6/apalache-0.40.6.tgz",
+          "sha256": "f1adf6404c4c1f35a61d5107ab7a644f2da7450781c56c768e54839a8de69087"
+        }
+      }
+    },
+    "0.40.5": {
+      "tag": "v0.40.5",
+      "commit": "b5a53573caaee7ba388ca503ce246b957440bf59",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.5/apalache-0.40.5.tgz",
+          "sha256": "460027434e19f04f08f1d7e0139aae54d23040d8c2c0b203be615d5142145f63"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.5/apalache-0.40.5.tgz",
+          "sha256": "460027434e19f04f08f1d7e0139aae54d23040d8c2c0b203be615d5142145f63"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.5/apalache-0.40.5.tgz",
+          "sha256": "460027434e19f04f08f1d7e0139aae54d23040d8c2c0b203be615d5142145f63"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.5/apalache-0.40.5.tgz",
+          "sha256": "460027434e19f04f08f1d7e0139aae54d23040d8c2c0b203be615d5142145f63"
+        }
+      }
+    },
+    "0.40.4": {
+      "tag": "v0.40.4",
+      "commit": "7a4eda23862bfd3cc683d9e8ae22310c6e9db4e1",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.4/apalache-0.40.4.tgz",
+          "sha256": "8ff4ad684d5c669c141f46b815358c065e5c1b25965be9e7a158af72b62e3a1e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.4/apalache-0.40.4.tgz",
+          "sha256": "8ff4ad684d5c669c141f46b815358c065e5c1b25965be9e7a158af72b62e3a1e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.4/apalache-0.40.4.tgz",
+          "sha256": "8ff4ad684d5c669c141f46b815358c065e5c1b25965be9e7a158af72b62e3a1e"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.4/apalache-0.40.4.tgz",
+          "sha256": "8ff4ad684d5c669c141f46b815358c065e5c1b25965be9e7a158af72b62e3a1e"
+        }
+      }
+    },
+    "0.40.3": {
+      "tag": "v0.40.3",
+      "commit": "c38bc08f39c5113eba3471ab62e143ad851a987e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.3/apalache-0.40.3.tgz",
+          "sha256": "82156348db63932a56e57b6b0938cb7a9eac9f042356d86c19690a980d1f39ef"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.3/apalache-0.40.3.tgz",
+          "sha256": "82156348db63932a56e57b6b0938cb7a9eac9f042356d86c19690a980d1f39ef"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.3/apalache-0.40.3.tgz",
+          "sha256": "82156348db63932a56e57b6b0938cb7a9eac9f042356d86c19690a980d1f39ef"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.3/apalache-0.40.3.tgz",
+          "sha256": "82156348db63932a56e57b6b0938cb7a9eac9f042356d86c19690a980d1f39ef"
+        }
+      }
+    },
+    "0.40.2": {
+      "tag": "v0.40.2",
+      "commit": "91927e2bdec8885c73a352d2f3374072d7d2d312",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.2/apalache-0.40.2.tgz",
+          "sha256": "9776b2824c30744a69d8893086bd02ceaee46b55133b924b3eeaaa0a07e13e7c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.2/apalache-0.40.2.tgz",
+          "sha256": "9776b2824c30744a69d8893086bd02ceaee46b55133b924b3eeaaa0a07e13e7c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.2/apalache-0.40.2.tgz",
+          "sha256": "9776b2824c30744a69d8893086bd02ceaee46b55133b924b3eeaaa0a07e13e7c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.2/apalache-0.40.2.tgz",
+          "sha256": "9776b2824c30744a69d8893086bd02ceaee46b55133b924b3eeaaa0a07e13e7c"
+        }
+      }
+    },
+    "0.40.1": {
+      "tag": "v0.40.1",
+      "commit": "cfaa37792a7febcc754f93b1218a9eac47d7d955",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.1/apalache-0.40.1.tgz",
+          "sha256": "7bcc43b67bf68069deb6d1c97ffec88b66c8232ba4dfb7427571c814f65202c4"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.1/apalache-0.40.1.tgz",
+          "sha256": "7bcc43b67bf68069deb6d1c97ffec88b66c8232ba4dfb7427571c814f65202c4"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.1/apalache-0.40.1.tgz",
+          "sha256": "7bcc43b67bf68069deb6d1c97ffec88b66c8232ba4dfb7427571c814f65202c4"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.1/apalache-0.40.1.tgz",
+          "sha256": "7bcc43b67bf68069deb6d1c97ffec88b66c8232ba4dfb7427571c814f65202c4"
+        }
+      }
+    },
+    "0.40.0": {
+      "tag": "v0.40.0",
+      "commit": "5808c2598c83a220055da4fed8cff0e730c416fb",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.0/apalache-0.40.0.tgz",
+          "sha256": "65a65f24326bf5afb3c80f3ddd9f77dfbc284d5fc2521872fe41043ebcdbeb20"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.0/apalache-0.40.0.tgz",
+          "sha256": "65a65f24326bf5afb3c80f3ddd9f77dfbc284d5fc2521872fe41043ebcdbeb20"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.0/apalache-0.40.0.tgz",
+          "sha256": "65a65f24326bf5afb3c80f3ddd9f77dfbc284d5fc2521872fe41043ebcdbeb20"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.40.0/apalache-0.40.0.tgz",
+          "sha256": "65a65f24326bf5afb3c80f3ddd9f77dfbc284d5fc2521872fe41043ebcdbeb20"
+        }
+      }
+    },
+    "0.30.9": {
+      "tag": "v0.30.9",
+      "commit": "da9c516c1c056121246bcab0c03a39643a2f98c5",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.9/apalache-0.30.9.tgz",
+          "sha256": "69b793984a8d195c4433503dda38eab9750193abb27bd44d47ab597cf209a2ef"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.9/apalache-0.30.9.tgz",
+          "sha256": "69b793984a8d195c4433503dda38eab9750193abb27bd44d47ab597cf209a2ef"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.9/apalache-0.30.9.tgz",
+          "sha256": "69b793984a8d195c4433503dda38eab9750193abb27bd44d47ab597cf209a2ef"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.9/apalache-0.30.9.tgz",
+          "sha256": "69b793984a8d195c4433503dda38eab9750193abb27bd44d47ab597cf209a2ef"
+        }
+      }
+    },
+    "0.30.8": {
+      "tag": "v0.30.8",
+      "commit": "efc6a788da1a97cb348221e96f1728ce20a83721",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.8/apalache-0.30.8.tgz",
+          "sha256": "dcbedb432b33929ce82d02aa6ddd0e74f63e2ce4f2d41614aa572c1d1e80a687"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.8/apalache-0.30.8.tgz",
+          "sha256": "dcbedb432b33929ce82d02aa6ddd0e74f63e2ce4f2d41614aa572c1d1e80a687"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.8/apalache-0.30.8.tgz",
+          "sha256": "dcbedb432b33929ce82d02aa6ddd0e74f63e2ce4f2d41614aa572c1d1e80a687"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.8/apalache-0.30.8.tgz",
+          "sha256": "dcbedb432b33929ce82d02aa6ddd0e74f63e2ce4f2d41614aa572c1d1e80a687"
+        }
+      }
+    },
+    "0.30.7": {
+      "tag": "v0.30.7",
+      "commit": "bbf44861f92be45d43f92557d97b9de981aa88bc",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.7/apalache-0.30.7.tgz",
+          "sha256": "bc2ba6cf3eb0154947849be79bbae73acc0c285f9588ab394ac65a09a42e2bf9"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.7/apalache-0.30.7.tgz",
+          "sha256": "bc2ba6cf3eb0154947849be79bbae73acc0c285f9588ab394ac65a09a42e2bf9"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.7/apalache-0.30.7.tgz",
+          "sha256": "bc2ba6cf3eb0154947849be79bbae73acc0c285f9588ab394ac65a09a42e2bf9"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.7/apalache-0.30.7.tgz",
+          "sha256": "bc2ba6cf3eb0154947849be79bbae73acc0c285f9588ab394ac65a09a42e2bf9"
+        }
+      }
+    },
+    "0.30.6": {
+      "tag": "v0.30.6",
+      "commit": "22e2b3462b9f1fe4db141b335a17b193c1819ac7",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.6/apalache-0.30.6.tgz",
+          "sha256": "bd867aae906839d93267feb87b996dad6a406040c9969fe2ac6748125587fe1c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.6/apalache-0.30.6.tgz",
+          "sha256": "bd867aae906839d93267feb87b996dad6a406040c9969fe2ac6748125587fe1c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.6/apalache-0.30.6.tgz",
+          "sha256": "bd867aae906839d93267feb87b996dad6a406040c9969fe2ac6748125587fe1c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.6/apalache-0.30.6.tgz",
+          "sha256": "bd867aae906839d93267feb87b996dad6a406040c9969fe2ac6748125587fe1c"
+        }
+      }
+    },
+    "0.30.5": {
+      "tag": "v0.30.5",
+      "commit": "4aa500c2bd51632dcca26ec43617fd75f04e579b",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.5/apalache-0.30.5.tgz",
+          "sha256": "a6b376ca822f2bcba63804033a0be3827447fbab9fab95da83581229b089e5e7"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.5/apalache-0.30.5.tgz",
+          "sha256": "a6b376ca822f2bcba63804033a0be3827447fbab9fab95da83581229b089e5e7"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.5/apalache-0.30.5.tgz",
+          "sha256": "a6b376ca822f2bcba63804033a0be3827447fbab9fab95da83581229b089e5e7"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.5/apalache-0.30.5.tgz",
+          "sha256": "a6b376ca822f2bcba63804033a0be3827447fbab9fab95da83581229b089e5e7"
+        }
+      }
+    },
+    "0.30.4": {
+      "tag": "v0.30.4",
+      "commit": "8538be1e3099a7ca2aa918e5e33b70a62a5d47ea",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.4/apalache-0.30.4.tgz",
+          "sha256": "cba48cb23cd19da9f16f0a199550c8cbdb3a71e97adaa87727c3953b4471c94a"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.4/apalache-0.30.4.tgz",
+          "sha256": "cba48cb23cd19da9f16f0a199550c8cbdb3a71e97adaa87727c3953b4471c94a"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.4/apalache-0.30.4.tgz",
+          "sha256": "cba48cb23cd19da9f16f0a199550c8cbdb3a71e97adaa87727c3953b4471c94a"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.4/apalache-0.30.4.tgz",
+          "sha256": "cba48cb23cd19da9f16f0a199550c8cbdb3a71e97adaa87727c3953b4471c94a"
+        }
+      }
+    },
+    "0.30.3": {
+      "tag": "v0.30.3",
+      "commit": "888fbac15842f332c4478bdf966ce2b29279400c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.3/apalache-0.30.3.tgz",
+          "sha256": "91d1f96b96ac10b65c043f7d9ace2b624b7fac17b8964fd47db870d752d69233"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.3/apalache-0.30.3.tgz",
+          "sha256": "91d1f96b96ac10b65c043f7d9ace2b624b7fac17b8964fd47db870d752d69233"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.3/apalache-0.30.3.tgz",
+          "sha256": "91d1f96b96ac10b65c043f7d9ace2b624b7fac17b8964fd47db870d752d69233"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.3/apalache-0.30.3.tgz",
+          "sha256": "91d1f96b96ac10b65c043f7d9ace2b624b7fac17b8964fd47db870d752d69233"
+        }
+      }
+    },
+    "0.30.2": {
+      "tag": "v0.30.2",
+      "commit": "333cdce4f2351bd94dfa0ee47b0b66ec32113fce",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.2/apalache-0.30.2.tgz",
+          "sha256": "cf3063f8597037f33034db37fb494d260d82d4f8ae0ebec9b92ac95938495d5e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.2/apalache-0.30.2.tgz",
+          "sha256": "cf3063f8597037f33034db37fb494d260d82d4f8ae0ebec9b92ac95938495d5e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.2/apalache-0.30.2.tgz",
+          "sha256": "cf3063f8597037f33034db37fb494d260d82d4f8ae0ebec9b92ac95938495d5e"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.2/apalache-0.30.2.tgz",
+          "sha256": "cf3063f8597037f33034db37fb494d260d82d4f8ae0ebec9b92ac95938495d5e"
+        }
+      }
+    },
+    "0.30.1": {
+      "tag": "v0.30.1",
+      "commit": "d447364f666b3008587dd4df53e3bf1f935f36e5",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.1/apalache-0.30.1.tgz",
+          "sha256": "e0d8be1da477bb278f01d92217c97e9de746e22b50eba553fcda92042e8b90b1"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.1/apalache-0.30.1.tgz",
+          "sha256": "e0d8be1da477bb278f01d92217c97e9de746e22b50eba553fcda92042e8b90b1"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.1/apalache-0.30.1.tgz",
+          "sha256": "e0d8be1da477bb278f01d92217c97e9de746e22b50eba553fcda92042e8b90b1"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.1/apalache-0.30.1.tgz",
+          "sha256": "e0d8be1da477bb278f01d92217c97e9de746e22b50eba553fcda92042e8b90b1"
+        }
+      }
+    },
+    "0.30.0": {
+      "tag": "v0.30.0",
+      "commit": "53eb7aa5cfb6fdc7f243580014dae627afc94db8",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.0/apalache-0.30.0.tgz",
+          "sha256": "71c896eb1deb7a9c2b84a24c4e5092a60f72d476f9aaedf2ef8f5dfe26a81ba1"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.0/apalache-0.30.0.tgz",
+          "sha256": "71c896eb1deb7a9c2b84a24c4e5092a60f72d476f9aaedf2ef8f5dfe26a81ba1"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.0/apalache-0.30.0.tgz",
+          "sha256": "71c896eb1deb7a9c2b84a24c4e5092a60f72d476f9aaedf2ef8f5dfe26a81ba1"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.30.0/apalache-0.30.0.tgz",
+          "sha256": "71c896eb1deb7a9c2b84a24c4e5092a60f72d476f9aaedf2ef8f5dfe26a81ba1"
+        }
+      }
+    },
+    "0.29.2": {
+      "tag": "v0.29.2",
+      "commit": "8a342d2a547296523799454559ea89e4890c808c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.2/apalache-0.29.2.tgz",
+          "sha256": "b6ff0f1caff1604e07257d909af7ebd30a060fc4605a9bccf9e48088d0c73b2f"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.2/apalache-0.29.2.tgz",
+          "sha256": "b6ff0f1caff1604e07257d909af7ebd30a060fc4605a9bccf9e48088d0c73b2f"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.2/apalache-0.29.2.tgz",
+          "sha256": "b6ff0f1caff1604e07257d909af7ebd30a060fc4605a9bccf9e48088d0c73b2f"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.2/apalache-0.29.2.tgz",
+          "sha256": "b6ff0f1caff1604e07257d909af7ebd30a060fc4605a9bccf9e48088d0c73b2f"
+        }
+      }
+    },
+    "0.29.1": {
+      "tag": "v0.29.1",
+      "commit": "146de564bce30ffa12d634a1bbe441a9a56d0e02",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.1/apalache-0.29.1.tgz",
+          "sha256": "70038ab196b245972e2e7b65f0ef72fe4dd25457cc5815cddb0f7130058f827e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.1/apalache-0.29.1.tgz",
+          "sha256": "70038ab196b245972e2e7b65f0ef72fe4dd25457cc5815cddb0f7130058f827e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.1/apalache-0.29.1.tgz",
+          "sha256": "70038ab196b245972e2e7b65f0ef72fe4dd25457cc5815cddb0f7130058f827e"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.1/apalache-0.29.1.tgz",
+          "sha256": "70038ab196b245972e2e7b65f0ef72fe4dd25457cc5815cddb0f7130058f827e"
+        }
+      }
+    },
+    "0.29.0": {
+      "tag": "v0.29.0",
+      "commit": "83dc095e41645d2f5987ce3fee3760a0240fb86c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.0/apalache-0.29.0.tgz",
+          "sha256": "cfc4b6a14729e88a902ba380d8ea50b31b8cdd659cd297668ebc6b44eb52f17c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.0/apalache-0.29.0.tgz",
+          "sha256": "cfc4b6a14729e88a902ba380d8ea50b31b8cdd659cd297668ebc6b44eb52f17c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.0/apalache-0.29.0.tgz",
+          "sha256": "cfc4b6a14729e88a902ba380d8ea50b31b8cdd659cd297668ebc6b44eb52f17c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.29.0/apalache-0.29.0.tgz",
+          "sha256": "cfc4b6a14729e88a902ba380d8ea50b31b8cdd659cd297668ebc6b44eb52f17c"
+        }
+      }
+    },
+    "0.28.0": {
+      "tag": "v0.28.0",
+      "commit": "3d945aff8c7a2a88c193ad23d6df960e39cd1954",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.28.0/apalache-0.28.0.tgz",
+          "sha256": "92612a71c0d0b4c94498c6693433353e9f5b7cc5e09db0e893fa1c223d890416"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.28.0/apalache-0.28.0.tgz",
+          "sha256": "92612a71c0d0b4c94498c6693433353e9f5b7cc5e09db0e893fa1c223d890416"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.28.0/apalache-0.28.0.tgz",
+          "sha256": "92612a71c0d0b4c94498c6693433353e9f5b7cc5e09db0e893fa1c223d890416"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.28.0/apalache-0.28.0.tgz",
+          "sha256": "92612a71c0d0b4c94498c6693433353e9f5b7cc5e09db0e893fa1c223d890416"
+        }
+      }
+    },
+    "0.27.0": {
+      "tag": "v0.27.0",
+      "commit": "dd8a3a306ca310dd9c37cd3d307380583c669318",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.27.0/apalache-0.27.0.tgz",
+          "sha256": "03549b9c1e8709033e4f2adf880f1e582f5c67b281eec422e4ad425e1c819300"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.27.0/apalache-0.27.0.tgz",
+          "sha256": "03549b9c1e8709033e4f2adf880f1e582f5c67b281eec422e4ad425e1c819300"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.27.0/apalache-0.27.0.tgz",
+          "sha256": "03549b9c1e8709033e4f2adf880f1e582f5c67b281eec422e4ad425e1c819300"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.27.0/apalache-0.27.0.tgz",
+          "sha256": "03549b9c1e8709033e4f2adf880f1e582f5c67b281eec422e4ad425e1c819300"
+        }
+      }
+    },
+    "0.26.0": {
+      "tag": "v0.26.0",
+      "commit": "92e1c45b28fb023c2111fe31b69f128721aec15e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.26.0/apalache-0.26.0.tgz",
+          "sha256": "0400ecf5ff1ea139d018180283dd9870e7700fdbae8f58b1b99a43c2c4ce870f"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.26.0/apalache-0.26.0.tgz",
+          "sha256": "0400ecf5ff1ea139d018180283dd9870e7700fdbae8f58b1b99a43c2c4ce870f"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.26.0/apalache-0.26.0.tgz",
+          "sha256": "0400ecf5ff1ea139d018180283dd9870e7700fdbae8f58b1b99a43c2c4ce870f"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.26.0/apalache-0.26.0.tgz",
+          "sha256": "0400ecf5ff1ea139d018180283dd9870e7700fdbae8f58b1b99a43c2c4ce870f"
+        }
+      }
+    },
+    "0.25.10": {
+      "tag": "v0.25.10",
+      "commit": "202d2165d506ad643965ae9da0b7e66b351f4696",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.10/apalache-0.25.10.tgz",
+          "sha256": "6d8e3b28cbc0b5f079a387346fd460853744127e7e450d3153e31d9dde0db060"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.10/apalache-0.25.10.tgz",
+          "sha256": "6d8e3b28cbc0b5f079a387346fd460853744127e7e450d3153e31d9dde0db060"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.10/apalache-0.25.10.tgz",
+          "sha256": "6d8e3b28cbc0b5f079a387346fd460853744127e7e450d3153e31d9dde0db060"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.10/apalache-0.25.10.tgz",
+          "sha256": "6d8e3b28cbc0b5f079a387346fd460853744127e7e450d3153e31d9dde0db060"
+        }
+      }
+    },
+    "0.25.9": {
+      "tag": "v0.25.9",
+      "commit": "157413b739567160eef23a66bac3601f20dd4c1c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.9/apalache-0.25.9.tgz",
+          "sha256": "f171cb00660847e806f23f1569562dec8ba0e536cf71d555a00f4e89a80575b8"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.9/apalache-0.25.9.tgz",
+          "sha256": "f171cb00660847e806f23f1569562dec8ba0e536cf71d555a00f4e89a80575b8"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.9/apalache-0.25.9.tgz",
+          "sha256": "f171cb00660847e806f23f1569562dec8ba0e536cf71d555a00f4e89a80575b8"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.9/apalache-0.25.9.tgz",
+          "sha256": "f171cb00660847e806f23f1569562dec8ba0e536cf71d555a00f4e89a80575b8"
+        }
+      }
+    },
+    "0.25.8": {
+      "tag": "v0.25.8",
+      "commit": "4c29121d82a7c83bcca09a56f59d98ce750fcb32",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.8/apalache-0.25.8.tgz",
+          "sha256": "176e7cc57e6a1428f030d410da6afed90ee5fb5afb12494df347dad2c9136b28"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.8/apalache-0.25.8.tgz",
+          "sha256": "176e7cc57e6a1428f030d410da6afed90ee5fb5afb12494df347dad2c9136b28"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.8/apalache-0.25.8.tgz",
+          "sha256": "176e7cc57e6a1428f030d410da6afed90ee5fb5afb12494df347dad2c9136b28"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.8/apalache-0.25.8.tgz",
+          "sha256": "176e7cc57e6a1428f030d410da6afed90ee5fb5afb12494df347dad2c9136b28"
+        }
+      }
+    },
+    "0.25.7": {
+      "tag": "v0.25.7",
+      "commit": "554bdb560d7291111d394456c8a2de9b8757655e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.7/apalache-0.25.7.tgz",
+          "sha256": "47801fbd81c2be69fec86a2103aa6e0714c46a686280c8b073b38295f859116d"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.7/apalache-0.25.7.tgz",
+          "sha256": "47801fbd81c2be69fec86a2103aa6e0714c46a686280c8b073b38295f859116d"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.7/apalache-0.25.7.tgz",
+          "sha256": "47801fbd81c2be69fec86a2103aa6e0714c46a686280c8b073b38295f859116d"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.7/apalache-0.25.7.tgz",
+          "sha256": "47801fbd81c2be69fec86a2103aa6e0714c46a686280c8b073b38295f859116d"
+        }
+      }
+    },
+    "0.25.6": {
+      "tag": "v0.25.6",
+      "commit": "d1b87a1b1cbd3e5019cae72d930b13b7b7971bb4",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.6/apalache-0.25.6.tgz",
+          "sha256": "e86ee5aa3cb24ff1bdfc0319958543be43838bfc5a98074d0e55dcc1361175f7"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.6/apalache-0.25.6.tgz",
+          "sha256": "e86ee5aa3cb24ff1bdfc0319958543be43838bfc5a98074d0e55dcc1361175f7"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.6/apalache-0.25.6.tgz",
+          "sha256": "e86ee5aa3cb24ff1bdfc0319958543be43838bfc5a98074d0e55dcc1361175f7"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.6/apalache-0.25.6.tgz",
+          "sha256": "e86ee5aa3cb24ff1bdfc0319958543be43838bfc5a98074d0e55dcc1361175f7"
+        }
+      }
+    },
+    "0.25.5": {
+      "tag": "v0.25.5",
+      "commit": "948d5d606c67dd85a657536aff1100656143ea5e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.5/apalache-0.25.5.tgz",
+          "sha256": "46ce40c12983f6afdda8b44c80a47258194f551bf5ce30ac44aa0688145981e4"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.5/apalache-0.25.5.tgz",
+          "sha256": "46ce40c12983f6afdda8b44c80a47258194f551bf5ce30ac44aa0688145981e4"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.5/apalache-0.25.5.tgz",
+          "sha256": "46ce40c12983f6afdda8b44c80a47258194f551bf5ce30ac44aa0688145981e4"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.5/apalache-0.25.5.tgz",
+          "sha256": "46ce40c12983f6afdda8b44c80a47258194f551bf5ce30ac44aa0688145981e4"
+        }
+      }
+    },
+    "0.25.4": {
+      "tag": "v0.25.4",
+      "commit": "86f536869796d9c351b5a7f5766b9f37f6024b5f",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.4/apalache-0.25.4.tgz",
+          "sha256": "85eca0dc353109eee813682179eb401fefee4108810a667fe7c92476c7dfba1b"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.4/apalache-0.25.4.tgz",
+          "sha256": "85eca0dc353109eee813682179eb401fefee4108810a667fe7c92476c7dfba1b"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.4/apalache-0.25.4.tgz",
+          "sha256": "85eca0dc353109eee813682179eb401fefee4108810a667fe7c92476c7dfba1b"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.4/apalache-0.25.4.tgz",
+          "sha256": "85eca0dc353109eee813682179eb401fefee4108810a667fe7c92476c7dfba1b"
+        }
+      }
+    },
+    "0.25.3": {
+      "tag": "v0.25.3",
+      "commit": "72baae91f029db4b356077bd073ec5620a0f2d2b",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.3/apalache-0.25.3.tgz",
+          "sha256": "fa96941a98d1feeb987389c4b7f8920aeb5b1495d7402c1dc4b8923bfa6e93a9"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.3/apalache-0.25.3.tgz",
+          "sha256": "fa96941a98d1feeb987389c4b7f8920aeb5b1495d7402c1dc4b8923bfa6e93a9"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.3/apalache-0.25.3.tgz",
+          "sha256": "fa96941a98d1feeb987389c4b7f8920aeb5b1495d7402c1dc4b8923bfa6e93a9"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.3/apalache-0.25.3.tgz",
+          "sha256": "fa96941a98d1feeb987389c4b7f8920aeb5b1495d7402c1dc4b8923bfa6e93a9"
+        }
+      }
+    },
+    "0.25.2": {
+      "tag": "v0.25.2",
+      "commit": "94de875977b111fc3aba5abf9e5f4e5531bf86e2",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.2/apalache-0.25.2.tgz",
+          "sha256": "7e91315e2f3cc59cb4434e70a221ea596ea4319d2b7164fe48513fe59efbc4df"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.2/apalache-0.25.2.tgz",
+          "sha256": "7e91315e2f3cc59cb4434e70a221ea596ea4319d2b7164fe48513fe59efbc4df"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.2/apalache-0.25.2.tgz",
+          "sha256": "7e91315e2f3cc59cb4434e70a221ea596ea4319d2b7164fe48513fe59efbc4df"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.2/apalache-0.25.2.tgz",
+          "sha256": "7e91315e2f3cc59cb4434e70a221ea596ea4319d2b7164fe48513fe59efbc4df"
+        }
+      }
+    },
+    "0.25.1": {
+      "tag": "v0.25.1",
+      "commit": "be9ff613ed0c8e5126c7543e6058c9ccf47edc14",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.1/apalache-0.25.1.tgz",
+          "sha256": "bd7c34d15459d916e5d4a12144eda4091b73f810ded5bf40ca8eae52e7ab3ec0"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.1/apalache-0.25.1.tgz",
+          "sha256": "bd7c34d15459d916e5d4a12144eda4091b73f810ded5bf40ca8eae52e7ab3ec0"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.1/apalache-0.25.1.tgz",
+          "sha256": "bd7c34d15459d916e5d4a12144eda4091b73f810ded5bf40ca8eae52e7ab3ec0"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.1/apalache-0.25.1.tgz",
+          "sha256": "bd7c34d15459d916e5d4a12144eda4091b73f810ded5bf40ca8eae52e7ab3ec0"
+        }
+      }
+    },
+    "0.25.0": {
+      "tag": "v0.25.0",
+      "commit": "cbb9592797f6460f592356389e457e1495cbfcbd",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.0/apalache-0.25.0.tgz",
+          "sha256": "0f8765fbd4ee2420786fe474146161b9b1f034f734fac0c079807236e958c4b6"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.0/apalache-0.25.0.tgz",
+          "sha256": "0f8765fbd4ee2420786fe474146161b9b1f034f734fac0c079807236e958c4b6"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.0/apalache-0.25.0.tgz",
+          "sha256": "0f8765fbd4ee2420786fe474146161b9b1f034f734fac0c079807236e958c4b6"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.25.0/apalache-0.25.0.tgz",
+          "sha256": "0f8765fbd4ee2420786fe474146161b9b1f034f734fac0c079807236e958c4b6"
+        }
+      }
+    },
+    "0.24.1": {
+      "tag": "v0.24.1",
+      "commit": "a6043563070eefcdcf38c1f6e8107cedce0c2b55",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.24.1/apalache-0.24.1.tgz",
+          "sha256": "bc97b25726c4895503ec5e4ae60508e0c8c0d6d1cbc574c4afc2c23d6500a95a"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.24.1/apalache-0.24.1.tgz",
+          "sha256": "bc97b25726c4895503ec5e4ae60508e0c8c0d6d1cbc574c4afc2c23d6500a95a"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.24.1/apalache-0.24.1.tgz",
+          "sha256": "bc97b25726c4895503ec5e4ae60508e0c8c0d6d1cbc574c4afc2c23d6500a95a"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.24.1/apalache-0.24.1.tgz",
+          "sha256": "bc97b25726c4895503ec5e4ae60508e0c8c0d6d1cbc574c4afc2c23d6500a95a"
+        }
+      }
+    },
+    "0.24.0": {
+      "tag": "v0.24.0",
+      "commit": "40d9ec66b3defe8e72803ca9241a73366497eeee",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.24.0/apalache-0.24.0.tgz",
+          "sha256": "7abaeba47c18dceede6eef5bec5e415f086397b6397c6d61fa4bb2515246c15e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.24.0/apalache-0.24.0.tgz",
+          "sha256": "7abaeba47c18dceede6eef5bec5e415f086397b6397c6d61fa4bb2515246c15e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.24.0/apalache-0.24.0.tgz",
+          "sha256": "7abaeba47c18dceede6eef5bec5e415f086397b6397c6d61fa4bb2515246c15e"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.24.0/apalache-0.24.0.tgz",
+          "sha256": "7abaeba47c18dceede6eef5bec5e415f086397b6397c6d61fa4bb2515246c15e"
+        }
+      }
+    },
+    "0.23.1": {
+      "tag": "v0.23.1",
+      "commit": "eec238683fde4590c060fa572429c577638a1a44",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.23.1/apalache-0.23.1.tgz",
+          "sha256": "becf16573b774f4c1d9988e09c24586e3fff75f9ca623684b3aaa43f5e5ff1c8"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.23.1/apalache-0.23.1.tgz",
+          "sha256": "becf16573b774f4c1d9988e09c24586e3fff75f9ca623684b3aaa43f5e5ff1c8"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.23.1/apalache-0.23.1.tgz",
+          "sha256": "becf16573b774f4c1d9988e09c24586e3fff75f9ca623684b3aaa43f5e5ff1c8"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.23.1/apalache-0.23.1.tgz",
+          "sha256": "becf16573b774f4c1d9988e09c24586e3fff75f9ca623684b3aaa43f5e5ff1c8"
+        }
+      }
+    },
+    "0.23.0": {
+      "tag": "v0.23.0",
+      "commit": "3ff2d798dc2416ff245558bb8abe44694edc5841",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.23.0/apalache-0.23.0.tgz",
+          "sha256": "caee60c663374afbb1a0b27560af4addedef4b182a7ce098c1f8541fbe9a6e18"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.23.0/apalache-0.23.0.tgz",
+          "sha256": "caee60c663374afbb1a0b27560af4addedef4b182a7ce098c1f8541fbe9a6e18"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.23.0/apalache-0.23.0.tgz",
+          "sha256": "caee60c663374afbb1a0b27560af4addedef4b182a7ce098c1f8541fbe9a6e18"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.23.0/apalache-0.23.0.tgz",
+          "sha256": "caee60c663374afbb1a0b27560af4addedef4b182a7ce098c1f8541fbe9a6e18"
+        }
+      }
+    },
+    "0.22.3": {
+      "tag": "v0.22.3",
+      "commit": "ab48024cc270e75339877fdecc4456e1618f8545",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.3/apalache-0.22.3.tgz",
+          "sha256": "45f16c9ea358ec24d9957b530e242a243afac8bb85289f8dd702ad0ca3c0fc4c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.3/apalache-0.22.3.tgz",
+          "sha256": "45f16c9ea358ec24d9957b530e242a243afac8bb85289f8dd702ad0ca3c0fc4c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.3/apalache-0.22.3.tgz",
+          "sha256": "45f16c9ea358ec24d9957b530e242a243afac8bb85289f8dd702ad0ca3c0fc4c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.3/apalache-0.22.3.tgz",
+          "sha256": "45f16c9ea358ec24d9957b530e242a243afac8bb85289f8dd702ad0ca3c0fc4c"
+        }
+      }
+    },
+    "0.22.2": {
+      "tag": "v0.22.2",
+      "commit": "8c693b2c0927aae9f5016a9ca4504624ea35e864",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.2/apalache-0.22.2.tgz",
+          "sha256": "10f9854a3b4753adcbad4262d23b30cc83bb569556ac65af44c3c1cbda310448"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.2/apalache-0.22.2.tgz",
+          "sha256": "10f9854a3b4753adcbad4262d23b30cc83bb569556ac65af44c3c1cbda310448"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.2/apalache-0.22.2.tgz",
+          "sha256": "10f9854a3b4753adcbad4262d23b30cc83bb569556ac65af44c3c1cbda310448"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.2/apalache-0.22.2.tgz",
+          "sha256": "10f9854a3b4753adcbad4262d23b30cc83bb569556ac65af44c3c1cbda310448"
+        }
+      }
+    },
+    "0.22.1": {
+      "tag": "v0.22.1",
+      "commit": "c2abbbf7028bb4defb225de3c7ee0fe1eb673d09",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.1/apalache-0.22.1.tgz",
+          "sha256": "6e4494df571490afe1ad29c044a07d3ccdec6e260a719f3f45710cfc2a28a760"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.1/apalache-0.22.1.tgz",
+          "sha256": "6e4494df571490afe1ad29c044a07d3ccdec6e260a719f3f45710cfc2a28a760"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.1/apalache-0.22.1.tgz",
+          "sha256": "6e4494df571490afe1ad29c044a07d3ccdec6e260a719f3f45710cfc2a28a760"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.1/apalache-0.22.1.tgz",
+          "sha256": "6e4494df571490afe1ad29c044a07d3ccdec6e260a719f3f45710cfc2a28a760"
+        }
+      }
+    },
+    "0.22.0": {
+      "tag": "v0.22.0",
+      "commit": "f05c7ff7a5bff1667efe0131e5865f757736e7f8",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.0/apalache-0.22.0.tgz",
+          "sha256": "52b6faba0f436e2c0d84988578d7a6de790824978a637668f2fc1c25325d5585"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.0/apalache-0.22.0.tgz",
+          "sha256": "52b6faba0f436e2c0d84988578d7a6de790824978a637668f2fc1c25325d5585"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.0/apalache-0.22.0.tgz",
+          "sha256": "52b6faba0f436e2c0d84988578d7a6de790824978a637668f2fc1c25325d5585"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.22.0/apalache-0.22.0.tgz",
+          "sha256": "52b6faba0f436e2c0d84988578d7a6de790824978a637668f2fc1c25325d5585"
+        }
+      }
+    },
+    "0.21.1": {
+      "tag": "v0.21.1",
+      "commit": "a9996b8d6f5050a57bef754ff2a6219c5de79fdc",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.21.1/apalache-0.21.1.tgz",
+          "sha256": "3fb139086e20af7449627d5d9a0c77e77152899c0d322a6491852b2ae2c22efc"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.21.1/apalache-0.21.1.tgz",
+          "sha256": "3fb139086e20af7449627d5d9a0c77e77152899c0d322a6491852b2ae2c22efc"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.21.1/apalache-0.21.1.tgz",
+          "sha256": "3fb139086e20af7449627d5d9a0c77e77152899c0d322a6491852b2ae2c22efc"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.21.1/apalache-0.21.1.tgz",
+          "sha256": "3fb139086e20af7449627d5d9a0c77e77152899c0d322a6491852b2ae2c22efc"
+        }
+      }
+    },
+    "0.20.3": {
+      "tag": "v0.20.3",
+      "commit": "a0ce63e4de92828eb1074a5440cd00ecb5edd1a2",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.3/apalache-v0.20.3.tgz",
+          "sha256": "94b27fad9264efd5b9d0a78a3df7b054762fd5f951a9201659df13eca4f68d57"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.3/apalache-v0.20.3.tgz",
+          "sha256": "94b27fad9264efd5b9d0a78a3df7b054762fd5f951a9201659df13eca4f68d57"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.3/apalache-v0.20.3.tgz",
+          "sha256": "94b27fad9264efd5b9d0a78a3df7b054762fd5f951a9201659df13eca4f68d57"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.3/apalache-v0.20.3.tgz",
+          "sha256": "94b27fad9264efd5b9d0a78a3df7b054762fd5f951a9201659df13eca4f68d57"
+        }
+      }
+    },
+    "0.20.2": {
+      "tag": "v0.20.2",
+      "commit": "5b59b10e045958d4230f80930dbd8b085b3ec258",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.2/apalache-v0.20.2.tgz",
+          "sha256": "9da5ba52201c7590f7a3d65915c072144bf4a498cc36667693c62cc6e98e128a"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.2/apalache-v0.20.2.tgz",
+          "sha256": "9da5ba52201c7590f7a3d65915c072144bf4a498cc36667693c62cc6e98e128a"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.2/apalache-v0.20.2.tgz",
+          "sha256": "9da5ba52201c7590f7a3d65915c072144bf4a498cc36667693c62cc6e98e128a"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.2/apalache-v0.20.2.tgz",
+          "sha256": "9da5ba52201c7590f7a3d65915c072144bf4a498cc36667693c62cc6e98e128a"
+        }
+      }
+    },
+    "0.20.1": {
+      "tag": "v0.20.1",
+      "commit": "817e9c6c4c87124e1b5d98b4a14fec259a9b2b8e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.1/apalache-v0.20.1.tgz",
+          "sha256": "12b94b211728fa0eb4272b0a29f1ae0d794a35d58f26e93e51dc2557af5ad004"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.1/apalache-v0.20.1.tgz",
+          "sha256": "12b94b211728fa0eb4272b0a29f1ae0d794a35d58f26e93e51dc2557af5ad004"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.1/apalache-v0.20.1.tgz",
+          "sha256": "12b94b211728fa0eb4272b0a29f1ae0d794a35d58f26e93e51dc2557af5ad004"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.1/apalache-v0.20.1.tgz",
+          "sha256": "12b94b211728fa0eb4272b0a29f1ae0d794a35d58f26e93e51dc2557af5ad004"
+        }
+      }
+    },
+    "0.20.0": {
+      "tag": "v0.20.0",
+      "commit": "3806a6a5bb75699386b941a267d8063fd103dd96",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.0/apalache-v0.20.0.tgz",
+          "sha256": "6fc82eb9bd7b25fcc8897bdc2e19a9cd64e2cc7c8fcdd38aa7c7e88be239d285"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.0/apalache-v0.20.0.tgz",
+          "sha256": "6fc82eb9bd7b25fcc8897bdc2e19a9cd64e2cc7c8fcdd38aa7c7e88be239d285"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.0/apalache-v0.20.0.tgz",
+          "sha256": "6fc82eb9bd7b25fcc8897bdc2e19a9cd64e2cc7c8fcdd38aa7c7e88be239d285"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.20.0/apalache-v0.20.0.tgz",
+          "sha256": "6fc82eb9bd7b25fcc8897bdc2e19a9cd64e2cc7c8fcdd38aa7c7e88be239d285"
+        }
+      }
+    },
+    "0.19.3": {
+      "tag": "v0.19.3",
+      "commit": "52f9fe236bc1e579cf1b9f7050988b31451a032e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.3/apalache-v0.19.3.tgz",
+          "sha256": "91207406598fddfc0db3aba8edc2e77d56f3823eb27fa57adac5620072588cb4"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.3/apalache-v0.19.3.tgz",
+          "sha256": "91207406598fddfc0db3aba8edc2e77d56f3823eb27fa57adac5620072588cb4"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.3/apalache-v0.19.3.tgz",
+          "sha256": "91207406598fddfc0db3aba8edc2e77d56f3823eb27fa57adac5620072588cb4"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.3/apalache-v0.19.3.tgz",
+          "sha256": "91207406598fddfc0db3aba8edc2e77d56f3823eb27fa57adac5620072588cb4"
+        }
+      }
+    },
+    "0.19.2": {
+      "tag": "v0.19.2",
+      "commit": "ff4ad4885fc983677326298f7509bc9b7a5a210e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.2/apalache-v0.19.2.tgz",
+          "sha256": "0c5fee60033dbc070a74b7602fcc2be7c006a1371e7179bc2d67aca75c8125e6"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.2/apalache-v0.19.2.tgz",
+          "sha256": "0c5fee60033dbc070a74b7602fcc2be7c006a1371e7179bc2d67aca75c8125e6"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.2/apalache-v0.19.2.tgz",
+          "sha256": "0c5fee60033dbc070a74b7602fcc2be7c006a1371e7179bc2d67aca75c8125e6"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.2/apalache-v0.19.2.tgz",
+          "sha256": "0c5fee60033dbc070a74b7602fcc2be7c006a1371e7179bc2d67aca75c8125e6"
+        }
+      }
+    },
+    "0.19.1": {
+      "tag": "v0.19.1",
+      "commit": "8cff80f3bef495cbacbd03d357334e92f5a1716b",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.1/apalache-v0.19.1.tgz",
+          "sha256": "e00982e9139461b5eb1eb7c4064c18be608e0187e37a2403a600df19eecc0edd"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.1/apalache-v0.19.1.tgz",
+          "sha256": "e00982e9139461b5eb1eb7c4064c18be608e0187e37a2403a600df19eecc0edd"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.1/apalache-v0.19.1.tgz",
+          "sha256": "e00982e9139461b5eb1eb7c4064c18be608e0187e37a2403a600df19eecc0edd"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.1/apalache-v0.19.1.tgz",
+          "sha256": "e00982e9139461b5eb1eb7c4064c18be608e0187e37a2403a600df19eecc0edd"
+        }
+      }
+    },
+    "0.19.0": {
+      "tag": "v0.19.0",
+      "commit": "55ea7d7eba598a421ea78174cd900dd2cc8d141c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.0/apalache-v0.19.0.tgz",
+          "sha256": "3f36e19b868c872a1cdd48f2d793e98c4df55eee55516d9c16a74dae513f2690"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.0/apalache-v0.19.0.tgz",
+          "sha256": "3f36e19b868c872a1cdd48f2d793e98c4df55eee55516d9c16a74dae513f2690"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.0/apalache-v0.19.0.tgz",
+          "sha256": "3f36e19b868c872a1cdd48f2d793e98c4df55eee55516d9c16a74dae513f2690"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.19.0/apalache-v0.19.0.tgz",
+          "sha256": "3f36e19b868c872a1cdd48f2d793e98c4df55eee55516d9c16a74dae513f2690"
+        }
+      }
+    },
+    "0.18.1": {
+      "tag": "v0.18.1",
+      "commit": "6db33128c24c101c1aeb6176e3f00fa50c91cf8c",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.18.1/apalache-v0.18.1.tgz",
+          "sha256": "da2f297cf70064af0093293edf1023e64ee8aa37bda8c973275ec3df6761fe78"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.18.1/apalache-v0.18.1.tgz",
+          "sha256": "da2f297cf70064af0093293edf1023e64ee8aa37bda8c973275ec3df6761fe78"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.18.1/apalache-v0.18.1.tgz",
+          "sha256": "da2f297cf70064af0093293edf1023e64ee8aa37bda8c973275ec3df6761fe78"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.18.1/apalache-v0.18.1.tgz",
+          "sha256": "da2f297cf70064af0093293edf1023e64ee8aa37bda8c973275ec3df6761fe78"
+        }
+      }
+    },
+    "0.18.0": {
+      "tag": "v0.18.0",
+      "commit": "4df326fcb87b452f4dd8fe25fb527476818b1bd7",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.18.0/apalache-v0.18.0.tgz",
+          "sha256": "a6e1cc480186c628d5f725ef419587b79db1becd48b43fcf5ba4ebf0e4980515"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.18.0/apalache-v0.18.0.tgz",
+          "sha256": "a6e1cc480186c628d5f725ef419587b79db1becd48b43fcf5ba4ebf0e4980515"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.18.0/apalache-v0.18.0.tgz",
+          "sha256": "a6e1cc480186c628d5f725ef419587b79db1becd48b43fcf5ba4ebf0e4980515"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.18.0/apalache-v0.18.0.tgz",
+          "sha256": "a6e1cc480186c628d5f725ef419587b79db1becd48b43fcf5ba4ebf0e4980515"
+        }
+      }
+    },
+    "0.17.5": {
+      "tag": "v0.17.5",
+      "commit": "9343650501fde645d125d6f670fafb9cccac1ada",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.5/apalache-v0.17.5.tgz",
+          "sha256": "a1afb7360edf949af288a5a9eed5b064e3f4259ffafe1c564e9a0740bd2f94ed"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.5/apalache-v0.17.5.tgz",
+          "sha256": "a1afb7360edf949af288a5a9eed5b064e3f4259ffafe1c564e9a0740bd2f94ed"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.5/apalache-v0.17.5.tgz",
+          "sha256": "a1afb7360edf949af288a5a9eed5b064e3f4259ffafe1c564e9a0740bd2f94ed"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.5/apalache-v0.17.5.tgz",
+          "sha256": "a1afb7360edf949af288a5a9eed5b064e3f4259ffafe1c564e9a0740bd2f94ed"
+        }
+      }
+    },
+    "0.17.4": {
+      "tag": "v0.17.4",
+      "commit": "69c1da62ab59b8a41357664c10610934dce21fe8",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.4/apalache-v0.17.4.tgz",
+          "sha256": "d4cf255edf85f0a1612394337898bbaa3a0f1c3ddc46940dfa7acfe597e223db"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.4/apalache-v0.17.4.tgz",
+          "sha256": "d4cf255edf85f0a1612394337898bbaa3a0f1c3ddc46940dfa7acfe597e223db"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.4/apalache-v0.17.4.tgz",
+          "sha256": "d4cf255edf85f0a1612394337898bbaa3a0f1c3ddc46940dfa7acfe597e223db"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.4/apalache-v0.17.4.tgz",
+          "sha256": "d4cf255edf85f0a1612394337898bbaa3a0f1c3ddc46940dfa7acfe597e223db"
+        }
+      }
+    },
+    "0.17.3": {
+      "tag": "v0.17.3",
+      "commit": "635bff704065ee7ccefddb33c07bfe2b2796aacc",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.3/apalache-v0.17.3.tgz",
+          "sha256": "08ce7a31cf5e8be65de44cbcb6a2e2386573547407b836a22fb07ab5e9e946ae"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.3/apalache-v0.17.3.tgz",
+          "sha256": "08ce7a31cf5e8be65de44cbcb6a2e2386573547407b836a22fb07ab5e9e946ae"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.3/apalache-v0.17.3.tgz",
+          "sha256": "08ce7a31cf5e8be65de44cbcb6a2e2386573547407b836a22fb07ab5e9e946ae"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.3/apalache-v0.17.3.tgz",
+          "sha256": "08ce7a31cf5e8be65de44cbcb6a2e2386573547407b836a22fb07ab5e9e946ae"
+        }
+      }
+    },
+    "0.17.2": {
+      "tag": "v0.17.2",
+      "commit": "e0dc81755ba640978e24e98b0fb31b0b6b1346de",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.2/apalache-v0.17.2.tgz",
+          "sha256": "cd34ee7919bce3cd8df4557c5682eb9bfbc5090642ca5c25db889cb9a63721fa"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.2/apalache-v0.17.2.tgz",
+          "sha256": "cd34ee7919bce3cd8df4557c5682eb9bfbc5090642ca5c25db889cb9a63721fa"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.2/apalache-v0.17.2.tgz",
+          "sha256": "cd34ee7919bce3cd8df4557c5682eb9bfbc5090642ca5c25db889cb9a63721fa"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.2/apalache-v0.17.2.tgz",
+          "sha256": "cd34ee7919bce3cd8df4557c5682eb9bfbc5090642ca5c25db889cb9a63721fa"
+        }
+      }
+    },
+    "0.17.1": {
+      "tag": "v0.17.1",
+      "commit": "447039e04ab42bdd1ac4f2bacc4193443bdcc5ae",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.1/apalache-v0.17.1.tgz",
+          "sha256": "0189f7208d3d85a829ce70f620f45d8a4ac687cc2c99033aaaaf360636647d32"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.1/apalache-v0.17.1.tgz",
+          "sha256": "0189f7208d3d85a829ce70f620f45d8a4ac687cc2c99033aaaaf360636647d32"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.1/apalache-v0.17.1.tgz",
+          "sha256": "0189f7208d3d85a829ce70f620f45d8a4ac687cc2c99033aaaaf360636647d32"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.1/apalache-v0.17.1.tgz",
+          "sha256": "0189f7208d3d85a829ce70f620f45d8a4ac687cc2c99033aaaaf360636647d32"
+        }
+      }
+    },
+    "0.17.0": {
+      "tag": "v0.17.0",
+      "commit": "f62f3705ac7f35493616da8089a28a3e6b176520",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.0/apalache-v0.17.0.tgz",
+          "sha256": "04a41d88502adc5595d46a4925196fc5024035fdc40ffa516107d29ec18149e9"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.0/apalache-v0.17.0.tgz",
+          "sha256": "04a41d88502adc5595d46a4925196fc5024035fdc40ffa516107d29ec18149e9"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.0/apalache-v0.17.0.tgz",
+          "sha256": "04a41d88502adc5595d46a4925196fc5024035fdc40ffa516107d29ec18149e9"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.17.0/apalache-v0.17.0.tgz",
+          "sha256": "04a41d88502adc5595d46a4925196fc5024035fdc40ffa516107d29ec18149e9"
+        }
+      }
+    },
+    "0.16.5": {
+      "tag": "v0.16.5",
+      "commit": "417cf58dee6c4ce66cd0a12895560db9876001dd",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.5/apalache-v0.16.5.tgz",
+          "sha256": "27dca40f97dbcde05d4df0dddedac7326cb66cde7833a348f9fa323ec314c252"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.5/apalache-v0.16.5.tgz",
+          "sha256": "27dca40f97dbcde05d4df0dddedac7326cb66cde7833a348f9fa323ec314c252"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.5/apalache-v0.16.5.tgz",
+          "sha256": "27dca40f97dbcde05d4df0dddedac7326cb66cde7833a348f9fa323ec314c252"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.5/apalache-v0.16.5.tgz",
+          "sha256": "27dca40f97dbcde05d4df0dddedac7326cb66cde7833a348f9fa323ec314c252"
+        }
+      }
+    },
+    "0.16.4": {
+      "tag": "v0.16.4",
+      "commit": "763d5c45a9e354be11e264879a472bf94751f808",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.4/apalache-v0.16.4.tgz",
+          "sha256": "8ab5a8556d9d747833725ab519883b838293a01271883b43324dce626cbf8f32"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.4/apalache-v0.16.4.tgz",
+          "sha256": "8ab5a8556d9d747833725ab519883b838293a01271883b43324dce626cbf8f32"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.4/apalache-v0.16.4.tgz",
+          "sha256": "8ab5a8556d9d747833725ab519883b838293a01271883b43324dce626cbf8f32"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.4/apalache-v0.16.4.tgz",
+          "sha256": "8ab5a8556d9d747833725ab519883b838293a01271883b43324dce626cbf8f32"
+        }
+      }
+    },
+    "0.16.3": {
+      "tag": "v0.16.3",
+      "commit": "3dde9d8c1369df8580cf228540d72194ed30d87d",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.3/apalache-v0.16.3.tgz",
+          "sha256": "9f289611220f1711916a4aed9b7b0f4cb1fc1c466c1976e775bfa4d152b0ded9"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.3/apalache-v0.16.3.tgz",
+          "sha256": "9f289611220f1711916a4aed9b7b0f4cb1fc1c466c1976e775bfa4d152b0ded9"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.3/apalache-v0.16.3.tgz",
+          "sha256": "9f289611220f1711916a4aed9b7b0f4cb1fc1c466c1976e775bfa4d152b0ded9"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.3/apalache-v0.16.3.tgz",
+          "sha256": "9f289611220f1711916a4aed9b7b0f4cb1fc1c466c1976e775bfa4d152b0ded9"
+        }
+      }
+    },
+    "0.16.2": {
+      "tag": "v0.16.2",
+      "commit": "df9194980f1ac3cd781466856538282e8a6ed142",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.2/apalache-v0.16.2.tgz",
+          "sha256": "9b5afa021da3c492589e5213be7948964244692ba40fb1087a658aa143105720"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.2/apalache-v0.16.2.tgz",
+          "sha256": "9b5afa021da3c492589e5213be7948964244692ba40fb1087a658aa143105720"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.2/apalache-v0.16.2.tgz",
+          "sha256": "9b5afa021da3c492589e5213be7948964244692ba40fb1087a658aa143105720"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.2/apalache-v0.16.2.tgz",
+          "sha256": "9b5afa021da3c492589e5213be7948964244692ba40fb1087a658aa143105720"
+        }
+      }
+    },
+    "0.16.1": {
+      "tag": "v0.16.1",
+      "commit": "c3dfe68ca817e929be1d16ee4b8e8d92c621464f",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.1/apalache-v0.16.1.tgz",
+          "sha256": "03d564ef93d7634a4710192fcca84d15305846c9dbe437884ea732e78008fef1"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.1/apalache-v0.16.1.tgz",
+          "sha256": "03d564ef93d7634a4710192fcca84d15305846c9dbe437884ea732e78008fef1"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.1/apalache-v0.16.1.tgz",
+          "sha256": "03d564ef93d7634a4710192fcca84d15305846c9dbe437884ea732e78008fef1"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.1/apalache-v0.16.1.tgz",
+          "sha256": "03d564ef93d7634a4710192fcca84d15305846c9dbe437884ea732e78008fef1"
+        }
+      }
+    },
+    "0.16.0": {
+      "tag": "v0.16.0",
+      "commit": "a8e46c5c0b7f962d0413355c7f521c91b46b2fd7",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.0/apalache-v0.16.0.tgz",
+          "sha256": "142f35e83b401b53721cfe15d3b07db8f82da4145710dfbb9aadb26babae5882"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.0/apalache-v0.16.0.tgz",
+          "sha256": "142f35e83b401b53721cfe15d3b07db8f82da4145710dfbb9aadb26babae5882"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.0/apalache-v0.16.0.tgz",
+          "sha256": "142f35e83b401b53721cfe15d3b07db8f82da4145710dfbb9aadb26babae5882"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.16.0/apalache-v0.16.0.tgz",
+          "sha256": "142f35e83b401b53721cfe15d3b07db8f82da4145710dfbb9aadb26babae5882"
+        }
+      }
+    },
+    "0.15.13": {
+      "tag": "v0.15.13",
+      "commit": "ad76fbf9e2f1df3392b92b2d065e7a20bfc6eb3a",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.13/apalache-v0.15.13.tgz",
+          "sha256": "5eea0f3a873f1ac96ae4fd6347c7372351576f71730d2067fb135ef8686aa230"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.13/apalache-v0.15.13.tgz",
+          "sha256": "5eea0f3a873f1ac96ae4fd6347c7372351576f71730d2067fb135ef8686aa230"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.13/apalache-v0.15.13.tgz",
+          "sha256": "5eea0f3a873f1ac96ae4fd6347c7372351576f71730d2067fb135ef8686aa230"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.13/apalache-v0.15.13.tgz",
+          "sha256": "5eea0f3a873f1ac96ae4fd6347c7372351576f71730d2067fb135ef8686aa230"
+        }
+      }
+    },
+    "0.15.12": {
+      "tag": "v0.15.12",
+      "commit": "05d50b2e8c4d97e1f08eef0c2efa15095393c9c1",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.12/apalache-v0.15.12.tgz",
+          "sha256": "970cc5d9ffb73d4110edfa5d9e666a672e639fb3eb73cc26a14a5a6bbce37be2"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.12/apalache-v0.15.12.tgz",
+          "sha256": "970cc5d9ffb73d4110edfa5d9e666a672e639fb3eb73cc26a14a5a6bbce37be2"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.12/apalache-v0.15.12.tgz",
+          "sha256": "970cc5d9ffb73d4110edfa5d9e666a672e639fb3eb73cc26a14a5a6bbce37be2"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.12/apalache-v0.15.12.tgz",
+          "sha256": "970cc5d9ffb73d4110edfa5d9e666a672e639fb3eb73cc26a14a5a6bbce37be2"
+        }
+      }
+    },
+    "0.15.11": {
+      "tag": "v0.15.11",
+      "commit": "2803ef0bbc2be26677591548ab0188c6e217d04b",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.11/apalache-v0.15.11.tgz",
+          "sha256": "d67bd61a7a4b2c4003beaec97536c68122c3fa653220e935c99c5175c3955f2b"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.11/apalache-v0.15.11.tgz",
+          "sha256": "d67bd61a7a4b2c4003beaec97536c68122c3fa653220e935c99c5175c3955f2b"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.11/apalache-v0.15.11.tgz",
+          "sha256": "d67bd61a7a4b2c4003beaec97536c68122c3fa653220e935c99c5175c3955f2b"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.11/apalache-v0.15.11.tgz",
+          "sha256": "d67bd61a7a4b2c4003beaec97536c68122c3fa653220e935c99c5175c3955f2b"
+        }
+      }
+    },
+    "0.15.10": {
+      "tag": "v0.15.10",
+      "commit": "feb901926a88e2b20935b50ce175dda861956ec0",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.10/apalache-v0.15.10.tgz",
+          "sha256": "38c9effd654b3ee9acc0480ad7cc017792a84345f78b8cc110b3d1ecad9632f6"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.10/apalache-v0.15.10.tgz",
+          "sha256": "38c9effd654b3ee9acc0480ad7cc017792a84345f78b8cc110b3d1ecad9632f6"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.10/apalache-v0.15.10.tgz",
+          "sha256": "38c9effd654b3ee9acc0480ad7cc017792a84345f78b8cc110b3d1ecad9632f6"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.10/apalache-v0.15.10.tgz",
+          "sha256": "38c9effd654b3ee9acc0480ad7cc017792a84345f78b8cc110b3d1ecad9632f6"
+        }
+      }
+    },
+    "0.15.9": {
+      "tag": "v0.15.9",
+      "commit": "3cf0d5812bd55c71b07f8f262603517eda3a2a2f",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.9/apalache-v0.15.9.tgz",
+          "sha256": "bf29f3a9ebf5013dc6a4c4e34d38ebee204db41e4c7c95b3fcb8d0505bc6669e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.9/apalache-v0.15.9.tgz",
+          "sha256": "bf29f3a9ebf5013dc6a4c4e34d38ebee204db41e4c7c95b3fcb8d0505bc6669e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.9/apalache-v0.15.9.tgz",
+          "sha256": "bf29f3a9ebf5013dc6a4c4e34d38ebee204db41e4c7c95b3fcb8d0505bc6669e"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.9/apalache-v0.15.9.tgz",
+          "sha256": "bf29f3a9ebf5013dc6a4c4e34d38ebee204db41e4c7c95b3fcb8d0505bc6669e"
+        }
+      }
+    },
+    "0.15.8": {
+      "tag": "v0.15.8",
+      "commit": "5b04f10ae47ead5cb640e5e35a2fa4464f9f384e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.8/apalache-v0.15.8.tgz",
+          "sha256": "6b8b8092329aa08acfa9e0e87c1131f3d9eeee153434dbeaef5c362b766ba133"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.8/apalache-v0.15.8.tgz",
+          "sha256": "6b8b8092329aa08acfa9e0e87c1131f3d9eeee153434dbeaef5c362b766ba133"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.8/apalache-v0.15.8.tgz",
+          "sha256": "6b8b8092329aa08acfa9e0e87c1131f3d9eeee153434dbeaef5c362b766ba133"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.8/apalache-v0.15.8.tgz",
+          "sha256": "6b8b8092329aa08acfa9e0e87c1131f3d9eeee153434dbeaef5c362b766ba133"
+        }
+      }
+    },
+    "0.15.7": {
+      "tag": "v0.15.7",
+      "commit": "e6eda011762b3ad41f1681b54df8e714e7cdbf19",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.7/apalache-v0.15.7.tgz",
+          "sha256": "f7ff35edd5aa3acd7d492f21b17b1e8206745bbf57afe5b536c82cce95d210bf"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.7/apalache-v0.15.7.tgz",
+          "sha256": "f7ff35edd5aa3acd7d492f21b17b1e8206745bbf57afe5b536c82cce95d210bf"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.7/apalache-v0.15.7.tgz",
+          "sha256": "f7ff35edd5aa3acd7d492f21b17b1e8206745bbf57afe5b536c82cce95d210bf"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.7/apalache-v0.15.7.tgz",
+          "sha256": "f7ff35edd5aa3acd7d492f21b17b1e8206745bbf57afe5b536c82cce95d210bf"
+        }
+      }
+    },
+    "0.15.6": {
+      "tag": "v0.15.6",
+      "commit": "1679f9483dd6e8314a0a2d70d4f93a8ee6afb6f9",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.6/apalache-v0.15.6.tgz",
+          "sha256": "e2cc3f47ae942e84084358057fc6bfa9932da1d2d432440b49138716044c24aa"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.6/apalache-v0.15.6.tgz",
+          "sha256": "e2cc3f47ae942e84084358057fc6bfa9932da1d2d432440b49138716044c24aa"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.6/apalache-v0.15.6.tgz",
+          "sha256": "e2cc3f47ae942e84084358057fc6bfa9932da1d2d432440b49138716044c24aa"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.6/apalache-v0.15.6.tgz",
+          "sha256": "e2cc3f47ae942e84084358057fc6bfa9932da1d2d432440b49138716044c24aa"
+        }
+      }
+    },
+    "0.15.5": {
+      "tag": "v0.15.5",
+      "commit": "c5419314cc9bc744ede0b7b660457a5ed47c3ed7",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.5/apalache-v0.15.5.tgz",
+          "sha256": "c4b10165be4410d4d3a41a68b2c2672d2ae1136d030cc2c62c8374ee9b0ae45a"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.5/apalache-v0.15.5.tgz",
+          "sha256": "c4b10165be4410d4d3a41a68b2c2672d2ae1136d030cc2c62c8374ee9b0ae45a"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.5/apalache-v0.15.5.tgz",
+          "sha256": "c4b10165be4410d4d3a41a68b2c2672d2ae1136d030cc2c62c8374ee9b0ae45a"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.5/apalache-v0.15.5.tgz",
+          "sha256": "c4b10165be4410d4d3a41a68b2c2672d2ae1136d030cc2c62c8374ee9b0ae45a"
+        }
+      }
+    },
+    "0.15.4": {
+      "tag": "v0.15.4",
+      "commit": "5ea0dfdcc01c3864fcb1a4d618c3e3044c3a3d94",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.4/apalache-v0.15.4.tgz",
+          "sha256": "7c789fd6e81cb81b7d7f76fc04ba4fc007c26188bedd08290ea967905a1615e0"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.4/apalache-v0.15.4.tgz",
+          "sha256": "7c789fd6e81cb81b7d7f76fc04ba4fc007c26188bedd08290ea967905a1615e0"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.4/apalache-v0.15.4.tgz",
+          "sha256": "7c789fd6e81cb81b7d7f76fc04ba4fc007c26188bedd08290ea967905a1615e0"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.4/apalache-v0.15.4.tgz",
+          "sha256": "7c789fd6e81cb81b7d7f76fc04ba4fc007c26188bedd08290ea967905a1615e0"
+        }
+      }
+    },
+    "0.15.3": {
+      "tag": "v0.15.3",
+      "commit": "c1c1b5dc6031b2901e7d11cd4931de5fdb45d5d0",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.3/apalache-v0.15.3.tgz",
+          "sha256": "bb97028a65dae81d78f5438f0452cd1eef272e2ac4a180f580f50e4b1dc4c3a7"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.3/apalache-v0.15.3.tgz",
+          "sha256": "bb97028a65dae81d78f5438f0452cd1eef272e2ac4a180f580f50e4b1dc4c3a7"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.3/apalache-v0.15.3.tgz",
+          "sha256": "bb97028a65dae81d78f5438f0452cd1eef272e2ac4a180f580f50e4b1dc4c3a7"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.3/apalache-v0.15.3.tgz",
+          "sha256": "bb97028a65dae81d78f5438f0452cd1eef272e2ac4a180f580f50e4b1dc4c3a7"
+        }
+      }
+    },
+    "0.15.2": {
+      "tag": "v0.15.2",
+      "commit": "eb20fdf5d7931b9c347e94bce9c9f58124edc8cf",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.2/apalache-v0.15.2.tgz",
+          "sha256": "f6d4a54af45e21ce507394796f15f0d9656d819b6f58faaed4124b4642b32610"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.2/apalache-v0.15.2.tgz",
+          "sha256": "f6d4a54af45e21ce507394796f15f0d9656d819b6f58faaed4124b4642b32610"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.2/apalache-v0.15.2.tgz",
+          "sha256": "f6d4a54af45e21ce507394796f15f0d9656d819b6f58faaed4124b4642b32610"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.2/apalache-v0.15.2.tgz",
+          "sha256": "f6d4a54af45e21ce507394796f15f0d9656d819b6f58faaed4124b4642b32610"
+        }
+      }
+    },
+    "0.15.1": {
+      "tag": "v0.15.1",
+      "commit": "2c455842cda522a0026c729ccda28f5482170e03",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.1/apalache-v0.15.1.tgz",
+          "sha256": "82e003cb90ba3beeaf43e0f013cb015de7b13cb39e141afaefca2f9e7edf33bc"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.1/apalache-v0.15.1.tgz",
+          "sha256": "82e003cb90ba3beeaf43e0f013cb015de7b13cb39e141afaefca2f9e7edf33bc"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.1/apalache-v0.15.1.tgz",
+          "sha256": "82e003cb90ba3beeaf43e0f013cb015de7b13cb39e141afaefca2f9e7edf33bc"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.1/apalache-v0.15.1.tgz",
+          "sha256": "82e003cb90ba3beeaf43e0f013cb015de7b13cb39e141afaefca2f9e7edf33bc"
+        }
+      }
+    },
+    "0.15.0": {
+      "tag": "v0.15.0",
+      "commit": "b9d04a0886d1e21bf51cf7a7814bc99649aa5bf8",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.0/apalache-v0.15.0.tgz",
+          "sha256": "6b96666484b697e8bf9b1759c88dd86e86be95f2c48594a014c731ece8a11601"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.0/apalache-v0.15.0.tgz",
+          "sha256": "6b96666484b697e8bf9b1759c88dd86e86be95f2c48594a014c731ece8a11601"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.0/apalache-v0.15.0.tgz",
+          "sha256": "6b96666484b697e8bf9b1759c88dd86e86be95f2c48594a014c731ece8a11601"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.0/apalache-v0.15.0.tgz",
+          "sha256": "6b96666484b697e8bf9b1759c88dd86e86be95f2c48594a014c731ece8a11601"
+        }
+      }
+    },
+    "0.11.0": {
+      "tag": "v0.11.0",
+      "commit": "8c0487013cc80150ca691aae89f928adbb437d46",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.11.0/apalache-v0.11.0.tgz",
+          "sha256": "51fb9010fa7ec2babea37197d00009ad0ffe5d996c7be66679680ad8e9b05baf"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.11.0/apalache-v0.11.0.tgz",
+          "sha256": "51fb9010fa7ec2babea37197d00009ad0ffe5d996c7be66679680ad8e9b05baf"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.11.0/apalache-v0.11.0.tgz",
+          "sha256": "51fb9010fa7ec2babea37197d00009ad0ffe5d996c7be66679680ad8e9b05baf"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.11.0/apalache-v0.11.0.tgz",
+          "sha256": "51fb9010fa7ec2babea37197d00009ad0ffe5d996c7be66679680ad8e9b05baf"
+        }
+      }
+    },
+    "0.10.1": {
+      "tag": "v0.10.1",
+      "commit": "463527fced6cbc493e784d110e01e8af6b3e5eef",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.1/apalache-v0.10.1.tgz",
+          "sha256": "70a536e3a270bbd261da73aa69f05f57b650e7cf21000482b09639b15ac1613c"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.1/apalache-v0.10.1.tgz",
+          "sha256": "70a536e3a270bbd261da73aa69f05f57b650e7cf21000482b09639b15ac1613c"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.1/apalache-v0.10.1.tgz",
+          "sha256": "70a536e3a270bbd261da73aa69f05f57b650e7cf21000482b09639b15ac1613c"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.1/apalache-v0.10.1.tgz",
+          "sha256": "70a536e3a270bbd261da73aa69f05f57b650e7cf21000482b09639b15ac1613c"
+        }
+      }
+    },
+    "0.10.0": {
+      "tag": "v0.10.0",
+      "commit": "3b9be10251b1d4413ac6cdfb0488df583f63ce76",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.0/apalache-v0.10.0.tgz",
+          "sha256": "5808550349746ce3ab70188f08d0bee852b51dbcbf862dfb8be2a8ecdf4074ac"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.0/apalache-v0.10.0.tgz",
+          "sha256": "5808550349746ce3ab70188f08d0bee852b51dbcbf862dfb8be2a8ecdf4074ac"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.0/apalache-v0.10.0.tgz",
+          "sha256": "5808550349746ce3ab70188f08d0bee852b51dbcbf862dfb8be2a8ecdf4074ac"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.0/apalache-v0.10.0.tgz",
+          "sha256": "5808550349746ce3ab70188f08d0bee852b51dbcbf862dfb8be2a8ecdf4074ac"
+        }
+      }
+    },
+    "0.9.0": {
+      "tag": "v0.9.0",
+      "commit": "5fce1e56bfe68e7736c6fc4cd5d22b88879357b0",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.9.0/apalache-v0.9.0.tgz",
+          "sha256": "e0dc207e48728151a017d52082f0bec0ce665b7825b13e530db9a4ecf5b77324"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.9.0/apalache-v0.9.0.tgz",
+          "sha256": "e0dc207e48728151a017d52082f0bec0ce665b7825b13e530db9a4ecf5b77324"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.9.0/apalache-v0.9.0.tgz",
+          "sha256": "e0dc207e48728151a017d52082f0bec0ce665b7825b13e530db9a4ecf5b77324"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.9.0/apalache-v0.9.0.tgz",
+          "sha256": "e0dc207e48728151a017d52082f0bec0ce665b7825b13e530db9a4ecf5b77324"
+        }
+      }
+    },
+    "0.8.3": {
+      "tag": "v0.8.3",
+      "commit": "510c04cfa79608fc26239c9daab3f7b4935c8cdc",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.3/apalache-v0.8.3.tgz",
+          "sha256": "71099642067fa9c05d5272b3c543ce479e2d0c5a86b30c49c0784d032f1b8ba2"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.3/apalache-v0.8.3.tgz",
+          "sha256": "71099642067fa9c05d5272b3c543ce479e2d0c5a86b30c49c0784d032f1b8ba2"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.3/apalache-v0.8.3.tgz",
+          "sha256": "71099642067fa9c05d5272b3c543ce479e2d0c5a86b30c49c0784d032f1b8ba2"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.3/apalache-v0.8.3.tgz",
+          "sha256": "71099642067fa9c05d5272b3c543ce479e2d0c5a86b30c49c0784d032f1b8ba2"
+        }
+      }
+    },
+    "0.8.2": {
+      "tag": "v0.8.2",
+      "commit": "bea0e2e714e094427bf8212cd5251682c94f295d",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.2/apalache-v0.8.2.tgz",
+          "sha256": "fe17907b2271c0f8eccc66344ffcb967b060c42f0f540cc1d0ca539ad866d6e6"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.2/apalache-v0.8.2.tgz",
+          "sha256": "fe17907b2271c0f8eccc66344ffcb967b060c42f0f540cc1d0ca539ad866d6e6"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.2/apalache-v0.8.2.tgz",
+          "sha256": "fe17907b2271c0f8eccc66344ffcb967b060c42f0f540cc1d0ca539ad866d6e6"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.2/apalache-v0.8.2.tgz",
+          "sha256": "fe17907b2271c0f8eccc66344ffcb967b060c42f0f540cc1d0ca539ad866d6e6"
+        }
+      }
+    },
+    "0.8.1": {
+      "tag": "v0.8.1",
+      "commit": "a0e64fc659d82cb7880faedf98d44fdeed89aedd",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.1/apalache-v0.8.1.tgz",
+          "sha256": "f8df4b434160521ccfd7bf1d3594fde6b4fb51a81e625d603b11af3ab3c3555e"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.1/apalache-v0.8.1.tgz",
+          "sha256": "f8df4b434160521ccfd7bf1d3594fde6b4fb51a81e625d603b11af3ab3c3555e"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.1/apalache-v0.8.1.tgz",
+          "sha256": "f8df4b434160521ccfd7bf1d3594fde6b4fb51a81e625d603b11af3ab3c3555e"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.1/apalache-v0.8.1.tgz",
+          "sha256": "f8df4b434160521ccfd7bf1d3594fde6b4fb51a81e625d603b11af3ab3c3555e"
+        }
+      }
+    },
+    "0.8.0": {
+      "tag": "v0.8.0",
+      "commit": "05dfdb89a016968942475d01ecf1d7a4dcd85d07",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.0/apalache-v0.8.0.tgz",
+          "sha256": "b5844aa0a4ddf6116718cdd9c8f8364eb22cc70e6c5e3ff38743bb96f6eac3a1"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.0/apalache-v0.8.0.tgz",
+          "sha256": "b5844aa0a4ddf6116718cdd9c8f8364eb22cc70e6c5e3ff38743bb96f6eac3a1"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.0/apalache-v0.8.0.tgz",
+          "sha256": "b5844aa0a4ddf6116718cdd9c8f8364eb22cc70e6c5e3ff38743bb96f6eac3a1"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.0/apalache-v0.8.0.tgz",
+          "sha256": "b5844aa0a4ddf6116718cdd9c8f8364eb22cc70e6c5e3ff38743bb96f6eac3a1"
+        }
+      }
+    },
+    "0.7.0": {
+      "tag": "v0.7.0",
+      "commit": "ce9981b4a8d9687bdce0b036ce0fa223fd06c9f1",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.0/apalache-v0.7.0.tgz",
+          "sha256": "818636e0c579dcc5b8b2995671a3edf1a4701b7a0ac89b2066a991dbd8e6f1b2"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.0/apalache-v0.7.0.tgz",
+          "sha256": "818636e0c579dcc5b8b2995671a3edf1a4701b7a0ac89b2066a991dbd8e6f1b2"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.0/apalache-v0.7.0.tgz",
+          "sha256": "818636e0c579dcc5b8b2995671a3edf1a4701b7a0ac89b2066a991dbd8e6f1b2"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.0/apalache-v0.7.0.tgz",
+          "sha256": "818636e0c579dcc5b8b2995671a3edf1a4701b7a0ac89b2066a991dbd8e6f1b2"
+        }
+      }
+    },
+    "0.6.0": {
+      "tag": "v0.6.0",
+      "commit": "a104ca2559bcb96988fb8af388fb637d8cfe2e2e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.6.0/apalache-v0.6.0.tgz",
+          "sha256": "1412aaa20894b27a035b4c845b5c0f2c00785f6b21840ab747a090abb5343a5f"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.6.0/apalache-v0.6.0.tgz",
+          "sha256": "1412aaa20894b27a035b4c845b5c0f2c00785f6b21840ab747a090abb5343a5f"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.6.0/apalache-v0.6.0.tgz",
+          "sha256": "1412aaa20894b27a035b4c845b5c0f2c00785f6b21840ab747a090abb5343a5f"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.6.0/apalache-v0.6.0.tgz",
+          "sha256": "1412aaa20894b27a035b4c845b5c0f2c00785f6b21840ab747a090abb5343a5f"
         }
       }
     }
