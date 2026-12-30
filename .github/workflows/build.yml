@@ -25,32 +25,22 @@ on:
 permissions:
   contents: read
 
+# Only a pull request's run is ever cancelled. Each push to main has a group of its own:
+# in a shared one, GitHub cancels the run that waits when a newer one queues.
 concurrency:
-  group: build-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+  group: build-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   plan:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      actions: write
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       previous: ${{ steps.plan.outputs.previous }}
       unlisted: ${{ steps.plan.outputs.unlisted }}
     steps:
-      # The push to main of a commit and a release of the same commit build the same 24
-      # checkers. The release stays; the push run of that commit goes, so that the two do not
-      # hold the hosted runners twice. Nothing ever cancels a release.
-      - if: github.event_name == 'workflow_dispatch' && inputs.release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for status in queued in_progress; do
-            gh run list -R "$GITHUB_REPOSITORY" -w build.yml -e push -s "$status" -c "$GITHUB_SHA" \
-              --json databaseId -q '.[].databaseId' | xargs -r -n1 gh run cancel -R "$GITHUB_REPOSITORY"
-          done
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0

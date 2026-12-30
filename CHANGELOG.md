@@ -10,7 +10,8 @@
 - The upstream pins are the `commit` fields of `manifest.json`, in place of submodules.
 - Publish `registry.json`, every build of every checker with its URL and SHA-256, our own and upstream's. It only grows.
 - Pack the release files of an upstream that publishes them, and build the source only for the other targets.
-- Build at most 8 jobs at once, and drop the push run of a commit that a release builds too, so that a release does not hold every hosted runner.
+- Build at most 5 jobs at once, so that a release does not hold every hosted runner.
+- A newer push no longer cancels a run on `main`. Only a pull request's run is replaced.
 - Plan: a change to `.gitmodules` alone no longer rebuilds every checker.
 - Name TLC `1.8.0-pre+26dcc43` and build that commit, because upstream moves its `v1.8.0` tag. `1.8.0` stays as an alias.
 - Publish `versions.json`, which lists the releases that hold each version of each checker.
