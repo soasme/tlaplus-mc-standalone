@@ -225,6 +225,7 @@
     "0.60.0": {
       "tag": "v0.60.0",
       "commit": "3dce64096a8f2e5d5c4722d134373e66bb827504",
+      "java": "25",
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.60.0/apalache-0.60.0.tgz",

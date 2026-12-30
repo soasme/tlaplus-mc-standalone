@@ -68,7 +68,7 @@ jobs:
       max-parallel: 5
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    name: ${{ matrix.checker }} ${{ matrix.target }} ${{ matrix.part }}
+    name: ${{ matrix.checker }} ${{ matrix.target }} ${{ matrix.part }} java ${{ matrix.java }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
     steps:
@@ -93,7 +93,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: zulu
-          java-version: "21"
+          java-version: ${{ matrix.java }}
           java-package: jre
       - if: matrix.toolchain == 'java'
         run: echo "JRE=$JAVA_HOME" >> "$GITHUB_ENV"
@@ -124,7 +124,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: "!cancelled()"
         with:
-          name: archive-${{ matrix.checker }}-${{ matrix.target }}-${{ matrix.part }}
+          name: archive-${{ matrix.checker }}-${{ matrix.target }}-${{ matrix.java }}-${{ matrix.part }}
           path: |
             dist/*.tar.gz
             dist/*.json

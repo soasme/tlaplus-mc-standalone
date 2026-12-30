@@ -9,6 +9,7 @@ backfill.py snapshot [URL] [--keep DIR]
 """
 
 import argparse
+import collections
 import json
 import shutil
 import tempfile
@@ -30,7 +31,8 @@ NAMES = {
 
 
 def load() -> dict:
-    """checker -> version -> the tag, its commit and the release file of each target."""
+    """checker -> version -> the tag, its commit and the release file of each target.
+    "java" names the runtime of a version that needs a newer one than JAVA."""
     path = mc.ROOT / "backfill.json"
     return json.loads(path.read_text()) if path.exists() else {}
 
@@ -72,7 +74,8 @@ def pin(checker_id: str, tags: list[str]) -> None:
             "download": {t: {"url": url, "sha256": digests[url]} for t, url in urls.items()},
         }
         found = pins.setdefault(checker_id, {})
-        if found.setdefault(version, entry) != entry:
+        old = found.setdefault(version, entry)
+        if {k: v for k, v in old.items() if k != "java"} != entry:
             raise SystemExit(f"{checker_id} {version}: upstream no longer matches backfill.json")
         print(checker_id, version, *urls)
     (mc.ROOT / "backfill.json").write_text(json.dumps(pins, indent=2) + "\n")
@@ -117,6 +120,8 @@ def snapshot(url: str, keep: Path | None = None) -> str:
 
 # The versions that one job packages: each takes about a minute.
 CHUNK = 20
+# The runtime that goes into a Java archive, unless the pin names another.
+JAVA = "21"
 # The most Apalache versions in one release: an archive is 245 MB, and the release
 # job holds them all, on a runner's disk.
 MOST = {"apalache": 10}
@@ -124,10 +129,12 @@ MOST = {"apalache": 10}
 
 def plan(wanted: str) -> list[dict]:
     """The jobs that package each CHECKER@VERSION, less what is published: a name
-    keeps the archive it has. A job takes CHUNK versions of a checker for a target."""
+    keeps the archive it has. A job takes CHUNK versions of a checker for a target,
+    which share a Java runtime."""
     checkers, pins = mc.manifest(), load()
     published = {(a["checker"], a["version"], a["target"]) for a in registry.load()}
-    grouped: dict[tuple[str, str], list[str]] = {}
+    grouped: dict[tuple[str, str, str], list[str]] = {}
+    total: collections.Counter[tuple[str, str]] = collections.Counter()
     for item in wanted.split():
         checker_id, _, version = item.partition("@")
         entry = pins.get(checker_id, {}).get(version)
@@ -135,9 +142,12 @@ def plan(wanted: str) -> list[dict]:
             raise SystemExit(f"backfill.json has no {item}")
         for target in entry["download"]:
             if (checker_id, version, target) not in published:
-                grouped.setdefault((checker_id, target), []).append(version)
-    for (checker_id, _), versions in grouped.items():
-        if len(versions) > MOST.get(checker_id, len(versions)):
+                grouped.setdefault((checker_id, target, entry.get("java", JAVA)), []).append(
+                    version
+                )
+                total[checker_id, target] += 1
+    for (checker_id, _), count in total.items():
+        if count > MOST.get(checker_id, count):
             raise SystemExit(f"at most {MOST[checker_id]} versions of {checker_id} at once")
     return [
         {
@@ -147,8 +157,9 @@ def plan(wanted: str) -> list[dict]:
             "target": target,
             "runner": mc.RUNNERS[target],
             "toolchain": checkers[checker_id]["toolchain"],
+            "java": java,
         }
-        for (checker_id, target), versions in grouped.items()
+        for (checker_id, target, java), versions in grouped.items()
         for i in range(0, len(versions), CHUNK)
     ]
 
