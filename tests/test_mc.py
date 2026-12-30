@@ -393,7 +393,10 @@ def test_unlisted_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     entry = {"checker": "c", "version": "1", "target": "t", "sha256": "a"}
     (tmp_path / "registry.json").write_text(json.dumps({"artifacts": [entry]}))
     served = {"versions.json": {}, "registry.json": {"artifacts": [entry]}}
-    listed = [{"tagName": "1", "isLatest": True}]
+    listed = [
+        {"tagName": "1", "isLatest": True, "isPrerelease": False},
+        {"tagName": "jar", "isLatest": False, "isPrerelease": True},
+    ]
     monkeypatch.setattr(mc, "ROOT", tmp_path)
     monkeypatch.setattr(mc, "gh", lambda *args: json.dumps(listed))
     monkeypatch.setattr(mc, "asset", lambda tag, name: served[name])

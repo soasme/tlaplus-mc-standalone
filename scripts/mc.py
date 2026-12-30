@@ -706,14 +706,15 @@ def listed_releases(versions: dict) -> set[str]:
 def unlisted() -> list[str]:
     """What the latest release does not serve: the published releases that its
     versions.json does not list, such as a backfill, and "registry.json" if the
-    repository's lists more than its does. The next release adds them."""
-    fields = "tagName,isLatest"
+    repository's lists more than its does. The next release adds them. A prerelease
+    holds no archive of ours, such as the mirror of a jar, so none is missing."""
+    fields = "tagName,isLatest,isPrerelease"
     listed = json.loads(
         gh("release", "list", "--exclude-drafts", "--limit", "10000", "--json", fields)
     )
     latest_tag = next(r["tagName"] for r in listed if r["isLatest"])
     known = listed_releases(asset(latest_tag, "versions.json"))
-    found = [r["tagName"] for r in listed if r["tagName"] not in known]
+    found = [r["tagName"] for r in listed if not r["isPrerelease"] and r["tagName"] not in known]
     keys = ("checker", "version", "target", "sha256")
     served = {tuple(a[k] for k in keys) for a in asset(latest_tag, "registry.json")["artifacts"]}
     ours = json.loads((ROOT / "registry.json").read_text())["artifacts"]
