@@ -667,7 +667,7 @@
     "license": "BSD-2-Clause",
     "toolchain": "llvm",
     "tag": "v*",
-    "version": "v1.6.0",
+    "version": "v1.6.2",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
