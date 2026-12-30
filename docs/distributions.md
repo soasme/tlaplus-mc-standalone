@@ -46,6 +46,9 @@ To install a checker, find the artifact with its id and your target, download
 
 ## versions.json
 
+An entry of `registry.json` or `index.json` with `"violation_exit_code": 0`, such
+as TLC 1.5.7, exits 0 when it finds a violation too. Read its output.
+
 `index.json` holds one version of each checker. `versions.json` holds every version
 of every release up to its own, to find one that has left the latest index:
 

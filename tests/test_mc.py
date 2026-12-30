@@ -412,3 +412,17 @@ def test_shared_change_builds_a_sample(monkeypatch: pytest.MonkeyPatch) -> None:
     paths = ["manifest.json", "scripts/mc.py"]
     assert mc.changed_checkers(paths, old, new) == ["apalache", "manyan", "tla-mc"]
     assert mc.changed_checkers(paths, old, new, shared=False) == []
+
+
+@pytest.mark.parametrize(("quirk", "passes"), [({}, False), ({"violation_exit_code": 0}, True)])
+def test_smoke_violation_exit_zero(tmp_path: Path, quirk: dict, passes: bool) -> None:
+    exe = tmp_path / "checker"
+    exe.write_text('#!/bin/sh\necho "found $1"\n')
+    exe.chmod(0o755)
+    smoke = {"pass": "found pass.cfg", "violation": "found violation.cfg"}
+    checker = {"run": ["{config}"], "smoke": smoke} | quirk
+    if passes:
+        mc.smoke_program(exe, checker, tmp_path)
+    else:
+        with pytest.raises(SystemExit, match="smoke violation: exit 0"):
+            mc.smoke_program(exe, checker, tmp_path)

@@ -42,6 +42,7 @@ def hosted(index: dict, resolved: dict) -> list[dict]:
         }
         | {"format": "tar.gz", "path": f"{a['checker']}/bin/{a['checker']}"}
         | {"run": resolved[a["checker"]]["run"]}
+        | {k: a[k] for k in (mc.QUIRK,) if k in a}
         for a in index["artifacts"]
     ]
 
@@ -175,6 +176,7 @@ def schema(a: dict) -> list[str]:
         "glibc": "glibc" in a
         and (not a["target"].startswith("linux") or not re.fullmatch(r"\d+\.\d+", str(a["glibc"]))),
         "commit": "commit" in a and not isinstance(a["commit"], str),
+        mc.QUIRK: a.get(mc.QUIRK, 0) != 0,
     }
     return [f"{a['url']}: bad {k}" for k, bad in wrong.items() if bad]
 

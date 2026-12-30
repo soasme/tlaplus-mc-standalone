@@ -223,6 +223,9 @@ def verify(base: str | None, branch: str) -> None:
 
 # What a change to the scripts or the shared workflows builds, in place of every
 # checker: one fetched, one built from source and one with a Java runtime.
+# The exit status of a violation, where it is 0: the exit status alone then tells a
+# pass from a violation for no one.
+QUIRK = "violation_exit_code"
 SAMPLE = ["manyan", "tla-mc", "apalache"]
 
 
@@ -464,7 +467,9 @@ def smoke_program(exe: Path, checker: dict, tmp: Path) -> None:
             timeout=600,
         )
         output = done.stdout + done.stderr
-        failed = (done.returncode == 0) != (case == "pass")
+        # An old TLC exits 0 on a violation too: its pin says so, and registry.json with it.
+        zero = case == "pass" or checker.get(QUIRK) == 0
+        failed = (done.returncode == 0) != zero
         if failed or not re.search(pattern, output):
             raise SystemExit(f"smoke {case}: exit {done.returncode}, wanted /{pattern}/\n{output}")
         print(f"smoke {case}: ok (exit {done.returncode})")
@@ -538,7 +543,7 @@ def build(checker_id: str, target: str) -> Path:
         "commit": git(src, "rev-parse", "HEAD"),
         "license": checker["license"],
         "run": checker["run"],
-    }
+    } | {k: checker[k] for k in (QUIRK,) if k in checker}
     (pkg / "checker.json").write_text(json.dumps(info, indent=2) + "\n")
     name = f"{checker_id}-{pinned}-{target}"
     archive = out / f"{name}.tar.gz"
@@ -629,6 +634,7 @@ def index(tag: str, directory: Path, repository: str, backfill: bool = False) ->
         artifacts.append(
             {k: info[k] for k in ("checker", "version", "target", "commit")}
             | {"url": f"{base}/{archive.name}", "sha256": digest}
+            | {k: info[k] for k in (QUIRK,) if k in info}
         )
         entry = static[info["checker"]]
         resolved[info["checker"]] = {
