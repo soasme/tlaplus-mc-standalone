@@ -36,7 +36,7 @@ RUNNERS = {
     "macos-arm64": "macos-15",
     "macos-x86_64": "macos-15-intel",
 }
-# A change under one of these rebuilds only that checker; under any other, all of them.
+# A change under one of these rebuilds only that checker; under any other, SAMPLE.
 PER_CHECKER = re.compile(r"^recipes/([^/]+)\.sh$")
 # A change to these rebuilds nothing: no archive depends on them.
 NO_BUILD = re.compile(
@@ -221,6 +221,11 @@ def verify(base: str | None, branch: str) -> None:
         raise SystemExit("\n".join(errors))
 
 
+# What a change to the scripts or the shared workflows builds, in place of every
+# checker: one fetched, one built from source and one with a Java runtime.
+SAMPLE = ["manyan", "tla-mc", "apalache"]
+
+
 def pointed(checker: dict, target: str) -> bool:
     """Whether registry.json points at upstream's file of the target, and nothing
     builds it."""
@@ -237,17 +242,23 @@ def without_pointed(checker: dict | None) -> dict | None:
 
 
 def changed_checkers(paths: list[str], old: dict, new: dict, shared: bool = True) -> list[str]:
-    """The checkers that the paths change. Without shared, a path that no one checker
-    owns changes none."""
+    """The checkers that the paths change. With shared, a path that no one checker
+    owns changes the ones in SAMPLE."""
     known = list(new)
     hit = set()
     for path in paths:
         if path == "manifest.json":
-            hit.update(c for c in known if without_pointed(old.get(c)) != without_pointed(new[c]))
+            for c in known:
+                before, after = without_pointed(old.get(c)), without_pointed(new[c])
+                # A base from before the manifest held the commits: they are not news.
+                if before is not None and after and "commit" not in before:
+                    after = {k: v for k, v in after.items() if k != "commit"}
+                if before != after:
+                    hit.add(c)
         elif match := PER_CHECKER.match(path):
             hit.add(match[1])
         elif shared and not NO_BUILD.search(path):
-            return known
+            hit.update(SAMPLE)
     return [c for c in known if c in hit]
 
 

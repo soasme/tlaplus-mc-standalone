@@ -7,7 +7,8 @@ The `build` workflow runs each Monday at 03:17 UTC. It builds each checker whose
 archives from that release, and publishes a release only if every build passes.
 With nothing to build, it publishes nothing.
 
-A change to a script or a workflow rebuilds nothing by itself. After one that
+A change to a script or a workflow builds three checkers on a pull request or a
+push, and rebuilds nothing in a release by itself. After one that
 changes the archives, name the checkers:
 
 ```sh
@@ -92,9 +93,10 @@ the latest. The workflow then dispatches a release, so that the latest
 The other checkers that publish release files are not packaged again. The `point`
 workflow runs each day: for every version and target that `registry.json` does not
 list, it downloads upstream's file once, records its SHA-256 and its glibc floor,
-runs the smoke test with it on Linux, and opens a pull request that adds the
-entry. A macOS file is hashed and its layout checked, not run, and is left out if the
-Linux file of its release fails. A pull request of more than 100 entries waits for a person to merge it. A file that fails
+runs the smoke test with it on the system it is for, and opens a pull request
+that adds the entry. The checks of the pull request download the file again,
+compare the SHA-256 and check the entry's shape. A pull request of more than 100
+entries is not merged by itself: it waits for a review. A file that fails
 is named in `rejected.json` with the reason, and is not tried again until its
 line is removed. The next run dispatches a release, so that the registry that
 `releases/latest` serves lists what was added.

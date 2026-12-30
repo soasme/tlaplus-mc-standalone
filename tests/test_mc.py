@@ -48,7 +48,9 @@ def test_changed_checkers() -> None:
     assert mc.changed_checkers(["README.md"], old, old) == []
     assert mc.changed_checkers(["registry.json", "scripts/registry.py"], old, old) == []
     assert mc.changed_checkers(["scripts/mc.py"], old, old, shared=False) == []
-    assert mc.changed_checkers(["scripts/mc.py"], old, old) == ["tlc", "tlx"]
+    # A shared path builds a sample of the checkers, and what else changed.
+    both = old | {"manyan": {}}
+    assert mc.changed_checkers(["scripts/mc.py", "recipes/tlx.sh"], both, both) == ["tlx", "manyan"]
     new = old | {"tlx": {"version": "v2"}}
     assert mc.changed_checkers(["manifest.json"], old, new) == ["tlx"]
 
@@ -382,8 +384,9 @@ def test_pointed_target_is_not_built(monkeypatch: pytest.MonkeyPatch) -> None:
     assert [m["target"] for m in mc.plan(None, "", "")] == ["macos-arm64"]
     # Pointing a target, or a new hash of its file, rebuilds nothing.
     assert mc.changed_checkers(["manifest.json"], old, new) == []
+    pinned = {"c": new["c"] | {"commit": "1"}}
     moved = {"c": new["c"] | {"commit": "2"}}
-    assert mc.changed_checkers(["manifest.json"], new, moved) == ["c"]
+    assert mc.changed_checkers(["manifest.json"], pinned, moved) == ["c"]
 
 
 def test_unlisted_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -398,3 +401,11 @@ def test_unlisted_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     assert mc.unlisted() == []
     served["registry.json"] = {"artifacts": []}
     assert mc.unlisted() == ["registry.json"]
+
+
+def test_shared_change_builds_a_sample(monkeypatch: pytest.MonkeyPatch) -> None:
+    new = {c: {"commit": "2"} for c in ["apalache", "manyan", "tla-mc", "tlx"]}
+    old: dict[str, dict] = {c: {} for c in new}  # from before the manifest held commits
+    paths = ["manifest.json", "scripts/mc.py"]
+    assert mc.changed_checkers(paths, old, new) == ["apalache", "manyan", "tla-mc"]
+    assert mc.changed_checkers(paths, old, new, shared=False) == []
