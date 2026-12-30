@@ -108,7 +108,8 @@ that adds the entry. The checks of the pull request download the file again,
 compare the SHA-256 and check the entry's shape. A pull request of more than 100
 entries is not merged by itself: it waits for a review. A file that fails
 is named in `rejected.json` with the reason, and is not tried again until its
-line is removed. The next run dispatches a release, so that the registry that
+line is removed. A version that cannot be listed at all is named in
+`skipped.json` with the reason, which `registry.json` carries. The next run dispatches a release, so that the registry that
 `releases/latest` serves lists what was added.
 
 A target with `"point": true` under `download` is not built: the current pin's
