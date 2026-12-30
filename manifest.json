@@ -364,7 +364,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.1.0",
+    "version": "v0.2.1",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -386,17 +386,17 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-x86_64-unknown-linux-gnu.tar.gz",
-        "sha256": "61c5abdb18302d05bce771bf5d2b91462d6f330318190cfe64fbd62648e01a48",
+        "sha256": "3ddf4f0c2d7f371677f7df19210413f9f7f8b231c616726d8dad9198a9587c1f",
         "program": "diodor"
       },
       "linux-arm64": {
         "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-aarch64-unknown-linux-gnu.tar.gz",
-        "sha256": "3e65a7af2b026a1ab202bc3e460226e1419754a031a274560421bc7fb27ea361",
+        "sha256": "aa6afc48ab28cfcf4ca3da6092d80f38ba5c5a623ead04b48bad5f9c34f6b01d",
         "program": "diodor"
       },
       "macos-arm64": {
         "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-aarch64-apple-darwin.tar.gz",
-        "sha256": "b1c533bb87f1fd9cbea0bb1ea865bf6520de254e394ef9a5bf67d5373d5a5aca",
+        "sha256": "258b065415850968387f0793d09ff416f9a3dbf3b93261e999bc0a67bfa115d4",
         "program": "diodor"
       }
     }
