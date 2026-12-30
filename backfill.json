@@ -3090,6 +3090,7 @@
     "0.15.3": {
       "tag": "v0.15.3",
       "commit": "c1c1b5dc6031b2901e7d11cd4931de5fdb45d5d0",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.3/apalache-v0.15.3.tgz",
@@ -3112,6 +3113,7 @@
     "0.15.2": {
       "tag": "v0.15.2",
       "commit": "eb20fdf5d7931b9c347e94bce9c9f58124edc8cf",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.2/apalache-v0.15.2.tgz",
@@ -3134,6 +3136,7 @@
     "0.15.1": {
       "tag": "v0.15.1",
       "commit": "2c455842cda522a0026c729ccda28f5482170e03",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.1/apalache-v0.15.1.tgz",
@@ -3156,6 +3159,7 @@
     "0.15.0": {
       "tag": "v0.15.0",
       "commit": "b9d04a0886d1e21bf51cf7a7814bc99649aa5bf8",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.15.0/apalache-v0.15.0.tgz",
@@ -3178,6 +3182,7 @@
     "0.11.0": {
       "tag": "v0.11.0",
       "commit": "8c0487013cc80150ca691aae89f928adbb437d46",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.11.0/apalache-v0.11.0.tgz",
@@ -3200,6 +3205,8 @@
     "0.10.1": {
       "tag": "v0.10.1",
       "commit": "463527fced6cbc493e784d110e01e8af6b3e5eef",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.1/apalache-v0.10.1.tgz",
@@ -3222,6 +3229,8 @@
     "0.10.0": {
       "tag": "v0.10.0",
       "commit": "3b9be10251b1d4413ac6cdfb0488df583f63ce76",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.10.0/apalache-v0.10.0.tgz",
@@ -3244,6 +3253,8 @@
     "0.9.0": {
       "tag": "v0.9.0",
       "commit": "5fce1e56bfe68e7736c6fc4cd5d22b88879357b0",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.9.0/apalache-v0.9.0.tgz",
@@ -3266,6 +3277,8 @@
     "0.8.3": {
       "tag": "v0.8.3",
       "commit": "510c04cfa79608fc26239c9daab3f7b4935c8cdc",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.3/apalache-v0.8.3.tgz",
@@ -3288,6 +3301,8 @@
     "0.8.2": {
       "tag": "v0.8.2",
       "commit": "bea0e2e714e094427bf8212cd5251682c94f295d",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.2/apalache-v0.8.2.tgz",
@@ -3310,6 +3325,8 @@
     "0.8.1": {
       "tag": "v0.8.1",
       "commit": "a0e64fc659d82cb7880faedf98d44fdeed89aedd",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.1/apalache-v0.8.1.tgz",
@@ -3332,6 +3349,8 @@
     "0.8.0": {
       "tag": "v0.8.0",
       "commit": "05dfdb89a016968942475d01ecf1d7a4dcd85d07",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.8.0/apalache-v0.8.0.tgz",
@@ -3354,6 +3373,8 @@
     "0.7.0": {
       "tag": "v0.7.0",
       "commit": "ce9981b4a8d9687bdce0b036ce0fa223fd06c9f1",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.0/apalache-v0.7.0.tgz",
@@ -3376,6 +3397,8 @@
     "0.6.0": {
       "tag": "v0.6.0",
       "commit": "a104ca2559bcb96988fb8af388fb637d8cfe2e2e",
+      "java": "11",
+      "violation_exit_code": 0,
       "download": {
         "linux-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.6.0/apalache-v0.6.0.tgz",

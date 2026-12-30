@@ -89,12 +89,14 @@ the latest. The workflow then dispatches a release, so that the latest
 `versions.json` lists them.
 
 An archive carries Java 21. A version that needs another Java names it in its
-`backfill.json` entry: `"25"` for Apalache 0.60.0, which is compiled for it, and
-`"8"` for TLC 1.5.6 and 1.5.7, which use `javax.activation`.
+`backfill.json` entry: `"25"` for Apalache 0.60.0, which is compiled for it,
+`"11"` for Apalache 0.10.1 and older, whose Guice fails on 21, and `"8"` for TLC
+1.5.6 and 1.5.7, which use `javax.activation`.
 
-Those two also exit 0 on a violation. Their entries say `"violation_exit_code": 0`,
-which the smoke test then accepts beside the message, and `index.json`,
-`registry.json` and the release notes carry it.
+TLC 1.5.6 and 1.5.7, and Apalache 0.15.3 and older, also exit 0 on a violation.
+Their entries say `"violation_exit_code": 0`, which the smoke test then accepts
+beside the message, and `index.json`, `registry.json` and the release notes carry
+it.
 
 ## Upstream's own files
 
