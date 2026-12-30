@@ -1,4 +1,5 @@
 import io
+import json
 import shutil
 import sys
 import tarfile
@@ -124,6 +125,23 @@ def test_recommend() -> None:
     latest, order = registry.recommend([served, rebuilt, pointer, older], index)
     assert latest == {"c": "2"}
     assert order == [pointer, rebuilt, older, served]
+
+
+def test_write_skipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    gone = {"checker": "c", "version": "0", "reason": "upstream attaches no release file"}
+    came = {"checker": "c", "version": "1", "reason": "upstream attaches no release file"}
+    (tmp_path / "skipped.json").write_text(json.dumps([gone, came]))
+    monkeypatch.setattr(mc, "ROOT", tmp_path)
+    listed = {"checker": "c", "version": "1", "target": "t", "sha256": "a", "url": "https://u/c"}
+    registry.write([listed], {"artifacts": []}, tmp_path / "registry.json")
+    assert json.loads((tmp_path / "registry.json").read_text())["skipped"] == [gone]
+
+
+def test_skipped_names_no_listed_version() -> None:
+    found = json.loads((mc.ROOT / "skipped.json").read_text())
+    assert all(s.keys() == {"checker", "version", "reason"} and s["reason"] for s in found)
+    listed = {(a["checker"], a["version"]) for a in registry.load()}
+    assert not [s for s in found if (s["checker"], s["version"]) in listed]
 
 
 def test_schema() -> None:

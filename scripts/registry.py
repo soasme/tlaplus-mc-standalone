@@ -146,13 +146,27 @@ def update(directory: Path | None) -> None:
     write(artifacts, index, (directory or mc.ROOT) / "registry.json")
 
 
+def skipped(artifacts: list[dict]) -> list[dict]:
+    """The versions that skipped.json says are not listed, and why, less any that
+    is listed after all, as when upstream adds a release file."""
+    path = mc.ROOT / "skipped.json"
+    found = json.loads(path.read_text()) if path.exists() else []
+    listed = {(a["checker"], a["version"]) for a in artifacts}
+    return [s for s in found if (s["checker"], s["version"]) not in listed]
+
+
+def lines(entries: list[dict]) -> str:
+    """One entry a line, so that a diff shows which were added."""
+    return ",\n".join(f"    {json.dumps(e)}" for e in entries)
+
+
 def write(artifacts: list[dict], index: dict, out: Path) -> None:
     """Writes the registry, with index.json of the latest release deciding its order."""
     latest, artifacts = recommend(artifacts, index)
-    # One build a line, so that a diff shows which were added.
-    lines = ",\n".join(f"    {json.dumps(a)}" for a in artifacts)
     out.write_text(
-        f'{{\n  "format": 1,\n  "latest": {json.dumps(latest)},\n  "artifacts": [\n{lines}\n  ]\n}}\n'
+        f'{{\n  "format": 1,\n  "latest": {json.dumps(latest)},\n'
+        f'  "artifacts": [\n{lines(artifacts)}\n  ],\n'
+        f'  "skipped": [\n{lines(skipped(artifacts))}\n  ]\n}}\n'
     )
 
 

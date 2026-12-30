@@ -124,6 +124,17 @@ program in the archive, and is empty for a `binary`. `run` is its arguments. A
 version can have more than one build for a target: take the last one. `latest`
 names the version of each checker to take when none is asked for.
 
+`skipped` names versions that are not listed, with the reason, so that a client
+can say why instead of calling the version unknown:
+
+```json
+"skipped": [
+  {"checker": "apalache", "version": "0.6.0", "reason": "..."}
+]
+```
+
+A version leaves it once it is listed, as when upstream adds a release file.
+
 `glibc`, on a Linux entry that points at an upstream file, is the oldest glibc
 that the program runs on; an entry without it says nothing about glibc. A client
 on an older system cannot run it.
