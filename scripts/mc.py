@@ -242,7 +242,14 @@ def since(release: str, rebuild: str) -> str:
     if rebuild == "all":
         return " ".join(checkers)
     paths = git(ROOT, "diff", "--name-only", release, "HEAD").splitlines()
-    changed = changed_checkers(paths, manifest(release), checkers, shared=False)
+    old = manifest(release)
+    # A release of before the manifest held the commits names them in its own manifest.
+    if any("commit" not in entry for entry in old.values()):
+        built = asset(release, "manifest.json")
+        for checker_id, entry in old.items():
+            if "commit" not in entry and checker_id in built:
+                entry["commit"] = built[checker_id]["commit"]
+    changed = changed_checkers(paths, old, checkers, shared=False)
     return " ".join(dict.fromkeys([*changed, *rebuild.split()]))
 
 

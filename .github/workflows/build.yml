@@ -72,7 +72,8 @@ jobs:
             previous=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName)
             echo "previous=$previous" >> "$GITHUB_OUTPUT"
             matrix=$(python3 scripts/mc.py plan --release "$previous" --rebuild "$REBUILD")
-            echo "unlisted=$(python3 scripts/mc.py unlisted)" >> "$GITHUB_OUTPUT"
+            unlisted=$(python3 scripts/mc.py unlisted)
+            echo "unlisted=$unlisted" >> "$GITHUB_OUTPUT"
           else
             matrix=$(python3 scripts/mc.py plan --base "$BASE" --checkers "$CHECKERS" --targets "$TARGETS")
           fi

@@ -76,5 +76,9 @@ def test_snapshot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(mc, "remote_refs", lambda url: {f"refs/tags/tlc-{'5' * 12}": ""})
     assert backfill.snapshot(backfill.ROLLING) == ""
     monkeypatch.setattr(mc, "remote_refs", lambda url: {})
-    monkeypatch.setattr(registry, "load", lambda: [{"checker": "tlc", "commit": "5" * 40}])
+    built = {"checker": "tlc", "version": "1.8.0-pre+5555555", "commit": "5" * 40}
+    monkeypatch.setattr(registry, "load", lambda: [built])
+    assert backfill.snapshot(backfill.ROLLING, tmp_path / "keep") != ""
+    assert (tmp_path / "keep" / "tla2tools.jar").is_file()
+    built["version"] = "1.8.0-20261227-g5555555"
     assert backfill.snapshot(backfill.ROLLING) == ""

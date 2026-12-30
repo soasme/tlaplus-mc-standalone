@@ -38,7 +38,7 @@ jobs:
         run: |
           tag=
           if [[ -z $WANTED ]]; then
-            WANTED=$(python3 scripts/backfill.py snapshot)
+            WANTED=$(python3 scripts/backfill.py snapshot --keep jar)
             # One release a commit, named for it, so that it is published once.
             if [[ -n $WANTED ]]; then
               tag=tlc-$(jq -r --arg v "${WANTED#tlc@}" '.tlc[$v].commit[:12]' backfill.json)
@@ -50,6 +50,14 @@ jobs:
             echo "tag=$tag"
             if [[ -n $tag ]]; then echo "pins=$(jq -c '{tlc: .tlc | with_entries(select(.value.snapshot))}' backfill.json)"; fi
           } >> "$GITHUB_OUTPUT"
+      # Upstream may replace the jar before a runner is free: build from this copy.
+      - if: steps.plan.outputs.tag != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rolling-jar
+          path: jar/tla2tools.jar
+          retention-days: 3
+          if-no-files-found: error
 
   build:
     needs: plan
@@ -72,6 +80,15 @@ jobs:
         env:
           PINS: ${{ needs.plan.outputs.pins }}
         run: printf '%s\n' "$PINS" > backfill.json
+      - if: needs.plan.outputs.tag != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: rolling-jar
+          path: jar
+      - if: needs.plan.outputs.tag != ''
+        run: |
+          jq --arg url "file://$PWD/jar/tla2tools.jar" '.tlc[].download[].url = $url' backfill.json > pins.json
+          mv pins.json backfill.json
       - run: python3 scripts/backfill.py apply "${{ matrix.checker }}" "${{ matrix.version }}"
       - run: python3 scripts/mc.py clone "${{ matrix.checker }}"
       - if: matrix.toolchain == 'java'
@@ -85,7 +102,7 @@ jobs:
       - run: python3 scripts/mc.py build "${{ matrix.checker }}" "${{ matrix.target }}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: ${{ matrix.checker }}-${{ matrix.version }}-${{ matrix.target }}
+          name: archive-${{ matrix.checker }}-${{ matrix.version }}-${{ matrix.target }}
           path: |
             dist/*.tar.gz
             dist/*.json
@@ -111,6 +128,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
+          pattern: archive-*
           path: dist
           merge-multiple: true
       - name: Publish

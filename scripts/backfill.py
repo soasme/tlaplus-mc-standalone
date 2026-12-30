@@ -5,11 +5,13 @@ backfill.json pins, and each build of TLC's rolling release.
 backfill.py pin CHECKER TAG...
 backfill.py plan "CHECKER@VERSION..."
 backfill.py apply CHECKER VERSION
-backfill.py snapshot [URL]
+backfill.py snapshot [URL] [--keep DIR]
 """
 
 import argparse
 import json
+import re
+import shutil
 import tempfile
 import zipfile
 from pathlib import Path
@@ -86,16 +88,24 @@ def jar_build(jar: Path) -> tuple[str, str]:
     return attributes["X-Git-Revision"], day
 
 
-def snapshot(url: str) -> str:
+def snapshot(url: str, keep: Path | None = None) -> str:
     """Pins TLC's jar at url in backfill.json and returns its "tlc@VERSION". For
-    the rolling release, "" if this repository already has its commit."""
+    the rolling release, "" if this repository already has a snapshot of its commit.
+    Copies the jar into keep, as upstream may replace it before it is built."""
     with tempfile.TemporaryDirectory() as tmp:
         jar = mc.download(url, Path(tmp))
         commit, day = jar_build(jar)
         digest = mc.sha256(jar)
+        if keep:
+            keep.mkdir(exist_ok=True)
+            shutil.copy(jar, keep / "tla2tools.jar")
     checker = mc.manifest()["tlc"]
     if url == ROLLING:
-        cached = any(a["checker"] == "tlc" and a["commit"] == commit for a in registry.load())
+        # A pre-build of the same commit has another jar and name: not a snapshot.
+        form = rf"1\.8\.0-\d{{8}}-g{commit[:7]}"
+        cached = any(
+            a["checker"] == "tlc" and re.fullmatch(form, a["version"]) for a in registry.load()
+        )
         # registry.json follows a release by up to a day: its tag is there at once.
         if cached or f"refs/tags/tlc-{commit[:12]}" in mc.remote_refs(registry.OURS):
             return ""
@@ -163,7 +173,9 @@ def main() -> None:
     p = commands.add_parser("apply")
     p.add_argument("checker")
     p.add_argument("version")
-    commands.add_parser("snapshot").add_argument("url", nargs="?", default=ROLLING)
+    p = commands.add_parser("snapshot")
+    p.add_argument("url", nargs="?", default=ROLLING)
+    p.add_argument("--keep", type=Path)
     args = parser.parse_args()
     if args.command == "pin":
         pin(args.checker, args.tags)
@@ -172,7 +184,7 @@ def main() -> None:
     elif args.command == "apply":
         apply(args.checker, args.version)
     else:
-        print(snapshot(args.url))
+        print(snapshot(args.url, args.keep))
 
 
 if __name__ == "__main__":
