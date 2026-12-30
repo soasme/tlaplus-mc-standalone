@@ -706,23 +706,23 @@
       "violation": "Invariant BelowThree is violated"
     },
     "tag": "tla@*",
-    "version": "tla@0.0.29",
+    "version": "tla@0.0.37",
     "download": {
       "linux-x86_64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
-        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+        "sha256": "4db1f96c7485a55b4360391d279354bf984ab649e764b082121a6662928aed62"
       },
       "linux-arm64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
-        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+        "sha256": "4db1f96c7485a55b4360391d279354bf984ab649e764b082121a6662928aed62"
       },
       "macos-arm64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
-        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+        "sha256": "4db1f96c7485a55b4360391d279354bf984ab649e764b082121a6662928aed62"
       },
       "macos-x86_64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
-        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+        "sha256": "4db1f96c7485a55b4360391d279354bf984ab649e764b082121a6662928aed62"
       }
     }
   },
