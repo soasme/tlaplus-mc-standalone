@@ -1,6 +1,9 @@
 # Apalache's release, with a Java runtime beside it.
 mkdir -p "$PKG/lib/apalache"
-tar -xzf "$DOWNLOAD" -C "$PKG/lib/apalache" --strip-components=1
+# Releases up to 0.20 have bin/ at the root of the archive, later ones one directory above it.
+strip=1
+if [[ $(tar -tzf "$DOWNLOAD" | grep -cE '^(\./)?bin/apalache-mc$') == 1 ]]; then strip=0; fi
+tar -xzf "$DOWNLOAD" -C "$PKG/lib/apalache" --strip-components=$strip
 cp -RL "$JRE" "$PKG/jre"
 cat > "$PKG/bin/apalache" <<'SH'
 #!/bin/sh
