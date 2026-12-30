@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 
+# Only a pull request's run is ever cancelled. Each push to main has a group of its own:
+# in a shared one, GitHub cancels the run that waits when a newer one queues.
 concurrency:
-  group: check-${{ github.ref }}
-  cancel-in-progress: true
+  group: check-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
