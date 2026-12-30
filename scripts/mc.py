@@ -41,7 +41,7 @@ PER_CHECKER = re.compile(r"^recipes/([^/]+)\.sh$")
 # A change to these rebuilds nothing: no archive depends on them.
 NO_BUILD = re.compile(
     r"\.md$|^tests/|^(scripts/(registry|backfill|point)\.py|registry\.json|rejected\.json|backfill\.json|LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
-    r"|^\.github/(dependabot\.yml|workflows/(check|bump|registry|backfill|point)\.yml)$"
+    r"|^\.github/(dependabot\.yml|actionlint\.yaml|workflows/(check|bump|registry|backfill|point)\.yml)$"
 )
 
 
