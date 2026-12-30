@@ -8,6 +8,7 @@ registry.py verify [BASE]
 
 import argparse
 import json
+import re
 import subprocess
 import tarfile
 import tempfile
@@ -154,6 +155,30 @@ def write(artifacts: list[dict], index: dict, out: Path) -> None:
     )
 
 
+TARGETS = [*mc.RUNNERS, "any"]
+
+
+def schema(a: dict) -> list[str]:
+    """What an entry lacks of the backend registry's page (soasme/manyan,
+    docs/backend-registry.md)."""
+    strings = ("checker", "version", "target", "url", "sha256", "format", "path")
+    if missing := [k for k in strings if not isinstance(a.get(k), str)]:
+        return [f"{a.get('url')}: no {' '.join(missing)}"]
+    run = a.get("run")
+    wrong = {
+        "target": a["target"] not in TARGETS,
+        "url": not a["url"].startswith("https://"),
+        "sha256": not re.fullmatch("[0-9a-f]{64}", a["sha256"]),
+        "format": a["format"] not in ("tar.gz", "binary", "file"),
+        "path": bool(a["path"]) != (a["format"] == "tar.gz") or ".." in a["path"].split("/"),
+        "run": not isinstance(run, list) or not all(isinstance(x, str) for x in run),
+        "glibc": "glibc" in a
+        and (not a["target"].startswith("linux") or not re.fullmatch(r"\d+\.\d+", str(a["glibc"]))),
+        "commit": "commit" in a and not isinstance(a["commit"], str),
+    }
+    return [f"{a['url']}: bad {k}" for k, bad in wrong.items() if bad]
+
+
 def changes(old: list[dict], new: list[dict]) -> list[str]:
     """What new does that a registry must not: a listed build never changes."""
     errors = [f"changed or removed: {a['url']}" for a in old if a not in new]
@@ -164,7 +189,9 @@ def changes(old: list[dict], new: list[dict]) -> list[str]:
 
 
 def check(base: str) -> None:
-    if errors := changes(load(mc.git(mc.ROOT, "merge-base", base, "HEAD")), load()):
+    new = load()
+    errors = changes(load(mc.git(mc.ROOT, "merge-base", base, "HEAD")), new)
+    if errors := errors + [e for a in new for e in schema(a)]:
         raise SystemExit("\n".join(errors))
 
 

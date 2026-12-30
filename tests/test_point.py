@@ -60,25 +60,31 @@ def test_entry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(mc, "smoke_program", lambda exe, checker, tmp: ran.append(exe.name))
     item = {"checker": "c", "version": "1", "target": "linux-x86_64", "commit": "f"}
     item |= {"url": "u", "program": "c"}
-    entry = point.entry(item, CHECKER, archive, True)
+    entry = point.entry(item, CHECKER, archive)
     assert (entry["path"], entry["glibc"], entry["sha256"]) == ("c-1/c", "2.39", mc.sha256(archive))
     assert ran == ["c"]
-    # A macOS file is not run here, and has no glibc.
-    entry = point.entry(item | {"target": "macos-arm64"}, CHECKER, archive, False)
-    assert "glibc" not in entry and ran == ["c"]
+    # A macOS file has no glibc; a tag that is gone leaves no commit.
+    entry = point.entry(item | {"target": "macos-arm64", "commit": None}, CHECKER, archive)
+    assert "glibc" not in entry and "commit" not in entry and ran == ["c", "c"]
     binary = tmp_path / "bin"
     shutil.copy(__file__, binary)
-    entry = point.entry(item | {"program": "."}, CHECKER, binary, False)
+    entry = point.entry(item | {"program": "."}, CHECKER, binary)
     assert (entry["format"], entry["path"]) == ("binary", "")
 
 
 def test_accept(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(mc, "manifest", lambda rev=None: {"tlx": CHECKER})
-    good = {"checker": "tlx", "version": "1", "target": "linux-x86_64"}
-    good |= {"url": "https://u/releases/download/v1/c"}
+    good: dict = {"checker": "tlx", "version": "1", "target": "linux-x86_64"}
+    good |= {"url": "https://u/releases/download/v1/c", "sha256": "a" * 64}
+    good |= {"format": "binary", "path": "", "run": []}
     assert point.accept([good], []) == [good]
     assert point.accept([good], [good]) == []
-    for wrong in [{"url": "https://elsewhere/c"}, {"checker": "tlc"}, {"target": "other"}]:
+    for wrong in [
+        {"url": "https://elsewhere/c"},
+        {"checker": "tlc"},
+        {"target": "other"},
+        {"sha256": "A"},
+    ]:
         with pytest.raises(SystemExit):
             point.accept([good | wrong], [])
 
@@ -88,11 +94,3 @@ def test_rejected_files_stay_out(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     assert point.rejected() == {}
     (tmp_path / "rejected.json").write_text(json.dumps({"u": "why"}))
     assert point.rejected() == {"u": "why"}
-
-
-def test_hold_back() -> None:
-    base = "https://u/releases/download/"
-    entries = [{"target": "macos-arm64", "url": base + f"v{n}/c-darwin"} for n in (1, 2)]
-    kept, errors = point.hold_back(entries, {base + "v1/c-linux-amd64": "exit 2"})
-    assert kept == entries[1:]
-    assert list(errors) == [base + "v1/c-linux-amd64", base + "v1/c-darwin"]

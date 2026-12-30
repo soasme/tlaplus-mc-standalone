@@ -21,9 +21,13 @@ jobs:
       matrix:
         include:
           - runner: ubuntu-24.04
-            targets: linux-x86_64 macos-arm64 macos-x86_64
+            targets: linux-x86_64
           - runner: ubuntu-24.04-arm
             targets: linux-arm64
+          - runner: macos-15
+            targets: macos-arm64
+          - runner: macos-15-intel
+            targets: macos-x86_64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
     steps:
@@ -81,7 +85,7 @@ jobs:
           if [[ ! $(gh pr list --head registry/point --json number --jq '.[]') ]]; then
             gh pr create --head registry/point --title "$title" --body "$title."
           fi
-          # A large batch is read by a person before it becomes permanent.
+          # A large batch is reviewed before it becomes permanent.
           if (($(git show --numstat --format= HEAD -- registry.json | cut -f1) <= 100)); then
             gh pr merge registry/point --auto --squash
           fi

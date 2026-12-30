@@ -7,9 +7,10 @@ point.py find
 point.py check "TARGET..." OUT
 point.py add FILE...
 
-check downloads each file once, records its SHA-256 and, on the Linux it is for,
-runs the smoke test with it. It runs upstream's programs, so it runs where there
-is nothing to take. add merges what check wrote into registry.json, and into
+check downloads each file, records its SHA-256 and runs the smoke test with it, on
+the system it is for. It runs upstream's programs, so it runs where there is
+nothing to take. registry.py verify downloads each added file again, in the
+checks of the pull request. add merges what check wrote into registry.json, and into
 rejected.json the files that are not listed, with the reason.
 """
 
@@ -144,8 +145,8 @@ def find() -> list[dict]:
     return missing(found, registry.load(), rejected())
 
 
-def entry(item: dict, checker: dict, got: Path, run: bool) -> dict:
-    """The registry entry of a downloaded file; runs the smoke test with it if run."""
+def entry(item: dict, checker: dict, got: Path) -> dict:
+    """The registry entry of a downloaded file, which passed the smoke test here."""
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         if item["program"] == ".":
@@ -158,10 +159,10 @@ def entry(item: dict, checker: dict, got: Path, run: bool) -> dict:
             exe = work / "x" / path
         exe.chmod(0o755)
         glibc = mc.glibc_floor(exe) if item["target"].startswith("linux") else ""
-        if run:
-            mc.smoke_program(exe, checker, work)
+        mc.smoke_program(exe, checker, work)
     return (
-        {k: item[k] for k in ("checker", "version", "target", "commit")}
+        {k: item[k] for k in ("checker", "version", "target")}
+        | ({"commit": item["commit"]} if item["commit"] else {})
         | {"url": item["url"], "sha256": mc.sha256(got), "format": form, "path": path}
         | ({"glibc": glibc} if glibc else {})
         | {"run": checker["run"]}
@@ -170,7 +171,7 @@ def entry(item: dict, checker: dict, got: Path, run: bool) -> dict:
 
 def check(targets: list[str], out: Path) -> None:
     """Writes to out the entry, or the reason against it, of each missing file of
-    the targets."""
+    the targets, which this system runs."""
     checkers, refs, entries, errors = mc.manifest(), {}, [], {}
     for item in find():
         if item["target"] not in targets:
@@ -186,8 +187,7 @@ def check(targets: list[str], out: Path) -> None:
                 print("not downloaded, to be tried again:", item["url"])
                 continue
             try:
-                # A Linux runner cannot run a macOS file: its hash and layout only.
-                entries.append(entry(item, checker, got, item["target"].startswith("linux")))
+                entries.append(entry(item, checker, got))
                 print("ok", item["url"])
             except subprocess.TimeoutExpired:  # a slow runner is not the file's fault
                 print("timed out, to be tried again:", item["url"])
@@ -209,30 +209,17 @@ def accept(entries: list[dict], artifacts: list[dict]) -> list[dict]:
             raise SystemExit(f"not a pointed checker and target: {e['url']}")
         if not e["url"].startswith(checkers[e["checker"]]["upstream"] + "/releases/download/"):
             raise SystemExit(f"{e['url']} is not a release file of {e['checker']}")
+        if errors := registry.schema(e):
+            raise SystemExit("\n".join(errors))
     return [e for e in entries if tuple(e[k] for k in keys) not in listed]
-
-
-def hold_back(entries: list[dict], errors: dict[str, str]) -> tuple[list[dict], dict[str, str]]:
-    """The entries to add and the files to reject. A macOS file is not run, so one
-    of a release whose Linux file failed is not listed either."""
-    failed = {url.rsplit("/", 1)[0] for url in errors if "linux" in url.rsplit("/", 1)[1]}
-    held = {
-        e["url"]: "its release's Linux file was rejected"
-        for e in entries
-        if e["target"].startswith("macos") and e["url"].rsplit("/", 1)[0] in failed
-    }
-    return [e for e in entries if e["url"] not in held], errors | held
 
 
 def add(found: list[Path]) -> None:
     artifacts, skip = registry.load(), rejected()
     results = [json.loads(f.read_text()) for f in found]
-    entries, errors = hold_back(
-        [e for r in results for e in r["entries"]],
-        {url: why for r in results for url, why in r["rejected"].items()},
-    )
-    registry.add(artifacts, accept(entries, artifacts))
-    skip |= errors
+    for result in results:
+        registry.add(artifacts, accept(result["entries"], artifacts))
+        skip |= result["rejected"]
     tag = json.loads(mc.gh("release", "view", "--json", "tagName"))["tagName"]
     registry.write(artifacts, mc.asset(tag, "index.json"), mc.ROOT / "registry.json")
     (mc.ROOT / "rejected.json").write_text(json.dumps(skip, indent=2, sort_keys=True) + "\n")

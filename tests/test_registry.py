@@ -124,3 +124,23 @@ def test_recommend() -> None:
     latest, order = registry.recommend([served, rebuilt, pointer, older], index)
     assert latest == {"c": "2"}
     assert order == [pointer, rebuilt, older, served]
+
+
+def test_schema() -> None:
+    good = {"checker": "c", "version": "1", "target": "linux-x86_64", "url": "https://u/c"}
+    entry: dict = good | {
+        "sha256": "a" * 64,
+        "format": "tar.gz",
+        "path": "c/c",
+        "run": ["{module}"],
+    }
+    assert registry.schema(entry | {"glibc": "2.39"}) == []
+    assert registry.schema({k: v for k, v in entry.items() if k != "url"}) != []
+    wrong = [{"format": "zip"}, {"path": ""}, {"path": "../c"}, {"glibc": "2"}, {"commit": None}]
+    wrong += [{"target": "macos-arm64", "glibc": "2.39"}, {"url": "http://u/c"}]
+    for change in wrong:
+        assert registry.schema(entry | change), change
+
+
+def test_registry_follows_the_schema() -> None:
+    assert [e for a in registry.load() for e in registry.schema(a)] == []
