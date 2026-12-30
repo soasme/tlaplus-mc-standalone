@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Publish older upstream versions, which backfill.json pins.
+
+backfill.py pin CHECKER TAG...
+backfill.py plan "CHECKER@VERSION..."
+backfill.py apply CHECKER VERSION
+"""
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+
+import mc
+
+# Upstream's names for the release file, where the manifest's one does not serve
+# every version.
+NAMES = {
+    "tlc": ["tla2tools.jar"],
+    "apalache": ["apalache-{version}.tgz", "apalache-{tag}.tgz", "apalache.tgz"],
+}
+
+
+def load() -> dict:
+    """checker -> version -> the tag, its commit and the release file of each target."""
+    path = mc.ROOT / "backfill.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def release_file(checker_id: str, checker: dict, tag: str, assets: set[str]) -> dict[str, str]:
+    """The URL of the release file of each target that has one."""
+    version = tag.removeprefix(checker["tag"].rstrip("*"))
+    base = f"{checker['upstream']}/releases/download/{tag}"
+    found = {}
+    for target in checker["targets"]:
+        names = NAMES.get(checker_id) or [checker["download"][target]["url"].rsplit("/", 1)[1]]
+        for name in (n.format(tag=tag, version=version) for n in names):
+            if name in assets:
+                found[target] = f"{base}/{name}"
+                break
+    return found
+
+
+def pin(checker_id: str, tags: list[str]) -> None:
+    """Adds each tag to backfill.json, with the SHA-256 of its release files."""
+    checker = mc.manifest()[checker_id]
+    refs = mc.remote_refs(checker["upstream"])
+    repository = checker["upstream"].removeprefix("https://github.com/")
+    pins = load()
+    for tag in tags:
+        commit = mc.tag_commit(refs, tag)
+        if not commit:
+            raise SystemExit(f"{checker_id}: upstream has no tag {tag}")
+        release = json.loads(mc.gh("api", f"repos/{repository}/releases/tags/{tag}"))
+        urls = release_file(checker_id, checker, tag, {a["name"] for a in release["assets"]})
+        if not urls:
+            raise SystemExit(f"{checker_id}: {tag} has no release file")
+        with tempfile.TemporaryDirectory() as tmp:
+            digests = {url: mc.sha256(mc.download(url, Path(tmp))) for url in set(urls.values())}
+        version = tag.removeprefix(checker["tag"].rstrip("*"))
+        entry = {
+            "tag": tag,
+            "commit": commit,
+            "download": {t: {"url": url, "sha256": digests[url]} for t, url in urls.items()},
+        }
+        found = pins.setdefault(checker_id, {})
+        if found.setdefault(version, entry) != entry:
+            raise SystemExit(f"{checker_id} {version}: upstream no longer matches backfill.json")
+        print(checker_id, version, *urls)
+    (mc.ROOT / "backfill.json").write_text(json.dumps(pins, indent=2) + "\n")
+
+
+def plan(wanted: str) -> list[dict]:
+    """The build matrix of each CHECKER@VERSION."""
+    checkers, pins = mc.manifest(), load()
+    matrix = []
+    for item in wanted.split():
+        checker_id, _, version = item.partition("@")
+        entry = pins.get(checker_id, {}).get(version)
+        if not entry:
+            raise SystemExit(f"backfill.json has no {item}")
+        matrix += [
+            {
+                "checker": checker_id,
+                "version": version,
+                "target": target,
+                "runner": mc.RUNNERS[target],
+                "toolchain": checkers[checker_id]["toolchain"],
+                "fetch": True,
+            }
+            for target in entry["download"]
+        ]
+    return matrix
+
+
+def apply(checker_id: str, version: str) -> None:
+    """Pins the checker to the version in the manifest.json of this checkout, so
+    that mc.py builds it as it builds any pin."""
+    checkers, entry = mc.manifest(), load()[checker_id][version]
+    checker = checkers[checker_id]
+    # A hold and another name belong to the current pin.
+    checker.pop("held", None)
+    checker.pop("aliases", None)
+    old = checker.get("download", {})
+    checker |= {
+        "version": entry["tag"],
+        "commit": entry["commit"],
+        "download": {t: old.get(t, {}) | found for t, found in entry["download"].items()},
+    }
+    (mc.ROOT / "manifest.json").write_text(json.dumps(checkers, indent=2) + "\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+    p = commands.add_parser("pin")
+    p.add_argument("checker")
+    p.add_argument("tags", nargs="+")
+    commands.add_parser("plan").add_argument("wanted")
+    p = commands.add_parser("apply")
+    p.add_argument("checker")
+    p.add_argument("version")
+    args = parser.parse_args()
+    if args.command == "pin":
+        pin(args.checker, args.tags)
+    elif args.command == "plan":
+        print(json.dumps(plan(args.wanted)))
+    else:
+        apply(args.checker, args.version)
+
+
+if __name__ == "__main__":
+    main()

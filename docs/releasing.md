@@ -50,3 +50,18 @@ previous release until the new one is up. A `versions.json` that lists the delet
 release keeps it until the next release.
 
 Anything pinned to a release, such as TLC's jar, breaks when it is deleted.
+
+## Older versions
+
+`backfill.json` pins older upstream versions: the tag, its commit, and the
+release file of each target with its SHA-256. Add some, commit, and publish them:
+
+```sh
+python3 scripts/backfill.py pin tlc v1.7.4 v1.7.3
+gh workflow run backfill.yml -f versions="tlc@1.7.4 tlc@1.7.3"
+```
+
+Each archive is built and smoke-tested as any other. A version that fails stays
+out, and the rest are published in a `backfill-<date>` release, which is never
+the latest. The workflow then dispatches a release, so that the latest
+`versions.json` lists them.

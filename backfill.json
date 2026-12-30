@@ -1,0 +1,182 @@
+{
+  "tlc": {
+    "1.7.4": {
+      "tag": "v1.7.4",
+      "commit": "5a47802b5c391f59ecdd44117981f4ff8c0656ba",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar",
+          "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar",
+          "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar",
+          "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar",
+          "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+        }
+      }
+    },
+    "1.7.3": {
+      "tag": "v1.7.3",
+      "commit": "3ea322254974cd39a4dd336fff12b203a6743dd1",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.3/tla2tools.jar",
+          "sha256": "ae7a33bbe99e5a3783c28d826d20e0028fc87f5a8cc8f9520afab00eabbc0bb1"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.3/tla2tools.jar",
+          "sha256": "ae7a33bbe99e5a3783c28d826d20e0028fc87f5a8cc8f9520afab00eabbc0bb1"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.3/tla2tools.jar",
+          "sha256": "ae7a33bbe99e5a3783c28d826d20e0028fc87f5a8cc8f9520afab00eabbc0bb1"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.3/tla2tools.jar",
+          "sha256": "ae7a33bbe99e5a3783c28d826d20e0028fc87f5a8cc8f9520afab00eabbc0bb1"
+        }
+      }
+    },
+    "1.7.2": {
+      "tag": "v1.7.2",
+      "commit": "3c7caa56d1186bfa8e1640b42000894d93e26c52",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.2/tla2tools.jar",
+          "sha256": "fa18543e44ed5974a85bd2c60c0dc16620ae117680ea8e693d2691999ed90b22"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.2/tla2tools.jar",
+          "sha256": "fa18543e44ed5974a85bd2c60c0dc16620ae117680ea8e693d2691999ed90b22"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.2/tla2tools.jar",
+          "sha256": "fa18543e44ed5974a85bd2c60c0dc16620ae117680ea8e693d2691999ed90b22"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.2/tla2tools.jar",
+          "sha256": "fa18543e44ed5974a85bd2c60c0dc16620ae117680ea8e693d2691999ed90b22"
+        }
+      }
+    },
+    "1.7.1": {
+      "tag": "v1.7.1",
+      "commit": "be99a7d2fcf43a3c771f4678483ffa328ab37db0",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.1/tla2tools.jar",
+          "sha256": "d532ba31aafe17afba1130f92410d9257454ff7393d1eb2fe032f0c07f352da5"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.1/tla2tools.jar",
+          "sha256": "d532ba31aafe17afba1130f92410d9257454ff7393d1eb2fe032f0c07f352da5"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.1/tla2tools.jar",
+          "sha256": "d532ba31aafe17afba1130f92410d9257454ff7393d1eb2fe032f0c07f352da5"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.1/tla2tools.jar",
+          "sha256": "d532ba31aafe17afba1130f92410d9257454ff7393d1eb2fe032f0c07f352da5"
+        }
+      }
+    },
+    "1.7.0": {
+      "tag": "v1.7.0",
+      "commit": "eb3ff99d167cc3216b4e9f6f822c112aba9597c5",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.0/tla2tools.jar",
+          "sha256": "8cce75caa1e59d0b0483bb8fb881ba33825edce8b2d98aba59d66ce685dd3d1a"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.0/tla2tools.jar",
+          "sha256": "8cce75caa1e59d0b0483bb8fb881ba33825edce8b2d98aba59d66ce685dd3d1a"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.0/tla2tools.jar",
+          "sha256": "8cce75caa1e59d0b0483bb8fb881ba33825edce8b2d98aba59d66ce685dd3d1a"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.0/tla2tools.jar",
+          "sha256": "8cce75caa1e59d0b0483bb8fb881ba33825edce8b2d98aba59d66ce685dd3d1a"
+        }
+      }
+    }
+  },
+  "apalache": {
+    "0.62.0": {
+      "tag": "v0.62.0",
+      "commit": "c4bdc431e33b83d703e2fccd8c950464956fca72",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.0/apalache-0.62.0.tgz",
+          "sha256": "9a95bc116172f305ec8d604d31f97ffd3eafb145d717382fcd6eb6558daf39f7"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.0/apalache-0.62.0.tgz",
+          "sha256": "9a95bc116172f305ec8d604d31f97ffd3eafb145d717382fcd6eb6558daf39f7"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.0/apalache-0.62.0.tgz",
+          "sha256": "9a95bc116172f305ec8d604d31f97ffd3eafb145d717382fcd6eb6558daf39f7"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.62.0/apalache-0.62.0.tgz",
+          "sha256": "9a95bc116172f305ec8d604d31f97ffd3eafb145d717382fcd6eb6558daf39f7"
+        }
+      }
+    },
+    "0.61.0": {
+      "tag": "v0.61.0",
+      "commit": "831d473d115acd8d2210e4916c741df713698e9e",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.61.0/apalache-0.61.0.tgz",
+          "sha256": "68fb56dd9d053cf21d692fd7ec3fbaaeba1395661ec7434fa2b4c47e6fc432b8"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.61.0/apalache-0.61.0.tgz",
+          "sha256": "68fb56dd9d053cf21d692fd7ec3fbaaeba1395661ec7434fa2b4c47e6fc432b8"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.61.0/apalache-0.61.0.tgz",
+          "sha256": "68fb56dd9d053cf21d692fd7ec3fbaaeba1395661ec7434fa2b4c47e6fc432b8"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.61.0/apalache-0.61.0.tgz",
+          "sha256": "68fb56dd9d053cf21d692fd7ec3fbaaeba1395661ec7434fa2b4c47e6fc432b8"
+        }
+      }
+    },
+    "0.60.0": {
+      "tag": "v0.60.0",
+      "commit": "3dce64096a8f2e5d5c4722d134373e66bb827504",
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.60.0/apalache-0.60.0.tgz",
+          "sha256": "a44f4eab0ce833accc35f029a11734403fabe21595391cb496fd13cce04e4136"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.60.0/apalache-0.60.0.tgz",
+          "sha256": "a44f4eab0ce833accc35f029a11734403fabe21595391cb496fd13cce04e4136"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.60.0/apalache-0.60.0.tgz",
+          "sha256": "a44f4eab0ce833accc35f029a11734403fabe21595391cb496fd13cce04e4136"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.60.0/apalache-0.60.0.tgz",
+          "sha256": "a44f4eab0ce833accc35f029a11734403fabe21595391cb496fd13cce04e4136"
+        }
+      }
+    }
+  }
+}

@@ -33,7 +33,12 @@ def hosted(index: dict, resolved: dict) -> list[dict]:
     """The entries of one of our releases, from its index.json and manifest.json."""
     return [
         {k: a[k] for k in ("checker", "version", "target")}
-        | {"commit": resolved[a["checker"]]["commit"], "url": a["url"], "sha256": a["sha256"]}
+        # A backfill holds versions of several commits, which its index names.
+        | {
+            "commit": a.get("commit") or resolved[a["checker"]]["commit"],
+            "url": a["url"],
+            "sha256": a["sha256"],
+        }
         | {"format": "tar.gz", "path": f"{a['checker']}/bin/{a['checker']}"}
         | {"run": resolved[a["checker"]]["run"]}
         for a in index["artifacts"]

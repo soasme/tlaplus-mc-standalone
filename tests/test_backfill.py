@@ -1,0 +1,59 @@
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import backfill
+import mc
+
+
+def test_release_file() -> None:
+    checker = {"tag": "v*", "upstream": "https://u", "targets": ["linux-x86_64", "macos-arm64"]}
+    urls = backfill.release_file("apalache", checker, "v0.1.0", {"apalache-v0.1.0.tgz"})
+    assert urls == dict.fromkeys(
+        checker["targets"], "https://u/releases/download/v0.1.0/apalache-v0.1.0.tgz"
+    )
+    checker["download"] = {t: {"url": f"x/{{tag}}/{t}.tar.gz"} for t in checker["targets"]}
+    urls = backfill.release_file("c", checker, "v1", {"macos-arm64.tar.gz"})
+    assert urls == {"macos-arm64": "https://u/releases/download/v1/macos-arm64.tar.gz"}
+
+
+def test_plan_and_apply(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    checker = {"toolchain": "java", "held": "1.8.0-pre+a", "aliases": ["1.8.0"], "commit": "a"}
+    (tmp_path / "manifest.json").write_text(json.dumps({"tlc": checker}))
+    found = {"url": "https://u/v1.7.4/tla2tools.jar", "sha256": "f" * 64}
+    pins = {"tlc": {"1.7.4": {"tag": "v1.7.4", "commit": "b", "download": {"linux-arm64": found}}}}
+    (tmp_path / "backfill.json").write_text(json.dumps(pins))
+    monkeypatch.setattr(mc, "ROOT", tmp_path)
+    assert [(m["target"], m["version"]) for m in backfill.plan("tlc@1.7.4")] == [
+        ("linux-arm64", "1.7.4")
+    ]
+    with pytest.raises(SystemExit, match="no tlc@9"):
+        backfill.plan("tlc@9")
+    backfill.apply("tlc", "1.7.4")
+    assert mc.manifest()["tlc"] == {
+        "toolchain": "java",
+        "version": "v1.7.4",
+        "commit": "b",
+        "download": {"linux-arm64": found},
+    }
+
+
+def test_backfill_index(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    static = {"name": "TLC", "upstream": "u", "license": "MIT", "run": [], "aliases": ["1.8.0"]}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: {"tlc": static})
+    for version, commit in [("1.7.3", "a"), ("1.7.4", "b")]:
+        info = {"checker": "tlc", "version": version, "target": "linux-x86_64", "commit": commit}
+        (tmp_path / f"tlc-{version}.json").write_text(json.dumps(info))
+        shutil.copy(__file__, tmp_path / f"tlc-{version}.tar.gz")
+    mc.index("backfill-1", tmp_path, "o/r", backfill=True)
+    index = json.loads((tmp_path / "index.json").read_text())
+    assert "jar" not in index
+    assert [(a["version"], a["commit"]) for a in index["artifacts"]] == [
+        ("1.7.3", "a"),
+        ("1.7.4", "b"),
+    ]

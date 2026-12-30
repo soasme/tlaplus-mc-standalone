@@ -9,8 +9,9 @@ mc.py plan --release TAG [--rebuild "a b"]
 mc.py clone CHECKER
 mc.py build CHECKER TARGET
 mc.py reuse TAG DIR
-mc.py index TAG DIR
+mc.py index [--backfill] TAG DIR
 mc.py versions DIR
+mc.py unlisted
 mc.py table
 """
 
@@ -38,8 +39,8 @@ RUNNERS = {
 PER_CHECKER = re.compile(r"^recipes/([^/]+)\.sh$")
 # A change to these rebuilds nothing: no archive depends on them.
 NO_BUILD = re.compile(
-    r"\.md$|^tests/|^(scripts/registry\.py|registry\.json|LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
-    r"|^\.github/(dependabot\.yml|workflows/(check|bump|registry)\.yml)$"
+    r"\.md$|^tests/|^(scripts/(registry|backfill)\.py|registry\.json|backfill\.json|LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
+    r"|^\.github/(dependabot\.yml|workflows/(check|bump|registry|backfill)\.yml)$"
 )
 
 
@@ -520,6 +521,7 @@ def extract_jar(info: dict, archive: Path, base: str) -> dict:
 def reuse(release: str, directory: Path) -> None:
     """Takes into directory, from the release, each checker and target of the manifest
     that was not built there: its archive, and its source archive if it has one."""
+    directory.mkdir(exist_ok=True)
     built = [json.loads(f.read_text()) for f in directory.glob("*.json")]
     have = {(info["checker"], info["target"]) for info in built}
     index, resolved = asset(release, "index.json"), asset(release, "manifest.json")
@@ -544,9 +546,10 @@ def reuse(release: str, directory: Path) -> None:
                 download(urls[source], directory)
 
 
-def index(tag: str, directory: Path, repository: str) -> None:
+def index(tag: str, directory: Path, repository: str, backfill: bool = False) -> None:
     """Writes index.json, manifest.json and SHA256SUMS for the archives in
-    directory, and takes TLC's jar out of its linux-x86_64 archive."""
+    directory, and takes TLC's jar out of its linux-x86_64 archive. A backfill
+    holds older versions, several of a checker: it has no jar and no aliases."""
     built = [
         (json.loads(f.read_text()), f.with_name(f.name.removesuffix(".json") + ".tar.gz"))
         for f in sorted(directory.glob("*.json"))
@@ -559,7 +562,7 @@ def index(tag: str, directory: Path, repository: str) -> None:
     for info, archive in built:
         digest = sha256(archive)
         artifacts.append(
-            {k: info[k] for k in ("checker", "version", "target")}
+            {k: info[k] for k in ("checker", "version", "target", "commit")}
             | {"url": f"{base}/{archive.name}", "sha256": digest}
         )
         entry = static[info["checker"]]
@@ -567,13 +570,14 @@ def index(tag: str, directory: Path, repository: str) -> None:
             k: entry[k] for k in ("name", "upstream", "license", "run")
         } | {"version": info["version"], "commit": info["commit"]}
         # Each target builds its own jar: the release holds one of them.
-        if (info["checker"], info["target"]) == ("tlc", "linux-x86_64"):
+        if (info["checker"], info["target"]) == ("tlc", "linux-x86_64") and not backfill:
             jar = {"jar": extract_jar(info, archive, base)}
     # Other names of a version, after the real ones: a client takes the first match.
     artifacts += [
         a | {"version": alias, "alias_of": a["version"]}
         for a in artifacts
         for alias in static[a["checker"]].get("aliases", [])
+        if not backfill
     ]
     for f in directory.glob("*.json"):
         f.unlink()
@@ -624,6 +628,28 @@ def asset(tag: str, name: str) -> dict:
     return json.loads(gh("release", "download", tag, "--pattern", name, "--output", "-"))
 
 
+def listed_releases(versions: dict) -> set[str]:
+    """The releases that a versions.json lists."""
+    return {
+        entry["release"]
+        for checker in versions.get("checkers", {}).values()
+        for entries in checker.values()
+        for entry in entries
+    }
+
+
+def unlisted() -> list[str]:
+    """The published releases that the latest versions.json does not list, such as
+    a backfill: the next release adds them."""
+    fields = "tagName,isLatest"
+    listed = json.loads(
+        gh("release", "list", "--exclude-drafts", "--limit", "10000", "--json", fields)
+    )
+    latest_tag = next(r["tagName"] for r in listed if r["isLatest"])
+    known = listed_releases(asset(latest_tag, "versions.json"))
+    return [r["tagName"] for r in listed if r["tagName"] not in known]
+
+
 def versions(directory: Path) -> None:
     """Writes versions.json beside the index.json of a release about to be published:
     the latest release's versions.json, plus every release that it does not list."""
@@ -639,12 +665,7 @@ def versions(directory: Path) -> None:
             assets = json.loads(gh("release", "view", r["tagName"], "--json", "assets"))["assets"]
             if any(a["name"] == "versions.json" for a in assets):
                 previous = asset(r["tagName"], "versions.json")
-    known = {
-        entry["release"]
-        for checker in previous.get("checkers", {}).values()
-        for entries in checker.values()
-        for entry in entries
-    }
+    known = listed_releases(previous)
     indexes = [asset(tag, "index.json") for tag in tags if tag not in known]
     result = add_releases(previous, [*indexes, new], [*tags, new["release"]])
     (directory / "versions.json").write_text(json.dumps(result, indent=2) + "\n")
@@ -696,8 +717,10 @@ def main() -> None:
     p = commands.add_parser("index")
     p.add_argument("tag")
     p.add_argument("directory", type=Path)
+    p.add_argument("--backfill", action="store_true")
     p = commands.add_parser("versions")
     p.add_argument("directory", type=Path)
+    commands.add_parser("unlisted")
     commands.add_parser("table", help="rewrite the table of docs/checkers.md")
     args = parser.parse_args()
     if args.command == "outdated":
@@ -721,11 +744,13 @@ def main() -> None:
         print(build(args.checker, args.target))
     elif args.command == "versions":
         versions(args.directory)
+    elif args.command == "unlisted":
+        print(" ".join(unlisted()))
     elif args.command == "table":
         page = ROOT / "docs" / "checkers.md"
         page.write_text(table(page.read_text()))
     else:
-        index(args.tag, args.directory, os.environ["GITHUB_REPOSITORY"])
+        index(args.tag, args.directory, os.environ["GITHUB_REPOSITORY"], args.backfill)
 
 
 if __name__ == "__main__":

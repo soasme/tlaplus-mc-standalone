@@ -1,0 +1,105 @@
+name: backfill
+
+# Publishes older upstream versions, which backfill.json pins, in a release that
+# is never the latest one.
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: What to publish, as "checker@version", space-separated
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backfill
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          WANTED: ${{ inputs.versions }}
+        run: |
+          matrix=$(python3 scripts/backfill.py plan "$WANTED")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    strategy:
+      fail-fast: false
+      # Releases and pull requests come first.
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.checker }} ${{ matrix.version }} ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/backfill.py apply "${{ matrix.checker }}" "${{ matrix.version }}"
+      - run: python3 scripts/mc.py clone "${{ matrix.checker }}"
+      - if: matrix.toolchain == 'java'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: zulu
+          java-version: "21"
+          java-package: jre
+      - if: matrix.toolchain == 'java'
+        run: echo "JRE=$JAVA_HOME" >> "$GITHUB_ENV"
+      - run: python3 scripts/mc.py build "${{ matrix.checker }}" "${{ matrix.target }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.checker }}-${{ matrix.version }}-${{ matrix.target }}
+          path: |
+            dist/*.tar.gz
+            dist/*.json
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+
+  # A version that failed stays out; the rest of the batch is published.
+  release:
+    needs: [plan, build]
+    if: "!cancelled() && needs.plan.result == 'success' && github.ref == 'refs/heads/main'"
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(date -u +%Y%m%d)
+          tag=backfill-$day n=1
+          while gh release view "$tag" >/dev/null 2>&1 ||
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; do
+            tag=backfill-$day.$n n=$((n + 1))
+          done
+          python3 scripts/mc.py index --backfill "$tag" dist
+          gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" \
+            --notes "Older upstream versions. index.json lists the files."
+          gh release edit "$tag" --draft=false --latest=false
+      # versions.json of the latest release is what clients read, so one more
+      # release has to list this one.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml -R "$GITHUB_REPOSITORY" --ref main -f release=true

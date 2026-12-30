@@ -38,6 +38,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       previous: ${{ steps.plan.outputs.previous }}
+      unlisted: ${{ steps.plan.outputs.unlisted }}
     steps:
       # The push to main of a commit and a release of the same commit build the same 24
       # checkers. The release stays; the push run of that commit goes, so that the two do not
@@ -71,6 +72,7 @@ jobs:
             previous=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName)
             echo "previous=$previous" >> "$GITHUB_OUTPUT"
             matrix=$(python3 scripts/mc.py plan --release "$previous" --rebuild "$REBUILD")
+            echo "unlisted=$(python3 scripts/mc.py unlisted)" >> "$GITHUB_OUTPUT"
           else
             matrix=$(python3 scripts/mc.py plan --base "$BASE" --checkers "$CHECKERS" --targets "$TARGETS")
           fi
@@ -175,9 +177,14 @@ jobs:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: gh pr edit "$BRANCH" -R "$GITHUB_REPOSITORY" --add-label bump-failed
 
+  # With nothing to build, a release still goes out when versions.json lacks one,
+  # such as a backfill: releases are immutable, so only a new one can list it.
   release:
     needs: [plan, build]
     if: >-
+      !cancelled() && needs.plan.result == 'success' &&
+      (needs.build.result == 'success' ||
+       (needs.build.result == 'skipped' && needs.plan.outputs.unlisted != '')) &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' ||
        (inputs.release && inputs.checkers == '' && inputs.targets == ''))
