@@ -41,6 +41,11 @@ def test_plan_and_apply(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     with monkeypatch.context() as patch:
         patch.setattr(registry, "load", lambda: [built])
         assert backfill.plan("tlc@1.7.4") == []
+    with monkeypatch.context() as patch:
+        newer = pins["tlc"]["1.7.4"] | {"java": "25"}
+        patch.setattr(backfill, "load", lambda: {"tlc": pins["tlc"] | {"2.0": newer}})
+        jobs = backfill.plan("tlc@1.7.4 tlc@2.0")
+        assert [(m["java"], m["versions"]) for m in jobs] == [("21", "1.7.4"), ("25", "2.0")]
     with pytest.raises(SystemExit, match="no tlc@9"):
         backfill.plan("tlc@9")
     backfill.apply("tlc", "1.7.4")

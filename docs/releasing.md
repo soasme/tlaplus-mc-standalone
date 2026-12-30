@@ -88,6 +88,9 @@ other. A version that fails stays out, and the rest are published in a `backfill
 the latest. The workflow then dispatches a release, so that the latest
 `versions.json` lists them.
 
+An archive carries Java 21. A version compiled for a newer Java names it in its
+`backfill.json` entry, such as `"java": "25"` for Apalache 0.60.0.
+
 ## Upstream's own files
 
 The other checkers that publish release files are not packaged again. The `point`
