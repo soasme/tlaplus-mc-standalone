@@ -404,6 +404,12 @@ def test_unlisted_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     assert mc.unlisted() == []
     served["registry.json"] = {"artifacts": []}
     assert mc.unlisted() == ["registry.json"]
+    skip = {"checker": "c", "version": "0", "reason": "r"}
+    (tmp_path / "registry.json").write_text(json.dumps({"artifacts": [entry], "skipped": [skip]}))
+    served["registry.json"] = {"artifacts": [entry]}
+    assert mc.unlisted() == ["registry.json"]
+    served["registry.json"]["skipped"] = [skip]
+    assert mc.unlisted() == []
 
 
 def test_shared_change_builds_a_sample(monkeypatch: pytest.MonkeyPatch) -> None:

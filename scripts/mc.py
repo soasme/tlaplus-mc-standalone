@@ -712,7 +712,7 @@ def listed_releases(versions: dict) -> set[str]:
 def unlisted() -> list[str]:
     """What the latest release does not serve: the published releases that its
     versions.json does not list, such as a backfill, and "registry.json" if the
-    repository's lists more than its does. The next release adds them. A prerelease
+    repository's lists or skips more than its does. The next release adds them. A prerelease
     holds no archive of ours, such as the mirror of a jar, so none is missing."""
     fields = "tagName,isLatest,isPrerelease"
     listed = json.loads(
@@ -722,9 +722,15 @@ def unlisted() -> list[str]:
     known = listed_releases(asset(latest_tag, "versions.json"))
     found = [r["tagName"] for r in listed if not r["isPrerelease"] and r["tagName"] not in known]
     keys = ("checker", "version", "target", "sha256")
-    served = {tuple(a[k] for k in keys) for a in asset(latest_tag, "registry.json")["artifacts"]}
-    ours = json.loads((ROOT / "registry.json").read_text())["artifacts"]
-    if any(tuple(a[k] for k in keys) not in served for a in ours):
+    theirs = asset(latest_tag, "registry.json")
+    ours = json.loads((ROOT / "registry.json").read_text())
+    served = {tuple(a[k] for k in keys) for a in theirs["artifacts"]}
+    # A skipped version that the release lists has left its list: that is no news.
+    told = theirs.get("skipped", []) + theirs["artifacts"]
+    known_skips = {(a["checker"], a["version"]) for a in told}
+    if any(tuple(a[k] for k in keys) not in served for a in ours["artifacts"]) or any(
+        (s["checker"], s["version"]) not in known_skips for s in ours.get("skipped", [])
+    ):
         found.append("registry.json")
     return found
 
