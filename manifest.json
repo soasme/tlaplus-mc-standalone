@@ -169,8 +169,8 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.3.3",
-    "commit": "0e81b1fed22ebb3efb277fe72e1ca76f694fde86",
+    "version": "v0.4.0",
+    "commit": "02b691a3961cffe47ab98dc56461da3fd1e48468",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -193,7 +193,7 @@
     "download": {
       "macos-arm64": {
         "url": "https://github.com/tlaplus-x/tlx/releases/download/{tag}/tlx-aarch64-apple-darwin-{tag}.tar.gz",
-        "sha256": "99032b7daf8165cc19ec6a231c7fa208b3ff05710426ec6b525232826e5b39f8",
+        "sha256": "6bbeb5a4a418bb07f49e82ab610a821d701944bfb0af43f58eac0a50f0371ce1",
         "program": "tlx"
       }
     }
@@ -289,8 +289,8 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.8.1",
-    "commit": "42d00405deeaf714138bcf246b2bda164999e833",
+    "version": "v0.9.0",
+    "commit": "69a3df9bc0553b8391c3c30bd671b19daa40018f",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -309,12 +309,12 @@
     "download": {
       "macos-arm64": {
         "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-aarch64-apple-darwin.tar.gz",
-        "sha256": "ccd43c2e3bf4ac7247ba83d0c258980f2761519bac9a0e8f396256eec4e77154",
+        "sha256": "d676f3f102d174298f849c39f012d189ecc21624d6aad2cca85eb0d64f685ff8",
         "program": "tlc-rs"
       },
       "macos-x86_64": {
         "url": "https://github.com/samuraisatoshi/tlc-rs/releases/download/{tag}/tlc-rs-{tag}-x86_64-apple-darwin.tar.gz",
-        "sha256": "c4c6828da26029956f197f8bdc77d86d67ce070c2f4361978de4409833f98e1d",
+        "sha256": "08fbd00a1e967943ef4c2ad2b9fba9e694e9447a9d13175a1f507d01727493d7",
         "program": "tlc-rs"
       }
     }
@@ -373,8 +373,8 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.1.0",
-    "commit": "a6c84cf5c8e61f26ed93a54fdc0cc56da981d01b",
+    "version": "v0.2.1",
+    "commit": "cdc4547a728a66e8eb58df7907074226900810b1",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -396,17 +396,17 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-x86_64-unknown-linux-gnu.tar.gz",
-        "sha256": "61c5abdb18302d05bce771bf5d2b91462d6f330318190cfe64fbd62648e01a48",
+        "sha256": "3ddf4f0c2d7f371677f7df19210413f9f7f8b231c616726d8dad9198a9587c1f",
         "program": "diodor"
       },
       "linux-arm64": {
         "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-aarch64-unknown-linux-gnu.tar.gz",
-        "sha256": "3e65a7af2b026a1ab202bc3e460226e1419754a031a274560421bc7fb27ea361",
+        "sha256": "aa6afc48ab28cfcf4ca3da6092d80f38ba5c5a623ead04b48bad5f9c34f6b01d",
         "program": "diodor"
       },
       "macos-arm64": {
         "url": "https://github.com/enode/diodor/releases/download/{tag}/diodor-{tag}-aarch64-apple-darwin.tar.gz",
-        "sha256": "b1c533bb87f1fd9cbea0bb1ea865bf6520de254e394ef9a5bf67d5373d5a5aca",
+        "sha256": "258b065415850968387f0793d09ff416f9a3dbf3b93261e999bc0a67bfa115d4",
         "program": "diodor"
       }
     }
@@ -529,8 +529,8 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.4.3",
-    "commit": "9ae9caf5b9bbe9b37318ced0f54dad42888aee2f",
+    "version": "v0.4.4",
+    "commit": "f14284349972d654c61bed8b42ba8c4b34cbf01f",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -617,8 +617,8 @@
     "license": "MIT",
     "toolchain": "go",
     "tag": "v*",
-    "version": "v0.2.2",
-    "commit": "f33ad325af23b3f54335536e35bb7c41dfe4f2ae",
+    "version": "v0.2.4",
+    "commit": "9af20734093aae455bae6fb24e5355682fc3d103",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -685,8 +685,8 @@
     "license": "BSD-2-Clause",
     "toolchain": "llvm",
     "tag": "v*",
-    "version": "v1.6.0",
-    "commit": "dde55605dd47a31b702fc8dd388e10d4394a0cc1",
+    "version": "v1.6.2",
+    "commit": "1193e721ad3c70204bdfa1f80d36f35a36612196",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -725,24 +725,24 @@
       "violation": "Invariant BelowThree is violated"
     },
     "tag": "tla@*",
-    "version": "tla@0.0.29",
-    "commit": "9ad2e8c4fbec0586988cd65d9afaf4b561556b54",
+    "version": "tla@0.0.37",
+    "commit": "633b68c5d81229291b8bdc3a789d69e9afbbefa4",
     "download": {
       "linux-x86_64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
-        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+        "sha256": "4db1f96c7485a55b4360391d279354bf984ab649e764b082121a6662928aed62"
       },
       "linux-arm64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
-        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+        "sha256": "4db1f96c7485a55b4360391d279354bf984ab649e764b082121a6662928aed62"
       },
       "macos-arm64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
-        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+        "sha256": "4db1f96c7485a55b4360391d279354bf984ab649e764b082121a6662928aed62"
       },
       "macos-x86_64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
-        "sha256": "4d316bf55dcf4630a55886fac5e7ed4421895358298b630639ee373d17b321b5"
+        "sha256": "4db1f96c7485a55b4360391d279354bf984ab649e764b082121a6662928aed62"
       }
     }
   },
@@ -778,7 +778,7 @@
     "license": "Apache-2.0",
     "toolchain": "moonbit",
     "tag": "v*",
-    "commit": "37a60328feda12200b2194901df01898b35d7df6",
+    "commit": "cb194a4ab6ab29e92c92d428e4050ab94264dc77",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -801,8 +801,8 @@
     "license": "MIT",
     "toolchain": "swift",
     "tag": "v*",
-    "version": "v1.1.20",
-    "commit": "305edcd80f1b82528af6d5912157eabe9552e1b2",
+    "version": "v1.1.21",
+    "commit": "cc1cd89a3d494ec76aacd816cdcd38e7ad3e1545",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -824,7 +824,7 @@
     "license": "MIT",
     "toolchain": "java",
     "tag": "v*",
-    "commit": "02fb55033222a847127824bcda031525997bf7c5",
+    "commit": "32678ceabf143a139000216c48bd2a28e99dd7fd",
     "targets": [
       "linux-x86_64",
       "linux-arm64"
@@ -845,8 +845,8 @@
     "license": "MIT",
     "toolchain": "blood",
     "tag": "v*",
-    "version": "v1.0.0",
-    "commit": "3ae7e1c50946b59ae9f8a166ae4dd7d6ba21f8bb",
+    "version": "v1.19.0",
+    "commit": "6666c7846ee44e381e1743c70f9ba563f821a096",
     "targets": [
       "linux-x86_64"
     ],
@@ -865,7 +865,7 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/vjeux/stlaplus/releases/download/{tag}/stla-linux-x86_64.tar.gz",
-        "sha256": "2dcb4021370d2314091ef4af1bf0178855be473bf6b29f7f45ee41adf1813b6f",
+        "sha256": "60cefcef2b731ac5425040adfed28d16f511bda5a3ac0948384733655071e019",
         "upstream_program": "stla"
       }
     }
