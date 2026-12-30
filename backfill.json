@@ -3392,6 +3392,54 @@
         }
       }
     },
+    "0.7.2": {
+      "tag": "v0.7.2",
+      "commit": "5b85083e6c0eb9b6a64bb208302b455e5921371e",
+      "java": "11",
+      "violation_exit_code": 0,
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.2/apalache-v0.7.1-5-g5b85083e.tgz",
+          "sha256": "9ce0f3971db0e66546e537ef5cca237fddba63c0e386069527ec1675697fd1fa"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.2/apalache-v0.7.1-5-g5b85083e.tgz",
+          "sha256": "9ce0f3971db0e66546e537ef5cca237fddba63c0e386069527ec1675697fd1fa"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.2/apalache-v0.7.1-5-g5b85083e.tgz",
+          "sha256": "9ce0f3971db0e66546e537ef5cca237fddba63c0e386069527ec1675697fd1fa"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.2/apalache-v0.7.1-5-g5b85083e.tgz",
+          "sha256": "9ce0f3971db0e66546e537ef5cca237fddba63c0e386069527ec1675697fd1fa"
+        }
+      }
+    },
+    "0.7.1": {
+      "tag": "v0.7.1",
+      "commit": "22a10cd818080f94379453bdc65b95b44377b843",
+      "java": "11",
+      "violation_exit_code": 0,
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.1/apalache-v0.7.0-21-g22a10cd8.tgz",
+          "sha256": "05834729c057d33fd05f3a61b53953e33942e97f692121c064475d09c7782f02"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.1/apalache-v0.7.0-21-g22a10cd8.tgz",
+          "sha256": "05834729c057d33fd05f3a61b53953e33942e97f692121c064475d09c7782f02"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.1/apalache-v0.7.0-21-g22a10cd8.tgz",
+          "sha256": "05834729c057d33fd05f3a61b53953e33942e97f692121c064475d09c7782f02"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/v0.7.1/apalache-v0.7.0-21-g22a10cd8.tgz",
+          "sha256": "05834729c057d33fd05f3a61b53953e33942e97f692121c064475d09c7782f02"
+        }
+      }
+    },
     "0.7.0": {
       "tag": "v0.7.0",
       "commit": "ce9981b4a8d9687bdce0b036ce0fa223fd06c9f1",
@@ -3437,6 +3485,96 @@
         "macos-x86_64": {
           "url": "https://github.com/apalache-mc/apalache/releases/download/v0.6.0/apalache-v0.6.0.tgz",
           "sha256": "1412aaa20894b27a035b4c845b5c0f2c00785f6b21840ab747a090abb5343a5f"
+        }
+      }
+    },
+    "0.5.0": {
+      "tag": "0.5.0",
+      "commit": "cb43a52cd752253fb44b6aa5d71a47b5a4a9f53d",
+      "java": "11",
+      "violation_exit_code": 0,
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/0.5.0/apalache-0.5.0-2-gcb43a52.tgz",
+          "sha256": "2e89faf6de73b1f18ac57f75b6c85da6c61426a5e5a5ea06b0dfdd8f4f2e6ddf"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/0.5.0/apalache-0.5.0-2-gcb43a52.tgz",
+          "sha256": "2e89faf6de73b1f18ac57f75b6c85da6c61426a5e5a5ea06b0dfdd8f4f2e6ddf"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/0.5.0/apalache-0.5.0-2-gcb43a52.tgz",
+          "sha256": "2e89faf6de73b1f18ac57f75b6c85da6c61426a5e5a5ea06b0dfdd8f4f2e6ddf"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/0.5.0/apalache-0.5.0-2-gcb43a52.tgz",
+          "sha256": "2e89faf6de73b1f18ac57f75b6c85da6c61426a5e5a5ea06b0dfdd8f4f2e6ddf"
+        }
+      }
+    },
+    "0.4.0-pre1": {
+      "tag": "0.4.0-pre1",
+      "commit": "748aeb11cd1136b63ae9a25394847817818ac9de",
+      "java": "11",
+      "violation_exit_code": 0,
+      "download": {
+        "linux-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/0.4.0-pre1/apalache-0.4.0-pre1.tgz",
+          "sha256": "87dac83b1292e2c5194f6c84db65265d47ebe703c085cc1f3603cdc281716339"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/0.4.0-pre1/apalache-0.4.0-pre1.tgz",
+          "sha256": "87dac83b1292e2c5194f6c84db65265d47ebe703c085cc1f3603cdc281716339"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/0.4.0-pre1/apalache-0.4.0-pre1.tgz",
+          "sha256": "87dac83b1292e2c5194f6c84db65265d47ebe703c085cc1f3603cdc281716339"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/apalache-mc/apalache/releases/download/0.4.0-pre1/apalache-0.4.0-pre1.tgz",
+          "sha256": "87dac83b1292e2c5194f6c84db65265d47ebe703c085cc1f3603cdc281716339"
+        }
+      }
+    }
+  },
+  "statehound": {
+    "0.4.1": {
+      "tag": "v0.4.1",
+      "commit": "3d6aa0cd8d37649febd25a6eb39289d6c31c412f",
+      "download": {
+        "macos-arm64": {
+          "url": "https://github.com/allthingssecurity/statehound/releases/download/v0.4.1/statehound-0.4.1-macos-arm64.tar.gz",
+          "sha256": "623b4dddb0cb6f80c7ef8605e847084001f64b87bb64eb48984a176651161bc8"
+        }
+      }
+    },
+    "0.4.0": {
+      "tag": "v0.4.0",
+      "commit": "07eae141147d1244e52d6a60ec5ad43a55022dff",
+      "download": {
+        "macos-arm64": {
+          "url": "https://github.com/allthingssecurity/statehound/releases/download/v0.4.0/statehound-0.4.0-macos-arm64.tar.gz",
+          "sha256": "96b9eecc050106ffac18025e0105c4252622b773fd996656bec48b85226263aa"
+        }
+      }
+    },
+    "0.3.0": {
+      "tag": "v0.3.0",
+      "commit": "75e70f6d1e5b1ec58195832b74fca0ab012ee822",
+      "download": {
+        "macos-arm64": {
+          "url": "https://github.com/allthingssecurity/statehound/releases/download/v0.3.0/statehound-0.3.0-macos-arm64.tar.gz",
+          "sha256": "fb7e8c899d5318b9d567d5459392194387d9dd52173c754570085bd25f293263"
+        }
+      }
+    },
+    "0.2.0": {
+      "tag": "v0.2.0",
+      "commit": "5214c02c95183c05f8d0350e9ab85e7795886779",
+      "download": {
+        "macos-arm64": {
+          "url": "https://github.com/allthingssecurity/statehound/releases/download/v0.2.0/statehound-0.2.0-macos-arm64.tar.gz",
+          "sha256": "b56c85c8cda5b533f8247e61895e551d629c048eacafd7e70e5b9f861de85ed8"
         }
       }
     }

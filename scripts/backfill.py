@@ -43,7 +43,10 @@ def release_file(checker_id: str, checker: dict, tag: str, assets: set[str]) -> 
     version = tag.removeprefix(checker["tag"].rstrip("*"))
     base = f"{checker['upstream']}/releases/download/{tag}"
     found = {}
-    for target in checker["targets"]:
+    # Statehound has a release file for one target only, and builds the others.
+    for target in [
+        t for t in checker["targets"] if checker_id in NAMES or t in checker["download"]
+    ]:
         names = NAMES.get(checker_id) or [checker["download"][target]["url"].rsplit("/", 1)[1]]
         for name in (n.format(tag=tag, version=version) for n in names):
             if name in assets:
