@@ -516,7 +516,7 @@
     "license": "MIT",
     "toolchain": "rust",
     "tag": "v*",
-    "version": "v0.4.3",
+    "version": "v0.4.4",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
