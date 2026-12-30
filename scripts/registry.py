@@ -87,7 +87,8 @@ def upstream(checker_id: str, checker: dict, listed: set[str]) -> list[dict]:
     for target, url in urls.items():
         entry = checker["download"][target]
         program = entry.get("program") or entry.get("upstream_program")
-        if not program or url in listed:
+        # point.py lists a pointed target, after a smoke test.
+        if not program or url in listed or entry.get("point"):
             continue
         with tempfile.TemporaryDirectory() as tmp:
             got = mc.download(url, Path(tmp))
@@ -140,8 +141,12 @@ def update(directory: Path | None) -> None:
     if not directory:
         current = json.loads(mc.gh("release", "view", "--json", "tagName"))["tagName"]
         index = mc.asset(current, "index.json")
+    write(artifacts, index, (directory or mc.ROOT) / "registry.json")
+
+
+def write(artifacts: list[dict], index: dict, out: Path) -> None:
+    """Writes the registry, with index.json of the latest release deciding its order."""
     latest, artifacts = recommend(artifacts, index)
-    out = (directory or mc.ROOT) / "registry.json"
     # One build a line, so that a diff shows which were added.
     lines = ",\n".join(f"    {json.dumps(a)}" for a in artifacts)
     out.write_text(

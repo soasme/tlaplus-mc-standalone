@@ -31,9 +31,12 @@ def test_plan_and_apply(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     pins = {"tlc": {"1.7.4": {"tag": "v1.7.4", "commit": "b", "download": {"linux-arm64": found}}}}
     (tmp_path / "backfill.json").write_text(json.dumps(pins))
     monkeypatch.setattr(mc, "ROOT", tmp_path)
-    assert [(m["target"], m["version"]) for m in backfill.plan("tlc@1.7.4")] == [
-        ("linux-arm64", "1.7.4")
+    assert [(m["target"], m["versions"], m["part"]) for m in backfill.plan("tlc@1.7.4")] == [
+        ("linux-arm64", "1.7.4", 1)
     ]
+    with monkeypatch.context() as patch:
+        patch.setattr(backfill, "CHUNK", 1)
+        assert [m["part"] for m in backfill.plan("tlc@1.7.4 tlc@1.7.4")] == [1, 2]
     built = {"checker": "tlc", "version": "1.7.4", "target": "linux-arm64"}
     with monkeypatch.context() as patch:
         patch.setattr(registry, "load", lambda: [built])

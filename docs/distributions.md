@@ -121,6 +121,10 @@ program in the archive, and is empty for a `binary`. `run` is its arguments. A
 version can have more than one build for a target: take the last one. `latest`
 names the version of each checker to take when none is asked for.
 
+`glibc`, on a Linux entry that points at an upstream file, is the oldest glibc
+that the program runs on; an entry without it says nothing about glibc. A client
+on an older system cannot run it.
+
 An upstream file is listed only when its program runs as it is. It comes with
 what the upstream ships, so it may lack the `licenses/` of our own archive.
 

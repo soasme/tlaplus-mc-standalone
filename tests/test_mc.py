@@ -349,7 +349,7 @@ def test_reuse(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     artifact |= {"url": archive.name, "sha256": mc.sha256(archive)}
     assets = [{"name": p.name, "url": p.name} for p in published.iterdir()]
     found = {"index.json": {"artifacts": [artifact]}, "manifest.json": {"c": {"commit": "1"}}}
-    checkers = {"c": {"commit": "1", "targets": ["linux-x86_64"]}}
+    checkers: dict[str, dict] = {"c": {"commit": "1", "targets": ["linux-x86_64"]}}
     monkeypatch.setattr(mc, "manifest", lambda rev=None: checkers)
     asked = []
     monkeypatch.setattr(mc, "asset", lambda tag, name: asked.append(tag) or found[name])
@@ -364,3 +364,37 @@ def test_reuse(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     checkers["c"]["commit"] = "2"
     with pytest.raises(SystemExit, match="not built"):
         mc.reuse("20260101", tmp_path / "published")
+    # A pointed target keeps the archive it has until the pin moves, then has none.
+    checkers["c"]["download"] = {"linux-x86_64": {"point": True}}
+    mc.reuse("20260101", tmp_path / "moved")
+    assert not list((tmp_path / "moved").iterdir())
+    checkers["c"]["commit"] = "1"
+    mc.reuse("20260101", tmp_path / "same")
+    assert (tmp_path / "same" / "c-1-linux-x86_64.json").is_file()
+
+
+def test_pointed_target_is_not_built(monkeypatch: pytest.MonkeyPatch) -> None:
+    pointer = {"url": "u/{tag}", "sha256": "a", "point": True}
+    checker = {"toolchain": "rust", "targets": ["linux-x86_64", "macos-arm64"]}
+    old = {"c": checker}
+    new = {"c": checker | {"download": {"linux-x86_64": pointer}}}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: old if rev else new)
+    assert [m["target"] for m in mc.plan(None, "", "")] == ["macos-arm64"]
+    # Pointing a target, or a new hash of its file, rebuilds nothing.
+    assert mc.changed_checkers(["manifest.json"], old, new) == []
+    moved = {"c": new["c"] | {"commit": "2"}}
+    assert mc.changed_checkers(["manifest.json"], new, moved) == ["c"]
+
+
+def test_unlisted_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    entry = {"checker": "c", "version": "1", "target": "t", "sha256": "a"}
+    (tmp_path / "registry.json").write_text(json.dumps({"artifacts": [entry]}))
+    served = {"versions.json": {}, "registry.json": {"artifacts": [entry]}}
+    listed = [{"tagName": "1", "isLatest": True}]
+    monkeypatch.setattr(mc, "ROOT", tmp_path)
+    monkeypatch.setattr(mc, "gh", lambda *args: json.dumps(listed))
+    monkeypatch.setattr(mc, "asset", lambda tag, name: served[name])
+    monkeypatch.setattr(mc, "listed_releases", lambda versions: {"1"})
+    assert mc.unlisted() == []
+    served["registry.json"] = {"artifacts": []}
+    assert mc.unlisted() == ["registry.json"]

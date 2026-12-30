@@ -80,7 +80,25 @@ python3 scripts/backfill.py pin tlc v1.7.4 v1.7.3
 gh workflow run backfill.yml -f versions="tlc@1.7.4 tlc@1.7.3"
 ```
 
-Each archive is built and smoke-tested as any other. A version that fails stays
-out, and the rest are published in a `backfill-<date>` release, which is never
+This is for TLC and Apalache, whose archives carry a Java runtime. A job
+packages up to 20 versions for one target. Each archive is smoke-tested as any
+other. A version that fails stays out, and the rest are published in a `backfill-<date>` release, which is never
 the latest. The workflow then dispatches a release, so that the latest
 `versions.json` lists them.
+
+## Upstream's own files
+
+The other checkers that publish release files are not packaged again. The `point`
+workflow runs each day: for every version and target that `registry.json` does not
+list, it downloads upstream's file once, records its SHA-256 and its glibc floor,
+runs the smoke test with it on Linux, and opens a pull request that adds the
+entry. A macOS file is hashed and its layout checked, not run, and is left out if the
+Linux file of its release fails. A pull request of more than 100 entries waits for a person to merge it. A file that fails
+is named in `rejected.json` with the reason, and is not tried again until its
+line is removed. The next run dispatches a release, so that the registry that
+`releases/latest` serves lists what was added.
+
+A target with `"point": true` under `download` is not built: the current pin's
+file is listed the same way. An archive of that target from an earlier release is
+copied into new releases until the pin moves. After that `index.json` has no
+build of the target.

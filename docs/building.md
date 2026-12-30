@@ -76,8 +76,9 @@ the file, under the file's one directory if it has one, or `.` when the file is
 the program. Without `program`, the recipe unpacks `$DOWNLOAD`.
 
 A Linux program from upstream may need glibc 2.34 at most, as the built ones do.
-The build fails on a newer one: remove that target from `download`, and write a
-recipe that builds it.
+The build fails on a newer one. Mark that target `"point": true`: nothing builds
+it, and `registry.json` points at the upstream file and names the glibc it needs
+(see [releasing](releasing.md#upstreams-own-files)).
 
 ## Upstream updates
 

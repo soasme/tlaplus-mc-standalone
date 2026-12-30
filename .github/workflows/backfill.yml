@@ -68,9 +68,9 @@ jobs:
       max-parallel: 5
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    name: ${{ matrix.checker }} ${{ matrix.version }} ${{ matrix.target }}
+    name: ${{ matrix.checker }} ${{ matrix.target }} ${{ matrix.part }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -89,8 +89,6 @@ jobs:
         run: |
           jq --arg url "file://$PWD/jar/tla2tools.jar" '.tlc[].download[].url = $url' backfill.json > pins.json
           mv pins.json backfill.json
-      - run: python3 scripts/backfill.py apply "${{ matrix.checker }}" "${{ matrix.version }}"
-      - run: python3 scripts/mc.py clone "${{ matrix.checker }}"
       - if: matrix.toolchain == 'java'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
@@ -99,16 +97,39 @@ jobs:
           java-package: jre
       - if: matrix.toolchain == 'java'
         run: echo "JRE=$JAVA_HOME" >> "$GITHUB_ENV"
-      - run: python3 scripts/mc.py build "${{ matrix.checker }}" "${{ matrix.target }}"
+      # One version that fails does not stop the others; the job fails after them all.
+      - env:
+          CHECKER: ${{ matrix.checker }}
+          VERSIONS: ${{ matrix.versions }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          failed=
+          cp manifest.json "$RUNNER_TEMP/manifest.json"
+          for version in $VERSIONS; do
+            cp "$RUNNER_TEMP/manifest.json" manifest.json
+            echo "::group::$CHECKER@$version"
+            if ! { python3 scripts/backfill.py apply "$CHECKER" "$version" &&
+              python3 scripts/mc.py clone "$CHECKER" &&
+              python3 scripts/mc.py build "$CHECKER" "$TARGET"; }; then
+              failed="$failed $version"
+              # mc.py writes the .json of an archive only once it passed.
+              rm -f "dist/$CHECKER-$version-$TARGET.tar.gz"
+            fi
+            echo "::endgroup::"
+          done
+          if [[ $failed ]]; then
+            echo "::error::not packaged for $TARGET:$failed" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: "!cancelled()"
         with:
-          name: archive-${{ matrix.checker }}-${{ matrix.version }}-${{ matrix.target }}
+          name: archive-${{ matrix.checker }}-${{ matrix.target }}-${{ matrix.part }}
           path: |
             dist/*.tar.gz
             dist/*.json
           compression-level: 0
           retention-days: 3
-          if-no-files-found: error
 
   # A version that failed stays out; the rest of the batch is published. A rolling
   # build has one release, so it waits for every target.

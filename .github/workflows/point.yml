@@ -1,0 +1,89 @@
+name: point
+
+# Points registry.json at upstream's release files of the native checkers, through a
+# pull request. Nothing is built.
+on:
+  schedule:
+    - cron: "57 6 * * *" # daily, after registry.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: point
+
+jobs:
+  # Runs upstream's programs, with a token that can only read.
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            targets: linux-x86_64 macos-arm64 macos-x86_64
+          - runner: ubuntu-24.04-arm
+            targets: linux-arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # gh lists the releases; the smoke test runs a program with a bare environment.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/point.py check "${{ matrix.targets }}" result-${{ matrix.runner }}.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always() # a job that ran out of time keeps what it checked
+        with:
+          name: result-${{ matrix.runner }}
+          path: result-${{ matrix.runner }}.json
+          retention-days: 3
+
+  add:
+    needs: check
+    if: "!cancelled() && github.ref == 'refs/heads/main'"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: write # to start the checks and a release
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # What an earlier run added and no release serves yet.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          unlisted=$(python3 scripts/mc.py unlisted)
+          if [[ $unlisted == *registry.json* ]]; then
+            gh workflow run build.yml --ref main -f release=true
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: result-*
+          path: ${{ runner.temp }}/results
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTS: ${{ runner.temp }}/results
+        run: |
+          python3 scripts/point.py add "$RESULTS"/*.json
+          [[ $(git status --porcelain registry.json rejected.json) ]] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          title="Point the registry at upstream release files"
+          git switch -q -C registry/point
+          git add registry.json rejected.json
+          git commit -q -m "$title"
+          git push -q --force origin registry/point
+          if [[ ! $(gh pr list --head registry/point --json number --jq '.[]') ]]; then
+            gh pr create --head registry/point --title "$title" --body "$title."
+          fi
+          # A large batch is read by a person before it becomes permanent.
+          if (($(git show --numstat --format= HEAD -- registry.json | cut -f1) <= 100)); then
+            gh pr merge registry/point --auto --squash
+          fi
+          gh workflow run check.yml --ref registry/point
+          gh workflow run build.yml --ref registry/point

@@ -40,8 +40,8 @@ RUNNERS = {
 PER_CHECKER = re.compile(r"^recipes/([^/]+)\.sh$")
 # A change to these rebuilds nothing: no archive depends on them.
 NO_BUILD = re.compile(
-    r"\.md$|^tests/|^(scripts/(registry|backfill)\.py|registry\.json|backfill\.json|LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
-    r"|^\.github/(dependabot\.yml|workflows/(check|bump|registry|backfill)\.yml)$"
+    r"\.md$|^tests/|^(scripts/(registry|backfill|point)\.py|registry\.json|rejected\.json|backfill\.json|LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
+    r"|^\.github/(dependabot\.yml|workflows/(check|bump|registry|backfill|point)\.yml)$"
 )
 
 
@@ -221,6 +221,21 @@ def verify(base: str | None, branch: str) -> None:
         raise SystemExit("\n".join(errors))
 
 
+def pointed(checker: dict, target: str) -> bool:
+    """Whether registry.json points at upstream's file of the target, and nothing
+    builds it."""
+    return checker.get("download", {}).get(target, {}).get("point", False)
+
+
+def without_pointed(checker: dict | None) -> dict | None:
+    """The entry less what no build depends on: the files of the pointed targets."""
+    if not checker or "download" not in checker:
+        return checker
+    rest = {k: v for k, v in checker.items() if k != "download"}
+    download = {t: d for t, d in checker["download"].items() if not d.get("point")}
+    return rest | ({"download": download} if download else {})
+
+
 def changed_checkers(paths: list[str], old: dict, new: dict, shared: bool = True) -> list[str]:
     """The checkers that the paths change. Without shared, a path that no one checker
     owns changes none."""
@@ -228,7 +243,7 @@ def changed_checkers(paths: list[str], old: dict, new: dict, shared: bool = True
     hit = set()
     for path in paths:
         if path == "manifest.json":
-            hit.update(c for c in known if old.get(c) != new[c])
+            hit.update(c for c in known if without_pointed(old.get(c)) != without_pointed(new[c]))
         elif match := PER_CHECKER.match(path):
             hit.add(match[1])
         elif shared and not NO_BUILD.search(path):
@@ -278,7 +293,7 @@ def plan(base: str | None, only: str, targets: str) -> list[dict]:
         }
         for c in selected
         for t in checkers[c]["targets"]
-        if not targets.split() or t in targets.split()
+        if (not targets.split() or t in targets.split()) and not pointed(checkers[c], t)
     ]
 
 
@@ -367,14 +382,20 @@ def take_program(download: Path, program: str, pkg: Path, checker_id: str) -> No
 GLIBC = (2, 34)
 
 
-def newer_glibc(program: Path) -> str:
-    """The glibc version a program needs, if it is newer than GLIBC."""
+def glibc_floor(program: Path) -> str:
+    """The oldest glibc that a program runs on, or "" for one that needs none."""
     with program.open("rb") as f:
         if f.read(4) != b"\x7fELF":
             return ""
     dump = subprocess.check_output(["objdump", "-p", program], text=True)
     needed = [tuple(map(int, v)) for v in re.findall(r"GLIBC_(\d+)\.(\d+)", dump)]
-    return ".".join(map(str, max(needed))) if needed and max(needed) > GLIBC else ""
+    return ".".join(map(str, max(needed))) if needed else ""
+
+
+def newer_glibc(program: Path) -> str:
+    """The glibc version a program needs, if it is newer than GLIBC."""
+    floor = glibc_floor(program)
+    return floor if floor and tuple(map(int, floor.split("."))) > GLIBC else ""
 
 
 # What a Linux program may load: the C and C++ runtimes of every distribution.
@@ -412,28 +433,30 @@ def smoke(archive: Path, checker: dict, checker_id: str) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         with tarfile.open(archive) as tar:
             tar.extractall(tmp, filter="tar")
-        exe = Path(tmp) / checker_id / "bin" / checker_id
-        for case, pattern in checker["smoke"].items():
-            work = Path(tmp) / case
-            shutil.copytree(ROOT / "smoke", work)
-            values = {"config": f"{case}.cfg", "module": "Smoke.tla", "tmp": str(work / "states")}
-            args = [a.format(**values) for a in checker["run"]]
-            done = subprocess.run(
-                [exe, *args],
-                check=False,  # a violation exits non-zero
-                cwd=work,
-                env={"PATH": "/usr/bin:/bin", "HOME": tmp},
-                capture_output=True,
-                text=True,
-                timeout=600,
-            )
-            output = done.stdout + done.stderr
-            failed = (done.returncode == 0) != (case == "pass")
-            if failed or not re.search(pattern, output):
-                raise SystemExit(
-                    f"smoke {case}: exit {done.returncode}, wanted /{pattern}/\n{output}"
-                )
-            print(f"smoke {case}: ok (exit {done.returncode})")
+        smoke_program(Path(tmp) / checker_id / "bin" / checker_id, checker, Path(tmp))
+
+
+def smoke_program(exe: Path, checker: dict, tmp: Path) -> None:
+    """Checks the two smoke configs with exe, in tmp."""
+    for case, pattern in checker["smoke"].items():
+        work = tmp / case
+        shutil.copytree(ROOT / "smoke", work)
+        values = {"config": f"{case}.cfg", "module": "Smoke.tla", "tmp": str(work / "states")}
+        args = [a.format(**values) for a in checker["run"]]
+        done = subprocess.run(
+            [exe, *args],
+            check=False,  # a violation exits non-zero
+            cwd=work,
+            env={"PATH": "/usr/bin:/bin", "HOME": str(tmp)},
+            capture_output=True,
+            text=True,
+            timeout=600,
+        )
+        output = done.stdout + done.stderr
+        failed = (done.returncode == 0) != (case == "pass")
+        if failed or not re.search(pattern, output):
+            raise SystemExit(f"smoke {case}: exit {done.returncode}, wanted /{pattern}/\n{output}")
+        print(f"smoke {case}: ok (exit {done.returncode})")
 
 
 def sha256(path: Path) -> str:
@@ -560,7 +583,11 @@ def reuse(release: str, directory: Path) -> None:
                 continue
             old, resolved, urls = published(source_release)
             found = old.get((checker_id, target))
-            if not found or resolved[checker_id]["commit"] != checker["commit"]:
+            same = found and resolved[checker_id]["commit"] == checker["commit"]
+            # An archive built before the target was pointed stays until the pin moves.
+            if not same and pointed(checker, target):
+                continue
+            if not same:
                 raise SystemExit(f"{checker_id} {target} is not built, and not in {source_release}")
             archive = download(found["url"], directory)
             if sha256(archive) != found["sha256"]:
@@ -666,15 +693,22 @@ def listed_releases(versions: dict) -> set[str]:
 
 
 def unlisted() -> list[str]:
-    """The published releases that the latest versions.json does not list, such as
-    a backfill: the next release adds them."""
+    """What the latest release does not serve: the published releases that its
+    versions.json does not list, such as a backfill, and "registry.json" if the
+    repository's lists more than its does. The next release adds them."""
     fields = "tagName,isLatest"
     listed = json.loads(
         gh("release", "list", "--exclude-drafts", "--limit", "10000", "--json", fields)
     )
     latest_tag = next(r["tagName"] for r in listed if r["isLatest"])
     known = listed_releases(asset(latest_tag, "versions.json"))
-    return [r["tagName"] for r in listed if r["tagName"] not in known]
+    found = [r["tagName"] for r in listed if r["tagName"] not in known]
+    keys = ("checker", "version", "target", "sha256")
+    served = {tuple(a[k] for k in keys) for a in asset(latest_tag, "registry.json")["artifacts"]}
+    ours = json.loads((ROOT / "registry.json").read_text())["artifacts"]
+    if any(tuple(a[k] for k in keys) not in served for a in ours):
+        found.append("registry.json")
+    return found
 
 
 def versions(directory: Path) -> None:

@@ -115,30 +115,36 @@ def snapshot(url: str, keep: Path | None = None) -> str:
     return f"tlc@{version}"
 
 
+# The versions that one job packages: each takes about a minute.
+CHUNK = 20
+
+
 def plan(wanted: str) -> list[dict]:
-    """The build matrix of each CHECKER@VERSION, less what is published: a name keeps
-    the archive it has."""
+    """The jobs that package each CHECKER@VERSION, less what is published: a name
+    keeps the archive it has. A job takes CHUNK versions of a checker for a target."""
     checkers, pins = mc.manifest(), load()
     published = {(a["checker"], a["version"], a["target"]) for a in registry.load()}
-    matrix = []
+    grouped: dict[tuple[str, str], list[str]] = {}
     for item in wanted.split():
         checker_id, _, version = item.partition("@")
         entry = pins.get(checker_id, {}).get(version)
         if not entry:
             raise SystemExit(f"backfill.json has no {item}")
-        matrix += [
-            {
-                "checker": checker_id,
-                "version": version,
-                "target": target,
-                "runner": mc.RUNNERS[target],
-                "toolchain": checkers[checker_id]["toolchain"],
-                "fetch": True,
-            }
-            for target in entry["download"]
-            if (checker_id, version, target) not in published
-        ]
-    return matrix
+        for target in entry["download"]:
+            if (checker_id, version, target) not in published:
+                grouped.setdefault((checker_id, target), []).append(version)
+    return [
+        {
+            "checker": checker_id,
+            "versions": " ".join(versions[i : i + CHUNK]),
+            "part": i // CHUNK + 1,
+            "target": target,
+            "runner": mc.RUNNERS[target],
+            "toolchain": checkers[checker_id]["toolchain"],
+        }
+        for (checker_id, target), versions in grouped.items()
+        for i in range(0, len(versions), CHUNK)
+    ]
 
 
 def apply(checker_id: str, version: str) -> None:
