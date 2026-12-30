@@ -117,6 +117,9 @@ def snapshot(url: str, keep: Path | None = None) -> str:
 
 # The versions that one job packages: each takes about a minute.
 CHUNK = 20
+# The most Apalache versions in one release: an archive is 245 MB, and the release
+# job holds them all, on a runner's disk.
+MOST = {"apalache": 10}
 
 
 def plan(wanted: str) -> list[dict]:
@@ -133,6 +136,9 @@ def plan(wanted: str) -> list[dict]:
         for target in entry["download"]:
             if (checker_id, version, target) not in published:
                 grouped.setdefault((checker_id, target), []).append(version)
+    for (checker_id, _), versions in grouped.items():
+        if len(versions) > MOST.get(checker_id, len(versions)):
+            raise SystemExit(f"at most {MOST[checker_id]} versions of {checker_id} at once")
     return [
         {
             "checker": checker_id,

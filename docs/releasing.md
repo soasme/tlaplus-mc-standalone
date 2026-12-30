@@ -81,7 +81,8 @@ gh workflow run backfill.yml -f versions="tlc@1.7.4 tlc@1.7.3"
 ```
 
 This is for TLC and Apalache, whose archives carry a Java runtime. A job
-packages up to 20 versions for one target. Each archive is smoke-tested as any
+packages up to 20 versions for one target, and a release takes at most 10
+versions of Apalache. Each archive is smoke-tested as any
 other. A version that fails stays out, and the rest are published in a `backfill-<date>` release, which is never
 the latest. The workflow then dispatches a release, so that the latest
 `versions.json` lists them.
