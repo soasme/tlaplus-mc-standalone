@@ -84,9 +84,9 @@ jobs:
     if: needs.plan.outputs.matrix != '[]'
     strategy:
       fail-fast: false
-      # One run of all 24 checkers is some 90 jobs; at most 8 of them hold hosted runners at once,
+      # One run of all 24 checkers is some 90 jobs; at most 5 of them hold hosted runners at once,
       # so that a release here does not queue Manyan's publish jobs behind it.
-      max-parallel: 8
+      max-parallel: 5
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.checker }} ${{ matrix.target }}

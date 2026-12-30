@@ -65,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       # Releases and pull requests come first.
-      max-parallel: 10
+      max-parallel: 5
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.checker }} ${{ matrix.version }} ${{ matrix.target }}
