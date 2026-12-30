@@ -1,0 +1,174 @@
+name: backfill
+
+# Publishes upstream versions beside the current pins, in a release that is never
+# the latest one: the older ones that backfill.json pins, or, with none named,
+# the build that TLC's rolling release holds today.
+on:
+  schedule:
+    - cron: "37 7 * * *" # daily
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: >-
+          What to publish, as "checker@version", space-separated (TLC's rolling
+          build when empty)
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backfill
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      pins: ${{ steps.plan.outputs.pins }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          WANTED: ${{ inputs.versions }}
+        run: |
+          tag=
+          if [[ -z $WANTED ]]; then
+            WANTED=$(python3 scripts/backfill.py snapshot --keep jar)
+            # One release a commit, named for it, so that it is published once.
+            if [[ -n $WANTED ]]; then
+              tag=tlc-$(jq -r --arg v "${WANTED#tlc@}" '.tlc[$v].commit[:12]' backfill.json)
+            fi
+          fi
+          matrix=$(python3 scripts/backfill.py plan "$WANTED")
+          {
+            echo "matrix=$matrix"
+            echo "tag=$tag"
+            if [[ -n $tag ]]; then echo "pins=$(jq -c '{tlc: .tlc | with_entries(select(.value.snapshot))}' backfill.json)"; fi
+          } >> "$GITHUB_OUTPUT"
+      # Upstream may replace the jar before a runner is free: build from this copy.
+      - if: steps.plan.outputs.tag != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rolling-jar
+          path: jar/tla2tools.jar
+          retention-days: 3
+          if-no-files-found: error
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    strategy:
+      fail-fast: false
+      # Releases and pull requests come first.
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.checker }} ${{ matrix.target }} ${{ matrix.part }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # A rolling build is pinned in the plan job only, not in the repository.
+      - if: needs.plan.outputs.tag != ''
+        env:
+          PINS: ${{ needs.plan.outputs.pins }}
+        run: printf '%s\n' "$PINS" > backfill.json
+      - if: needs.plan.outputs.tag != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: rolling-jar
+          path: jar
+      - if: needs.plan.outputs.tag != ''
+        run: |
+          jq --arg url "file://$PWD/jar/tla2tools.jar" '.tlc[].download[].url = $url' backfill.json > pins.json
+          mv pins.json backfill.json
+      - if: matrix.toolchain == 'java'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: zulu
+          java-version: "21"
+          java-package: jre
+      - if: matrix.toolchain == 'java'
+        run: echo "JRE=$JAVA_HOME" >> "$GITHUB_ENV"
+      # One version that fails does not stop the others; the job fails after them all.
+      - env:
+          CHECKER: ${{ matrix.checker }}
+          VERSIONS: ${{ matrix.versions }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          failed=
+          cp manifest.json "$RUNNER_TEMP/manifest.json"
+          for version in $VERSIONS; do
+            cp "$RUNNER_TEMP/manifest.json" manifest.json
+            echo "::group::$CHECKER@$version"
+            if ! { python3 scripts/backfill.py apply "$CHECKER" "$version" &&
+              python3 scripts/mc.py clone "$CHECKER" &&
+              python3 scripts/mc.py build "$CHECKER" "$TARGET"; }; then
+              failed="$failed $version"
+              # mc.py writes the .json of an archive only once it passed.
+              rm -f "dist/$CHECKER-$version-$TARGET.tar.gz"
+            fi
+            echo "::endgroup::"
+          done
+          if [[ $failed ]]; then
+            echo "::error::not packaged for $TARGET:$failed" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: "!cancelled()"
+        with:
+          name: archive-${{ matrix.checker }}-${{ matrix.target }}-${{ matrix.part }}
+          path: |
+            dist/*.tar.gz
+            dist/*.json
+          compression-level: 0
+          retention-days: 3
+
+  # A version that failed stays out; the rest of the batch is published. A rolling
+  # build has one release, so it waits for every target.
+  release:
+    needs: [plan, build]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.plan.result == 'success' && needs.plan.outputs.matrix != '[]' &&
+      (needs.plan.outputs.tag == '' || needs.build.result == 'success')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: archive-*
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROLLING_TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          day=$(date -u +%Y%m%d)
+          tag=${ROLLING_TAG:-backfill-$day} n=1
+          while [[ -z $ROLLING_TAG ]] && { gh release view "$tag" >/dev/null 2>&1 ||
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; }; do
+            tag=backfill-$day.$n n=$((n + 1))
+          done
+          python3 scripts/mc.py index --backfill "$tag" dist
+          gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" --title "$tag" \
+            --notes "Upstream versions beside the current pins. index.json lists the files."
+          gh release edit "$tag" --draft=false --latest=false
+      # versions.json of the latest release is what clients read, so one more
+      # release has to list this one.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml -R "$GITHUB_REPOSITORY" --ref main -f release=true

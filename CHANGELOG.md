@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `registry.json` points at the release files of the native checkers' older versions, in place of packaging them. Linux entries name their `glibc` floor.
+- `registry.json` names the current version of each checker in `latest`, and lists the build to take last.
+- Keep each build of TLC's rolling `v1.8.0` release, as `tlc@1.8.0-g<commit>`. `tlc` and `tlc@1.8.0` mean what they did.
+- Publish older upstream versions, which `backfill.json` pins, starting with TLC 1.7.x.
+- A release copies the archive of a checker that did not change since the previous one, instead of building it again.
+- The upstream pins are the `commit` fields of `manifest.json`, in place of submodules.
 - Publish `registry.json`, every build of every checker with its URL and SHA-256, our own and upstream's. It only grows.
 - Pack the release files of an upstream that publishes them, and build the source only for the other targets.
 - Build at most 8 jobs at once, and drop the push run of a commit that a release builds too, so that a release does not hold every hosted runner.

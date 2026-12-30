@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -42,13 +43,14 @@ def test_version(tmp_path: Path) -> None:
 
 def test_changed_checkers() -> None:
     old = {"tlc": {}, "tlx": {}}
-    assert mc.changed_checkers(["upstream/tlx", "README.md"], old, old) == ["tlx"]
+    assert mc.changed_checkers(["recipes/tlx.sh", "README.md"], old, old) == ["tlx"]
     assert mc.changed_checkers(["recipes/tlc.sh"], old, old) == ["tlc"]
     assert mc.changed_checkers(["README.md"], old, old) == []
-    assert mc.changed_checkers([".gitmodules"], old, old) == []
     assert mc.changed_checkers(["registry.json", "scripts/registry.py"], old, old) == []
-    assert mc.changed_checkers([".gitmodules", "upstream/tlx"], old, old) == ["tlx"]
-    assert mc.changed_checkers(["scripts/mc.py"], old, old) == ["tlc", "tlx"]
+    assert mc.changed_checkers(["scripts/mc.py"], old, old, shared=False) == []
+    # A shared path builds a sample of the checkers, and what else changed.
+    both = old | {"manyan": {}}
+    assert mc.changed_checkers(["scripts/mc.py", "recipes/tlx.sh"], both, both) == ["tlx", "manyan"]
     new = old | {"tlx": {"version": "v2"}}
     assert mc.changed_checkers(["manifest.json"], old, new) == ["tlx"]
 
@@ -111,8 +113,7 @@ def test_manifest() -> None:
         assert (mc.ROOT / "recipes" / f"{checker_id}.sh").is_file() == needs_recipe, checker_id
         assert set(checker["targets"]) <= set(mc.RUNNERS)
         assert set(checker["smoke"]) == {"pass", "violation"}
-    gitmodules = (mc.ROOT / ".gitmodules").read_text()
-    assert gitmodules.count("[submodule ") == len(mc.manifest())
+        assert len(checker["commit"]) == 40, checker_id
 
 
 def test_index(tmp_path: Path) -> None:
@@ -322,3 +323,89 @@ def test_crate_licenses_lock_only_a_committed_lock_file(tmp_path, monkeypatch):
     (tmp_path / "Cargo.lock").touch()
     mc.copy_crate_licenses(tmp_path, tmp_path / "licenses")
     assert "--locked" in commands[-1]
+
+
+def test_since(monkeypatch: pytest.MonkeyPatch) -> None:
+    old = {"a": {"commit": "1"}, "b": {"commit": "1"}, "c": {"commit": "1"}}
+    new = old | {"a": {"commit": "2"}}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: old if rev else new)
+    monkeypatch.setattr(mc, "git", lambda repo, *args: "manifest.json\nrecipes/b.sh\nscripts/mc.py")
+    assert mc.since("20260101", "") == "a b"
+    assert mc.since("20260101", "c a") == "a b c"
+    assert mc.since("20260101", "all") == "a b c"
+
+
+def test_reuse(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    published = tmp_path / "published"
+    published.mkdir()
+    out = tmp_path / "dist"
+    out.mkdir()
+    info = json.dumps({"checker": "c", "target": "linux-x86_64", "commit": "1"}).encode()
+    archive = published / "c-1-linux-x86_64.tar.gz"
+    with tarfile.open(archive, "w:gz") as tar:
+        member = tarfile.TarInfo("c/checker.json")
+        member.size = len(info)
+        tar.addfile(member, io.BytesIO(info))
+    (published / "c-1-source.tar.gz").write_bytes(b"source")
+    artifact = {"checker": "c", "version": "1", "target": "linux-x86_64"}
+    artifact |= {"url": archive.name, "sha256": mc.sha256(archive)}
+    assets = [{"name": p.name, "url": p.name} for p in published.iterdir()]
+    found = {"index.json": {"artifacts": [artifact]}, "manifest.json": {"c": {"commit": "1"}}}
+    checkers: dict[str, dict] = {"c": {"commit": "1", "targets": ["linux-x86_64"]}}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: checkers)
+    asked = []
+    monkeypatch.setattr(mc, "asset", lambda tag, name: asked.append(tag) or found[name])
+    monkeypatch.setattr(mc, "gh", lambda *args: json.dumps({"assets": assets}))
+    monkeypatch.setattr(mc, "download", lambda url, d: Path(shutil.copy(published / url, d / url)))
+    mc.reuse("20260101", out)
+    assert (out / "c-1-linux-x86_64.json").read_bytes() == info
+    assert (out / "c-1-source.tar.gz").read_bytes() == b"source"
+    monkeypatch.setattr(mc, "KEPT", {"c": "20251231"})
+    mc.reuse("20260101", tmp_path / "kept")
+    assert asked[-1] == "20251231"
+    checkers["c"]["commit"] = "2"
+    with pytest.raises(SystemExit, match="not built"):
+        mc.reuse("20260101", tmp_path / "published")
+    # A pointed target keeps the archive it has until the pin moves, then has none.
+    checkers["c"]["download"] = {"linux-x86_64": {"point": True}}
+    mc.reuse("20260101", tmp_path / "moved")
+    assert not list((tmp_path / "moved").iterdir())
+    checkers["c"]["commit"] = "1"
+    mc.reuse("20260101", tmp_path / "same")
+    assert (tmp_path / "same" / "c-1-linux-x86_64.json").is_file()
+
+
+def test_pointed_target_is_not_built(monkeypatch: pytest.MonkeyPatch) -> None:
+    pointer = {"url": "u/{tag}", "sha256": "a", "point": True}
+    checker = {"toolchain": "rust", "targets": ["linux-x86_64", "macos-arm64"]}
+    old = {"c": checker}
+    new = {"c": checker | {"download": {"linux-x86_64": pointer}}}
+    monkeypatch.setattr(mc, "manifest", lambda rev=None: old if rev else new)
+    assert [m["target"] for m in mc.plan(None, "", "")] == ["macos-arm64"]
+    # Pointing a target, or a new hash of its file, rebuilds nothing.
+    assert mc.changed_checkers(["manifest.json"], old, new) == []
+    pinned = {"c": new["c"] | {"commit": "1"}}
+    moved = {"c": new["c"] | {"commit": "2"}}
+    assert mc.changed_checkers(["manifest.json"], pinned, moved) == ["c"]
+
+
+def test_unlisted_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    entry = {"checker": "c", "version": "1", "target": "t", "sha256": "a"}
+    (tmp_path / "registry.json").write_text(json.dumps({"artifacts": [entry]}))
+    served = {"versions.json": {}, "registry.json": {"artifacts": [entry]}}
+    listed = [{"tagName": "1", "isLatest": True}]
+    monkeypatch.setattr(mc, "ROOT", tmp_path)
+    monkeypatch.setattr(mc, "gh", lambda *args: json.dumps(listed))
+    monkeypatch.setattr(mc, "asset", lambda tag, name: served[name])
+    monkeypatch.setattr(mc, "listed_releases", lambda versions: {"1"})
+    assert mc.unlisted() == []
+    served["registry.json"] = {"artifacts": []}
+    assert mc.unlisted() == ["registry.json"]
+
+
+def test_shared_change_builds_a_sample(monkeypatch: pytest.MonkeyPatch) -> None:
+    new = {c: {"commit": "2"} for c in ["apalache", "manyan", "tla-mc", "tlx"]}
+    old: dict[str, dict] = {c: {} for c in new}  # from before the manifest held commits
+    paths = ["manifest.json", "scripts/mc.py"]
+    assert mc.changed_checkers(paths, old, new) == ["apalache", "manyan", "tla-mc"]
+    assert mc.changed_checkers(paths, old, new, shared=False) == []

@@ -94,11 +94,12 @@ held commit does. It goes away in a release made after a Manyan that reads
 
 Every build of every checker, at a URL that serves it: one of our release assets,
 or an upstream's own release file. It only grows: a listed build is never changed
-or removed. The repository holds it, and each release has a copy.
+or removed, though the order may change. The repository holds it, and each release has a copy.
 
 ```json
 {
   "format": 1,
+  "latest": {"manyan": "0.38.0"},
   "artifacts": [
     {
       "checker": "manyan",
@@ -117,7 +118,12 @@ or removed. The repository holds it, and each release has a copy.
 
 `format` is `tar.gz`, or `binary` when the file is the program. `path` is the
 program in the archive, and is empty for a `binary`. `run` is its arguments. A
-version can have more than one build for a target: the last one is the newest.
+version can have more than one build for a target: take the last one. `latest`
+names the version of each checker to take when none is asked for.
+
+`glibc`, on a Linux entry that points at an upstream file, is the oldest glibc
+that the program runs on; an entry without it says nothing about glibc. A client
+on an older system cannot run it.
 
 An upstream file is listed only when its program runs as it is. It comes with
 what the upstream ships, so it may lack the `licenses/` of our own archive.

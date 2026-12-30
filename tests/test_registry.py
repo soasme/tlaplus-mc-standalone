@@ -75,3 +75,72 @@ def test_upstream(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     fetched["sha256"] = "0" * 64
     with pytest.raises(SystemExit, match="not 000"):
         registry.upstream("c", checker, set())
+
+
+# What each TLC name installs: the archives of release 20261229, and of the one
+# release of a121004. Projects pin these, so a change here breaks them.
+TLC_NAMES = {
+    "1.8.0": {
+        "linux-arm64": "35c530ec3076aeed986e3481cb855bc5d221de44fa735fae7e0f80daea59a01b",
+        "linux-x86_64": "fa0ade45bdd7ed2f03b18ccefc4eaa6dea24e31ce02434610b1b6f189ebc63ff",
+        "macos-arm64": "ffc29a4d238ef67da5200d15ac86e95f9aedb66098cd0f7163bf3aad67cc89b1",
+        "macos-x86_64": "a984b732bb507fb06216c4d48d28e5ec2901ed9bfe709dca07ffe18aec88c348",
+    },
+    "1.8.0-ga121004": {
+        "linux-arm64": "075e394778557b41ad7e99b484caf9b9672b13aeefe6bf2ba159d167bf46ca8e",
+        "linux-x86_64": "7acfbfc86da6d97ad4138a6ee32fd6ed88e75c19382f27ca6e6b6265d520e3d9",
+        "macos-arm64": "4cda449f8529be3a315f3f5845f5c4eebc081a59930ecd014d1916141800f135",
+        "macos-x86_64": "2855b3641fde7d8077f8b63daf0547364f0a3fc50c4c8a5a621b845347b45706",
+    },
+    "1.8.0-pre+26dcc43": {
+        "linux-arm64": "35c530ec3076aeed986e3481cb855bc5d221de44fa735fae7e0f80daea59a01b",
+        "linux-x86_64": "fa0ade45bdd7ed2f03b18ccefc4eaa6dea24e31ce02434610b1b6f189ebc63ff",
+        "macos-arm64": "ffc29a4d238ef67da5200d15ac86e95f9aedb66098cd0f7163bf3aad67cc89b1",
+        "macos-x86_64": "a984b732bb507fb06216c4d48d28e5ec2901ed9bfe709dca07ffe18aec88c348",
+    },
+}
+
+
+def test_old_names_keep_their_archives() -> None:
+    for release in ("20261229", "tlc-a121004b223a"):
+        served: dict[str, dict[str, str]] = {}
+        for a in registry.load():
+            if a["checker"] == "tlc" and f"/download/{release}/" in a["url"]:
+                served.setdefault(a["version"], {})[a["target"]] = a["sha256"]
+        assert served == {name: TLC_NAMES[name] for name in served}
+    assert mc.KEPT["tlc"] == "20261229"
+
+
+def test_recommend() -> None:
+    def entry(version: str, sha: str, url: str) -> dict:
+        return {"checker": "c", "version": version, "target": "t", "sha256": sha, "url": url}
+
+    ours = registry.OURS + "releases/download/"
+    served = entry("2", "a", ours + "1/c")
+    rebuilt = entry("2", "b", ours + "2/c")
+    pointer = entry("2", "c", "https://upstream/c")
+    older = entry("1", "d", ours + "backfill-1/c")
+    index = {"artifacts": [served, served | {"version": "two", "alias_of": "2"}]}
+    latest, order = registry.recommend([served, rebuilt, pointer, older], index)
+    assert latest == {"c": "2"}
+    assert order == [pointer, rebuilt, older, served]
+
+
+def test_schema() -> None:
+    good = {"checker": "c", "version": "1", "target": "linux-x86_64", "url": "https://u/c"}
+    entry: dict = good | {
+        "sha256": "a" * 64,
+        "format": "tar.gz",
+        "path": "c/c",
+        "run": ["{module}"],
+    }
+    assert registry.schema(entry | {"glibc": "2.39"}) == []
+    assert registry.schema({k: v for k, v in entry.items() if k != "url"}) != []
+    wrong = [{"format": "zip"}, {"path": ""}, {"path": "../c"}, {"glibc": "2"}, {"commit": None}]
+    wrong += [{"target": "macos-arm64", "glibc": "2.39"}, {"url": "http://u/c"}]
+    for change in wrong:
+        assert registry.schema(entry | change), change
+
+
+def test_registry_follows_the_schema() -> None:
+    assert [e for a in registry.load() for e in registry.schema(a)] == []

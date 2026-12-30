@@ -1,3 +1,4 @@
 /dist/
+/upstream/
 /.venv/
 __pycache__/

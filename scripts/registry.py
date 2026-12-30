@@ -8,6 +8,7 @@ registry.py verify [BASE]
 
 import argparse
 import json
+import re
 import subprocess
 import tarfile
 import tempfile
@@ -33,7 +34,12 @@ def hosted(index: dict, resolved: dict) -> list[dict]:
     """The entries of one of our releases, from its index.json and manifest.json."""
     return [
         {k: a[k] for k in ("checker", "version", "target")}
-        | {"commit": resolved[a["checker"]]["commit"], "url": a["url"], "sha256": a["sha256"]}
+        # A backfill holds versions of several commits, which its index names.
+        | {
+            "commit": a.get("commit") or resolved[a["checker"]]["commit"],
+            "url": a["url"],
+            "sha256": a["sha256"],
+        }
         | {"format": "tar.gz", "path": f"{a['checker']}/bin/{a['checker']}"}
         | {"run": resolved[a["checker"]]["run"]}
         for a in index["artifacts"]
@@ -49,6 +55,19 @@ def add(artifacts: list[dict], found: list[dict]) -> None:
         if (key := tuple(a[k] for k in keys)) not in known:
             known.add(key)
             artifacts.append(a)
+
+
+def recommend(artifacts: list[dict], index: dict) -> tuple[dict, list[dict]]:
+    """What a client with no pin takes: the version of each checker that the latest
+    release's index.json serves, and the artifacts ordered so that the last entry of
+    a checker, version and target is that release's build, else one of ours."""
+    keys = ("checker", "version", "target", "sha256")
+    served = {tuple(a[k] for k in keys) for a in index["artifacts"]}
+    latest = {a["checker"]: a["version"] for a in index["artifacts"] if "alias_of" not in a}
+    order = sorted(
+        artifacts, key=lambda a: (tuple(a[k] for k in keys) in served, a["url"].startswith(OURS))
+    )
+    return dict(sorted(latest.items())), order
 
 
 def member(archive: Path, program: str) -> str:
@@ -69,7 +88,8 @@ def upstream(checker_id: str, checker: dict, listed: set[str]) -> list[dict]:
     for target, url in urls.items():
         entry = checker["download"][target]
         program = entry.get("program") or entry.get("upstream_program")
-        if not program or url in listed:
+        # point.py lists a pointed target, after a smoke test.
+        if not program or url in listed or entry.get("point"):
             continue
         with tempfile.TemporaryDirectory() as tmp:
             got = mc.download(url, Path(tmp))
@@ -119,10 +139,44 @@ def update(directory: Path | None) -> None:
         add(artifacts, hosted(index, resolved))
     for checker_id, checker in mc.manifest().items():
         add(artifacts, upstream(checker_id, checker, listed))
-    out = (directory or mc.ROOT) / "registry.json"
+    if not directory:
+        current = json.loads(mc.gh("release", "view", "--json", "tagName"))["tagName"]
+        index = mc.asset(current, "index.json")
+    write(artifacts, index, (directory or mc.ROOT) / "registry.json")
+
+
+def write(artifacts: list[dict], index: dict, out: Path) -> None:
+    """Writes the registry, with index.json of the latest release deciding its order."""
+    latest, artifacts = recommend(artifacts, index)
     # One build a line, so that a diff shows which were added.
     lines = ",\n".join(f"    {json.dumps(a)}" for a in artifacts)
-    out.write_text(f'{{\n  "format": 1,\n  "artifacts": [\n{lines}\n  ]\n}}\n')
+    out.write_text(
+        f'{{\n  "format": 1,\n  "latest": {json.dumps(latest)},\n  "artifacts": [\n{lines}\n  ]\n}}\n'
+    )
+
+
+TARGETS = [*mc.RUNNERS, "any"]
+
+
+def schema(a: dict) -> list[str]:
+    """What an entry lacks of the backend registry's page (soasme/manyan,
+    docs/backend-registry.md)."""
+    strings = ("checker", "version", "target", "url", "sha256", "format", "path")
+    if missing := [k for k in strings if not isinstance(a.get(k), str)]:
+        return [f"{a.get('url')}: no {' '.join(missing)}"]
+    run = a.get("run")
+    wrong = {
+        "target": a["target"] not in TARGETS,
+        "url": not a["url"].startswith("https://"),
+        "sha256": not re.fullmatch("[0-9a-f]{64}", a["sha256"]),
+        "format": a["format"] not in ("tar.gz", "binary", "file"),
+        "path": bool(a["path"]) != (a["format"] == "tar.gz") or ".." in a["path"].split("/"),
+        "run": not isinstance(run, list) or not all(isinstance(x, str) for x in run),
+        "glibc": "glibc" in a
+        and (not a["target"].startswith("linux") or not re.fullmatch(r"\d+\.\d+", str(a["glibc"]))),
+        "commit": "commit" in a and not isinstance(a["commit"], str),
+    }
+    return [f"{a['url']}: bad {k}" for k, bad in wrong.items() if bad]
 
 
 def changes(old: list[dict], new: list[dict]) -> list[str]:
@@ -135,7 +189,9 @@ def changes(old: list[dict], new: list[dict]) -> list[str]:
 
 
 def check(base: str) -> None:
-    if errors := changes(load(mc.git(mc.ROOT, "merge-base", base, "HEAD")), load()):
+    new = load()
+    errors = changes(load(mc.git(mc.ROOT, "merge-base", base, "HEAD")), new)
+    if errors := errors + [e for a in new for e in schema(a)]:
         raise SystemExit("\n".join(errors))
 
 

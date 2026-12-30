@@ -1,0 +1,4 @@
+# Runner images newer than the actionlint that check.yml pins.
+self-hosted-runner:
+  labels:
+    - macos-15-intel

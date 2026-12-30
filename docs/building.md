@@ -7,7 +7,7 @@
 ```sh
 git clone https://github.com/soasme/tlaplus-mc-standalone
 cd tlaplus-mc-standalone
-git submodule update --init upstream/manyan
+python3 scripts/mc.py clone manyan
 uv run scripts/mc.py build manyan macos-arm64
 ```
 
@@ -25,7 +25,7 @@ gh workflow run build.yml -f checkers=irontla -f targets=linux-x86_64
 ## What a build does
 
 1. Takes the version from `version` in `manifest.json`, and fails if the
-   submodule is not at that tag's commit. With no `version`, it derives one from
+   clone is not at that tag's commit. With no `version`, it derives one from
    the commit.
 2. For a target under `download`, fetches that upstream release file and checks
    its SHA-256. With `program`, it copies that program and the license files
@@ -40,8 +40,8 @@ gh workflow run build.yml -f checkers=irontla -f targets=linux-x86_64
 ## Add a checker
 
 1. Check that its license allows redistribution.
-2. Add the upstream as a submodule:
-   `git submodule add <url> upstream/<checker>`.
+2. Set `commit` to the upstream commit to build, then clone it:
+   `python3 scripts/mc.py clone <checker>`.
 3. If the upstream publishes release files, list them under `download`. For a
    target without one, write `recipes/<checker>.sh`. It builds `$SRC` and writes
    the program to `$PKG/bin/<checker>`. It also gets `$TARGET` and `$VERSION`.
@@ -59,7 +59,8 @@ A `manifest.json` entry has these fields.
 | `license` | An SPDX expression, or `LicenseRef-...` for a custom license |
 | `toolchain` | What the workflow installs: `java`, `rust`, `go`, `node`, `graalvm` or another |
 | `tag` | The glob of release tags, such as `v*` |
-| `version` | The release tag the submodule is pinned at. Absent for an upstream with no release tag |
+| `version` | The release tag of `commit`. Absent for an upstream with no release tag |
+| `commit` | The upstream commit that is built |
 | `held` | In place of `version`, the version of a pin that `bump` leaves alone: it ends with `+` and the commit |
 | `prereleases` | `true` to also pin tags such as `v1.0.0-rc1` |
 | `targets` | The targets to publish |
@@ -75,8 +76,9 @@ the file, under the file's one directory if it has one, or `.` when the file is
 the program. Without `program`, the recipe unpacks `$DOWNLOAD`.
 
 A Linux program from upstream may need glibc 2.34 at most, as the built ones do.
-The build fails on a newer one: remove that target from `download`, and write a
-recipe that builds it.
+The build fails on a newer one. Mark that target `"point": true`: nothing builds
+it, and `registry.json` points at the upstream file and names the glibc it needs
+(see [releasing](releasing.md#upstreams-own-files)).
 
 ## Upstream updates
 

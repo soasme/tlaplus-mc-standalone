@@ -5,6 +5,8 @@
     "license": "MIT",
     "toolchain": "java",
     "tag": "v*",
+    "held": "1.8.0-pre+26dcc43",
+    "commit": "26dcc43cbc0e548681f88be15b128929cda2c706",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -22,7 +24,6 @@
       "pass": "No error has been found",
       "violation": "Invariant BelowThree is violated"
     },
-    "held": "1.8.0-pre+26dcc43",
     "aliases": [
       "1.8.0"
     ]
@@ -34,6 +35,7 @@
     "toolchain": "java",
     "tag": "v*",
     "version": "v0.63.0",
+    "commit": "67b8ec69d8b3d702ed9afcf6a4a086fe0ab3cb5f",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -76,6 +78,7 @@
     "toolchain": "c",
     "tag": "v*",
     "version": "v0.38.2",
+    "commit": "dfffbf1244656137db61029758a6ca32bcaa7fd1",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -121,6 +124,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.4.14",
+    "commit": "2ac4793c49a5c90adf77b3951b0ef61733040488",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -166,6 +170,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.4.0",
+    "commit": "02b691a3961cffe47ab98dc56461da3fd1e48468",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -200,6 +205,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.24.12",
+    "commit": "4bc7c52f9dd5fd5910e2e899f4e505f808f78f0a",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -235,6 +241,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.4.0",
+    "commit": "67b6b00dcc2d50fd059a29d8ca277471787706e9",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -283,6 +290,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.9.0",
+    "commit": "69a3df9bc0553b8391c3c30bd671b19daa40018f",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -318,6 +326,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.3.0",
+    "commit": "eeb29b6e7cf195013e6b4ef19a3a083e58daac65",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -365,6 +374,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.2.1",
+    "commit": "cdc4547a728a66e8eb58df7907074226900810b1",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -408,6 +418,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.2.1",
+    "commit": "7cf66ed850ed232f4a463154eb576db7186a2326",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -444,6 +455,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.7.0",
+    "commit": "cf4fed28ab6d737cb3133576352219f4a1b85a98",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -474,6 +486,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.0.2",
+    "commit": "5c63f22276672d87decebd23770592e9306fad9f",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -517,6 +530,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.4.4",
+    "commit": "f14284349972d654c61bed8b42ba8c4b34cbf01f",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -542,6 +556,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v1.2.34",
+    "commit": "ff7ce8f247a6a660fe746108c84b45b673fad3fd",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -571,6 +586,7 @@
     "toolchain": "rust",
     "tag": "v*",
     "version": "v0.4.2",
+    "commit": "ace09df51c9ea572ecae7872123df71475c44ef4",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -602,6 +618,7 @@
     "toolchain": "go",
     "tag": "v*",
     "version": "v0.2.4",
+    "commit": "9af20734093aae455bae6fb24e5355682fc3d103",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -627,6 +644,7 @@
     "toolchain": "graalvm",
     "tag": "v*",
     "version": "v2026.12.24.195643",
+    "commit": "64195d291497e81aec7b6d53f7dd34946e78a2b3",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -668,6 +686,7 @@
     "toolchain": "llvm",
     "tag": "v*",
     "version": "v1.6.2",
+    "commit": "1193e721ad3c70204bdfa1f80d36f35a36612196",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -707,6 +726,7 @@
     },
     "tag": "tla@*",
     "version": "tla@0.0.37",
+    "commit": "633b68c5d81229291b8bdc3a789d69e9afbbefa4",
     "download": {
       "linux-x86_64": {
         "url": "https://registry.npmjs.org/tla/-/tla-{version}.tgz",
@@ -733,6 +753,7 @@
     "toolchain": "lean",
     "tag": "v*",
     "version": "v0.1.0",
+    "commit": "8500497f764b05c36fa4624c634e671b7adcd7e9",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -757,6 +778,7 @@
     "license": "Apache-2.0",
     "toolchain": "moonbit",
     "tag": "v*",
+    "commit": "cb194a4ab6ab29e92c92d428e4050ab94264dc77",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -780,6 +802,7 @@
     "toolchain": "swift",
     "tag": "v*",
     "version": "v1.1.21",
+    "commit": "cc1cd89a3d494ec76aacd816cdcd38e7ad3e1545",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -801,6 +824,7 @@
     "license": "MIT",
     "toolchain": "java",
     "tag": "v*",
+    "commit": "32678ceabf143a139000216c48bd2a28e99dd7fd",
     "targets": [
       "linux-x86_64",
       "linux-arm64"
@@ -822,6 +846,7 @@
     "toolchain": "blood",
     "tag": "v*",
     "version": "v1.19.0",
+    "commit": "6666c7846ee44e381e1743c70f9ba563f821a096",
     "targets": [
       "linux-x86_64"
     ],

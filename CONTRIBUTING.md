@@ -11,8 +11,6 @@ git clone https://github.com/soasme/tlaplus-mc-standalone
 cd tlaplus-mc-standalone
 ```
 
-Submodules are large. Initialize only the ones you build.
-
 ## Check a change
 
 ```sh

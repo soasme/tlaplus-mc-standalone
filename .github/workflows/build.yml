@@ -18,6 +18,9 @@ on:
         description: Publish a release (needs all checkers and targets)
         type: boolean
         default: false
+      rebuild:
+        description: Checkers that a release builds although unchanged ("all" for every one)
+        default: ""
 
 permissions:
   contents: read
@@ -34,6 +37,8 @@ jobs:
       actions: write
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      previous: ${{ steps.plan.outputs.previous }}
+      unlisted: ${{ steps.plan.outputs.unlisted }}
     steps:
       # The push to main of a commit and a release of the same commit build the same 24
       # checkers. The release stays; the push run of that commit goes, so that the two do not
@@ -58,8 +63,20 @@ jobs:
             (github.ref != 'refs/heads/main' && 'origin/main') || '' }}
           CHECKERS: ${{ inputs.checkers }}
           TARGETS: ${{ inputs.targets }}
+          # A release builds what changed since the latest one, and copies the rest.
+          RELEASE: ${{ github.event_name == 'schedule' || inputs.release }}
+          REBUILD: ${{ inputs.rebuild }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          matrix=$(python3 scripts/mc.py plan --base "$BASE" --checkers "$CHECKERS" --targets "$TARGETS")
+          if [[ $RELEASE == true ]]; then
+            previous=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+            echo "previous=$previous" >> "$GITHUB_OUTPUT"
+            matrix=$(python3 scripts/mc.py plan --release "$previous" --rebuild "$REBUILD")
+            unlisted=$(python3 scripts/mc.py unlisted)
+            echo "unlisted=$unlisted" >> "$GITHUB_OUTPUT"
+          else
+            matrix=$(python3 scripts/mc.py plan --base "$BASE" --checkers "$CHECKERS" --targets "$TARGETS")
+          fi
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   build:
@@ -67,9 +84,9 @@ jobs:
     if: needs.plan.outputs.matrix != '[]'
     strategy:
       fail-fast: false
-      # One run of all 24 checkers is some 90 jobs; at most 8 of them hold hosted runners at once,
+      # One run of all 24 checkers is some 90 jobs; at most 5 of them hold hosted runners at once,
       # so that a release here does not queue Manyan's publish jobs behind it.
-      max-parallel: 8
+      max-parallel: 5
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.checker }} ${{ matrix.target }}
@@ -79,8 +96,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      # With its whole history: the version comes from `git describe`.
-      - run: git submodule update --init "upstream/${{ matrix.checker }}"
+      - run: python3 scripts/mc.py clone "${{ matrix.checker }}"
       - if: matrix.toolchain == 'java'
         id: jre
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
@@ -162,9 +178,14 @@ jobs:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: gh pr edit "$BRANCH" -R "$GITHUB_REPOSITORY" --add-label bump-failed
 
+  # With nothing to build, a release still goes out when versions.json lacks one,
+  # such as a backfill: releases are immutable, so only a new one can list it.
   release:
-    needs: build
+    needs: [plan, build]
     if: >-
+      !cancelled() && needs.plan.result == 'success' &&
+      (needs.build.result == 'success' ||
+       (needs.build.result == 'skipped' && needs.plan.outputs.unlisted != '')) &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' ||
        (inputs.release && inputs.checkers == '' && inputs.targets == ''))
@@ -182,7 +203,9 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ needs.plan.outputs.previous }}
         run: |
+          python3 scripts/mc.py reuse "$PREVIOUS" dist
           day=$(date -u +%Y%m%d)
           tag=$day n=1
           # A deleted release's tag stays, and an immutable one cannot be used again.
