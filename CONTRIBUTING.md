@@ -19,10 +19,18 @@ uv run ruff format --check
 uv run ty check
 uv run pytest
 actionlint
-shellcheck recipes/*.sh
+shellcheck recipes/*.sh wrappers/*.sh
 ```
 
-CI runs the same commands.
+CI runs the same commands. To test the invariant wrappers with real checkers,
+unpack the four release archives under one directory and run:
+
+```sh
+CHECKER_PACKAGES=/path/to/packages uv run pytest tests/test_wrappers.py -v -s
+```
+
+The real-checker tests use #31's Counter/Small reproduction, then check a passing
+model, a parse error and a missing module.
 
 ## Changes
 

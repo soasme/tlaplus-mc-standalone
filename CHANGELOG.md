@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- AemiFormal, moon-tla, tla-rs and TLA++ exit 12 when their output confirms an invariant violation.
+
 - `registry.json` says in `skipped` why a version is not listed.
 - `registry.json` points at the release files of the native checkers' older versions, in place of packaging them. Linux entries name their `glibc` floor.
 - `registry.json` names the current version of each checker in `latest`, and lists the build to take last.

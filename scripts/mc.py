@@ -37,7 +37,7 @@ RUNNERS = {
     "macos-x86_64": "macos-15-intel",
 }
 # A change under one of these rebuilds only that checker; under any other, SAMPLE.
-PER_CHECKER = re.compile(r"^recipes/([^/]+)\.sh$")
+PER_CHECKER = re.compile(r"^(?:recipes|wrappers)/([^/]+)\.sh$")
 # A change to these rebuilds nothing: no archive depends on them.
 NO_BUILD = re.compile(
     r"\.md$|^tests/|^(scripts/(registry|backfill|point)\.py|registry\.json|rejected\.json|skipped\.json|backfill\.json|LICENSE|\.shellcheckrc|pyproject\.toml|uv\.lock|\.editorconfig|\.gitignore)$"
@@ -250,7 +250,9 @@ def changed_checkers(paths: list[str], old: dict, new: dict, shared: bool = True
     known = list(new)
     hit = set()
     for path in paths:
-        if path == "manifest.json":
+        if path == "wrappers/violation-exit.sh":
+            hit.update(c for c in known if (ROOT / "wrappers" / f"{c}.sh").is_file())
+        elif path == "manifest.json":
             for c in known:
                 before, after = without_pointed(old.get(c)), without_pointed(new[c])
                 # A base from before the manifest held the commits: they are not news.
@@ -369,6 +371,19 @@ def download(url: str, directory: Path) -> Path:
     path = directory / url.rsplit("/", 1)[1]
     curl("-o", str(path), url)
     return path
+
+
+def wrap_program(pkg: Path, checker_id: str) -> None:
+    """Keep the native program beside a launcher that recognizes invariant failures."""
+    wrapper = ROOT / "wrappers" / f"{checker_id}.sh"
+    if not wrapper.is_file():
+        return
+    exe = pkg / "bin" / checker_id
+    exe.rename(exe.with_name(f"{checker_id}-native"))
+    shutil.copy(wrapper, exe)
+    exe.chmod(0o755)
+    (pkg / "lib").mkdir(exist_ok=True)
+    shutil.copy(ROOT / "wrappers" / "violation-exit.sh", pkg / "lib")
 
 
 def take_program(download: Path, program: str, pkg: Path, checker_id: str) -> None:
@@ -527,6 +542,7 @@ def build(checker_id: str, target: str) -> Path:
             )
             subprocess.run(["bash", "-euxo", "pipefail", recipe], check=True, env=env)
     (pkg / "bin" / checker_id).chmod(0o755)
+    wrap_program(pkg, checker_id)
     copy_licenses(src, pkg / "licenses")
     if checker["toolchain"] == "rust":
         copy_crate_licenses(src, pkg / "licenses" / "crates")

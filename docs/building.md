@@ -31,10 +31,13 @@ gh workflow run build.yml -f checkers=irontla -f targets=linux-x86_64
    its SHA-256. With `program`, it copies that program and the license files
    beside it. Otherwise it runs `recipes/<checker>.sh`, which packs the file in
    `$DOWNLOAD` or builds the source.
-3. Copies the upstream license files, and for Rust those of the linked crates.
-4. Writes `checker.json` and packs the archive.
-5. Unpacks the archive elsewhere, with no `JAVA_HOME` and a bare `PATH`.
-6. Checks `smoke/Smoke.tla` with `pass.cfg`, which must succeed, and with
+3. Installs `wrappers/<checker>.sh` when present, keeping the native program
+   beside it as `bin/<checker>-native`. The four invariant wrappers preserve
+   stdout and stderr and return 12 only for exit 1 with a matching violation line.
+4. Copies the upstream license files, and for Rust those of the linked crates.
+5. Writes `checker.json` and packs the archive.
+6. Unpacks the archive elsewhere, with no `JAVA_HOME` and a bare `PATH`.
+7. Checks `smoke/Smoke.tla` with `pass.cfg`, which must succeed, and with
    `violation.cfg`, which must report the violated invariant.
 
 ## Add a checker

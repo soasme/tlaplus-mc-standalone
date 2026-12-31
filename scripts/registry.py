@@ -84,6 +84,8 @@ def member(archive: Path, program: str) -> str:
 def upstream(checker_id: str, checker: dict, listed: set[str]) -> list[dict]:
     """The entries of the pin's upstream release files that run as they are. A
     target that needs more, such as a Java runtime, is only hosted."""
+    if (mc.ROOT / "wrappers" / f"{checker_id}.sh").is_file():
+        return []
     found = []
     urls = mc.release_urls(checker, checker["version"]) if "download" in checker else {}
     for target, url in urls.items():
