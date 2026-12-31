@@ -164,5 +164,12 @@
   {"checker": "aemiformal", "version": "0.3.0", "reason": "upstream attaches no release file, and older versions are not built from source"},
   {"checker": "aemiformal", "version": "0.2.1", "reason": "upstream attaches no release file, and older versions are not built from source"},
   {"checker": "aemiformal", "version": "0.2.0", "reason": "upstream attaches no release file, and older versions are not built from source"},
-  {"checker": "aemiformal", "version": "0.1.0", "reason": "upstream attaches no release file, and older versions are not built from source"}
+  {"checker": "aemiformal", "version": "0.1.0", "reason": "upstream attaches no release file, and older versions are not built from source"},
+  {"checker": "tla-ts", "version": "0.0.9", "reason": "upstream published no npm package for this version, and older versions are not built from source"},
+  {"checker": "tla-ts", "version": "0.0.8", "reason": "upstream published no npm package for this version, and older versions are not built from source"},
+  {"checker": "tla-ts", "version": "0.0.7", "reason": "upstream published no npm package for this version, and older versions are not built from source"},
+  {"checker": "tla-ts", "version": "0.0.6", "reason": "upstream published no npm package for this version, and older versions are not built from source"},
+  {"checker": "tla-ts", "version": "0.0.5", "reason": "upstream published no npm package for this version, and older versions are not built from source"},
+  {"checker": "tla-ts", "version": "0.0.4", "reason": "upstream published no npm package for this version, and older versions are not built from source"},
+  {"checker": "tla-ts", "version": "0.0.3", "reason": "upstream published no npm package for this version, and older versions are not built from source"}
 ]
