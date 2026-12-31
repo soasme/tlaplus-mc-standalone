@@ -30,7 +30,12 @@ CHECKER_PACKAGES=/path/to/packages uv run pytest tests/test_wrappers.py -v -s
 ```
 
 The real-checker tests use #31's Counter/Small reproduction, then check a passing
-model, a parse error and a missing module.
+model, a parse error and a missing module. On Linux, they also send TERM, HUP
+and INT to each running wrapper and verify the checker is reaped and its
+temporary directory is removed. The wrappers use Bash so background checkers
+can retain the default SIGINT behavior. The three native moon-tla signal cases
+are skipped because its runtime blocks TERM, HUP and INT; its wrapper is still
+tested with a sleeping process for all three signals.
 
 ## Changes
 

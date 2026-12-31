@@ -1,7 +1,10 @@
 import os
 import shutil
+import signal
 import subprocess
 import sys
+import time
+from contextlib import suppress
 from pathlib import Path
 
 import pytest
@@ -103,3 +106,87 @@ def test_counter_with_real_checker(tmp_path: Path, checker: str) -> None:
     done = run()
     assert done.returncode not in (0, 12), done.stdout + done.stderr
     print(f"{checker}: missing module exit {done.returncode}")
+
+
+@pytest.mark.parametrize("checker", VIOLATIONS)
+@pytest.mark.parametrize("sig", [signal.SIGTERM, signal.SIGHUP, signal.SIGINT])
+@pytest.mark.parametrize("real", [False, True], ids=["sleep", "native"])
+def test_signal_cleanup(tmp_path: Path, checker: str, sig: int, real: bool) -> None:
+    """Signal only the wrapper: it must reap its checker and remove its scratch files."""
+    if sys.platform != "linux":
+        pytest.skip("uses /proc to wait until the checker has exec'd")
+    pkg = tmp_path / checker
+    if real:
+        if checker == "moon-tla":
+            pytest.skip("moon-tla native runtime blocks TERM, HUP and INT")
+        packages = os.environ.get("CHECKER_PACKAGES")
+        if not packages:
+            pytest.skip("set CHECKER_PACKAGES to run the real checker regression")
+        shutil.copytree(Path(packages) / checker, pkg)
+        engine = pkg / "bin" / "engine"
+        (pkg / "bin" / checker).rename(engine)
+        # A wide graph stays busy without reaching a checker's depth or state limit.
+        (tmp_path / "Counter.tla").write_text(
+            COUNTER.replace("x' = (x + 1) % 5", r"x' \in 0..1999")
+        )
+        (tmp_path / "Counter.cfg").write_text("INIT Init\nNEXT Next\n")
+        values = {
+            "module": "Counter.tla",
+            "config": "Counter.cfg",
+            "tmp": str(tmp_path / "states"),
+        }
+        args = [arg.format(**values) for arg in mc.manifest()[checker]["run"]]
+    else:
+        (pkg / "bin").mkdir(parents=True)
+        engine = Path(shutil.which("sleep") or "/bin/sleep").resolve()
+        args = ["60"]
+    exe = pkg / "bin" / checker
+    # exec preserves the recorded PID, so this observes the actual native process.
+    exe.write_text('#!/bin/sh\nprintf "%s" "$$" > "$PID_FILE"\nexec "$ENGINE" "$@"\n')
+    exe.chmod(0o755)
+    mc.wrap_program(pkg, checker)
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    pid_file = tmp_path / "pid"
+    env = os.environ | {
+        "TMPDIR": str(scratch),
+        "PID_FILE": str(pid_file),
+        "ENGINE": str(engine),
+    }
+    pid = None
+    with (tmp_path / "output").open("w") as output:
+        process = subprocess.Popen(
+            [exe, *args], cwd=tmp_path, env=env, stdout=output, stderr=output
+        )
+        try:
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                assert process.poll() is None, (tmp_path / "output").read_text()
+                if pid_file.exists() and pid_file.read_text():
+                    pid = int(pid_file.read_text())
+                    if Path(f"/proc/{pid}/exe").resolve() == engine:
+                        break
+                time.sleep(0.01)
+            else:
+                pytest.fail("checker did not start")
+            time.sleep(0.1)
+            assert process.poll() is None, (tmp_path / "output").read_text()
+            assert list(scratch.iterdir()), "wrapper did not create its temporary directory"
+            process.send_signal(sig)
+            code = process.wait(timeout=10)
+            with pytest.raises(ProcessLookupError):
+                os.kill(pid, 0)
+            assert list(scratch.iterdir()) == []
+            assert code == 128 + sig
+            print(
+                f"{checker} {'native' if real else 'sleep'} signal {sig}: "
+                f"exit {process.returncode}, checker reaped, scratch empty"
+            )
+        finally:
+            # A broken wrapper must not leave this test's checker behind.
+            if pid is not None:
+                with suppress(ProcessLookupError):
+                    os.kill(pid, signal.SIGKILL)
+            if process.poll() is None:
+                process.kill()
+            process.wait(timeout=10)

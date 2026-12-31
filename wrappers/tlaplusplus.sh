@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 root=$(cd "$(dirname "$0")/.." && pwd)
 checker=tlaplusplus
 violation="^violation=true \([1-9][0-9]* violations found\)$"

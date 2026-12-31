@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Checker wrappers forward TERM, HUP and INT, wait for the checker, and remove temporary files.
+
 - AemiFormal, moon-tla, tla-rs and TLA++ exit 12 when their output confirms an invariant violation.
 
 - `registry.json` says in `skipped` why a version is not listed.

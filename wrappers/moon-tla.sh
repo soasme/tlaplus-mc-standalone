@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 root=$(cd "$(dirname "$0")/.." && pwd)
 checker=moon-tla
 violation="^Status: Invariant [A-Za-z_][A-Za-z_0-9]* is violated$"
