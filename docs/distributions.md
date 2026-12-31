@@ -144,7 +144,8 @@ what the upstream ships, so it may lack the `licenses/` of our own archive.
 
 An entry whose `target` is `any` runs on every system that has the programs its
 `requires` names. tla-ts's older versions are upstream's npm tarballs, and
-require `node`; they need Node 22 or newer.
+require `node>=22`, which a client with
+soasme/manyan#1999 checks before it downloads.
 
 ## TLC's jar
 
