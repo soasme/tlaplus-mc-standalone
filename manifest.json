@@ -801,8 +801,8 @@
     "license": "MIT",
     "toolchain": "swift",
     "tag": "v*",
-    "version": "v1.1.21",
-    "commit": "cc1cd89a3d494ec76aacd816cdcd38e7ad3e1545",
+    "version": "v1.2.0",
+    "commit": "8978c397418524adfe257e10501c4616738dc58e",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
