@@ -142,6 +142,11 @@ on an older system cannot run it.
 An upstream file is listed only when its program runs as it is. It comes with
 what the upstream ships, so it may lack the `licenses/` of our own archive.
 
+An entry whose `target` is `any` runs on every system that has the programs its
+`requires` names. tla-ts's older versions are upstream's npm tarballs, and
+require `node>=22`, which a client with
+soasme/manyan#1999 checks before it downloads.
+
 ## TLC's jar
 
 To run TLC on your own Java (11 or newer), take the plain jar. It is named after
