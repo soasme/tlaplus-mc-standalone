@@ -845,8 +845,8 @@
     "license": "MIT",
     "toolchain": "blood",
     "tag": "v*",
-    "version": "v1.19.0",
-    "commit": "6666c7846ee44e381e1743c70f9ba563f821a096",
+    "version": "v1.37.0",
+    "commit": "4fbb22af392027b7428ff708d613865314e7efa1",
     "targets": [
       "linux-x86_64"
     ],
@@ -865,7 +865,7 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/vjeux/stlaplus/releases/download/{tag}/stla-linux-x86_64.tar.gz",
-        "sha256": "60cefcef2b731ac5425040adfed28d16f511bda5a3ac0948384733655071e019",
+        "sha256": "6dfbd57ed75ec8ca6d66978a7cf36c9b1531a06af4d3379bc27c2df0b5b28326",
         "upstream_program": "stla"
       }
     }
