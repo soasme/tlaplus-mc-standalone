@@ -156,6 +156,8 @@ def test_schema() -> None:
     assert registry.schema({k: v for k, v in entry.items() if k != "url"}) != []
     wrong = [{"format": "zip"}, {"path": ""}, {"path": "../c"}, {"glibc": "2"}, {"commit": None}]
     wrong += [{"target": "macos-arm64", "glibc": "2.39"}, {"url": "http://u/c"}]
+    wrong += [{"requires": "node"}, {"requires": ["no de"]}, {"requires": [1]}]
+    assert registry.schema(entry | {"requires": ["node"], "target": "any"}) == []
     for change in wrong:
         assert registry.schema(entry | change), change
 

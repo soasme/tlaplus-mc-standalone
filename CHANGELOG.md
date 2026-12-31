@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `registry.json` points at upstream's npm tarball for tla-ts 0.0.10 to 0.0.36. It needs Node 22 or newer.
 - `registry.json` says in `skipped` why a version is not listed.
 - `registry.json` points at the release files of the native checkers' older versions, in place of packaging them. Linux entries name their `glibc` floor.
 - `registry.json` names the current version of each checker in `latest`, and lists the build to take last.

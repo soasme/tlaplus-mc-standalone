@@ -190,6 +190,8 @@ def schema(a: dict) -> list[str]:
         "glibc": "glibc" in a
         and (not a["target"].startswith("linux") or not re.fullmatch(r"\d+\.\d+", str(a["glibc"]))),
         "commit": "commit" in a and not isinstance(a["commit"], str),
+        "requires": not isinstance(needs := a.get("requires", []), list)
+        or not all(isinstance(x, str) and re.fullmatch(r"[\w.+-]+", x) for x in needs),
         mc.QUIRK: a.get(mc.QUIRK, 0) != 0,
     }
     return [f"{a['url']}: bad {k}" for k, bad in wrong.items() if bad]
