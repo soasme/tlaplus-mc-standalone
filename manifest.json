@@ -643,8 +643,8 @@
     "license": "MIT",
     "toolchain": "graalvm",
     "tag": "v*",
-    "version": "v2026.12.24.195643",
-    "commit": "64195d291497e81aec7b6d53f7dd34946e78a2b3",
+    "version": "v2026.12.31.001848",
+    "commit": "93d062da68f0461e167e0b1040cd0a94425ca3c1",
     "targets": [
       "linux-x86_64",
       "linux-arm64",
@@ -664,17 +664,17 @@
     "download": {
       "linux-x86_64": {
         "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-linux-amd64.tar.gz",
-        "sha256": "cc9742e82507ffb9888e17927a76fa0afa310e7788d33d6fc75620fbb857096f",
+        "sha256": "8e336f77a3e3c37a294f414294cdaa589ac88f967b76c007564b0e56db2b466f",
         "upstream_program": "tlc"
       },
       "linux-arm64": {
         "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-linux-arm64.tar.gz",
-        "sha256": "1404e1d74405a377cd1e153aa11418e123f6d0daa08915e22f3a7a9774cd8b01",
+        "sha256": "aa84e658f2fb9af62cc4ae8006fb96c109372dc5b50a510f284e456263ff15d0",
         "upstream_program": "tlc"
       },
       "macos-arm64": {
         "url": "https://github.com/yashikota/tlc-static/releases/download/{tag}/tlc-macos-arm64.tar.gz",
-        "sha256": "136f35efac629e967f9fade0c9072995764d8711a29a40adea8024263cf11310",
+        "sha256": "26b63454839da36333bb3106385f3687ab3fa1128e11de3c084f210513c1942d",
         "upstream_program": "tlc"
       }
     }
