@@ -8,6 +8,7 @@
 
 - `registry.json` says in `skipped` why a version is not listed.
 - `registry.json` points at the release files of the native checkers' older versions, in place of packaging them. Linux entries name their `glibc` floor.
+- `registry.json` keeps upstream's release file for a version and system that upstream publishes, and lists a file of ours only where upstream has none.
 - `registry.json` names the current version of each checker in `latest`, and lists the build to take last.
 - Keep each build of TLC's rolling `v1.8.0` release, as `tlc@1.8.0-g<commit>`. `tlc` and `tlc@1.8.0` mean what they did.
 - Publish older upstream versions, which `backfill.json` pins, starting with TLC 1.7.x.

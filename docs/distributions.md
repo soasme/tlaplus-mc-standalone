@@ -96,8 +96,10 @@ held commit does. It goes away in a release made after a Manyan that reads
 ## registry.json
 
 Every build of every checker, at a URL that serves it: one of our release assets,
-or an upstream's own release file. It only grows: a listed build is never changed
-or removed, though the order may change. The repository holds it, and each release has a copy.
+or an upstream's own release file. Where upstream publishes a runnable file for a
+version and system, the registry points at it, not at a copy of ours. It only
+grows: a listed build is never changed or removed, though the order may change.
+A file of ours may go when upstream's file of the same version and system is listed. The repository holds it, and each release has a copy.
 
 ```json
 {

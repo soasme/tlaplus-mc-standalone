@@ -23,12 +23,58 @@ def test_add_keeps_every_build() -> None:
     assert artifacts == [build("r1", "a"), build("r3", "b")]
 
 
+def test_add_points_at_upstream() -> None:
+    mine = registry.OURS + "releases/download/1/"
+    artifacts = [build("https://u/c", "a")]
+    # A build of ours for a version and system that upstream lists adds nothing;
+    # another system or version, and another upstream file, do.
+    found = [
+        build(mine + "c", "b"),
+        build(mine + "c", "b") | {"target": "t2"},
+        build(mine + "c", "b", "2"),
+        build("https://u/c2", "c"),
+    ]
+    registry.add(artifacts, found)
+    assert artifacts == [build("https://u/c", "a"), *found[1:]]
+
+
+def test_update_keeps_upstream(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    mine = registry.OURS + "releases/download/r/"
+    upstream = build("https://u/c", "a") | {"sha256": "a" * 64}
+    index = {"artifacts": [build(mine + "c", "b") | {"sha256": "b" * 64}]}
+    monkeypatch.setattr(mc, "ROOT", tmp_path)
+    monkeypatch.setattr(mc, "manifest", lambda: {"c": {}})
+    monkeypatch.setattr(mc, "gh", lambda *args: '{"tagName": "r"}')
+    monkeypatch.setattr(mc, "asset", lambda tag, name: index | {"c": {"commit": "f", "run": []}})
+    monkeypatch.setattr(registry, "releases", lambda: ["r"])
+    monkeypatch.setattr(registry, "upstream", lambda *args: [upstream])
+    registry.update(None)
+    assert [
+        a["url"] for a in json.loads((tmp_path / "registry.json").read_text())["artifacts"]
+    ] == ["https://u/c"]
+
+
 def test_changes() -> None:
+    mine = registry.OURS + "releases/download/1/c"
     old = [build("r1", "a")]
-    assert registry.changes(old, [*old, build("r3", "b")]) == []
-    assert registry.changes(old, []) == ["changed or removed: r1"]
-    assert registry.changes(old, [build("r1", "b")]) == ["changed or removed: r1"]
-    assert registry.changes(old, [*old, build("r1", "b", "2")]) == ["two SHA-256 for r1"]
+    assert registry.changes(old, [*old, build("r3", "b")], lambda url: True) == []
+    assert registry.changes(old, [], lambda url: True) == ["changed or removed: r1"]
+    assert registry.changes(old, [build("r1", "b")], lambda url: True) == ["changed or removed: r1"]
+    assert registry.changes(old, [*old, build("r1", "b", "2")], lambda url: True) == [
+        "two SHA-256 for r1"
+    ]
+    # A file of ours for a version and system that upstream lists fails, unless the
+    # upstream file is gone. Dropping ours for upstream's is allowed.
+    upstream = [build("https://u/c", "a")]
+    replaced = registry.changes(upstream, [*upstream, build(mine, "b")], lambda url: True)
+    assert replaced == [f"{mine} replaces https://u/c, which downloads"]
+    assert registry.changes(upstream, [*upstream, build(mine, "b")], lambda url: False) == []
+    assert registry.changes(upstream, [*upstream, build(mine, "b", "2")], lambda url: True) == []
+    both = [*upstream, build(mine, "b")]
+    assert registry.changes(both, upstream, lambda url: True) == []
+    assert registry.changes(both, [build(mine, "b")], lambda url: True) == [
+        "changed or removed: https://u/c"
+    ]
 
 
 def test_hosted() -> None:

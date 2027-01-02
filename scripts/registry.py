@@ -10,14 +10,25 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 import tarfile
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
 
 import mc
 
 # A build under this URL is our own release asset, which cannot change.
 OURS = "https://github.com/soasme/tlaplus-mc-standalone/"
+
+
+def ours(a: dict) -> bool:
+    return a["url"].startswith(OURS)
+
+
+def slot(a: dict) -> tuple[str, str, str]:
+    """What a build is for: one checker version on one system."""
+    return a["checker"], a["version"], a["target"]
 
 
 def load(rev: str | None = None) -> list[dict]:
@@ -49,10 +60,14 @@ def hosted(index: dict, resolved: dict) -> list[dict]:
 
 def add(artifacts: list[dict], found: list[dict]) -> None:
     """Appends each build that is not listed. A later release that holds the same
-    bytes again adds nothing."""
+    bytes again adds nothing, and nor does a build of ours for a version and system
+    that upstream lists: the registry points at upstream's file."""
     keys = ("checker", "version", "target", "sha256")
     known = {tuple(a[k] for k in keys) for a in artifacts}
+    pointed = {slot(a) for a in artifacts if not ours(a)}
     for a in found:
+        if ours(a) and slot(a) in pointed:
+            continue
         if (key := tuple(a[k] for k in keys)) not in known:
             known.add(key)
             artifacts.append(a)
@@ -125,11 +140,14 @@ def releases() -> list[str]:
 
 
 def update(directory: Path | None) -> None:
-    """Adds what the registry does not list: the builds of each release, those of
-    the release in directory, which is about to be published, and the pins'
-    upstream files. Writes registry.json there, or in the repository."""
+    """Adds what the registry does not list: the pins' upstream files, and the
+    builds of each release and of the release in directory, which is about to be
+    published, that upstream has no file of. Writes registry.json there, or in the
+    repository."""
     artifacts = load()
     listed = {a["url"] for a in artifacts}
+    for checker_id, checker in mc.manifest().items():
+        add(artifacts, upstream(checker_id, checker, listed))
     for tag in releases():
         # A release's URLs hold its tag: one that is listed was read before.
         if any(url.startswith(f"{OURS}releases/download/{tag}/") for url in listed):
@@ -140,8 +158,6 @@ def update(directory: Path | None) -> None:
             json.loads((directory / name).read_text()) for name in ("index.json", "manifest.json")
         )
         add(artifacts, hosted(index, resolved))
-    for checker_id, checker in mc.manifest().items():
-        add(artifacts, upstream(checker_id, checker, listed))
     if not directory:
         current = json.loads(mc.gh("release", "view", "--json", "tagName"))["tagName"]
         index = mc.asset(current, "index.json")
@@ -197,18 +213,44 @@ def schema(a: dict) -> list[str]:
     return [f"{a['url']}: bad {k}" for k, bad in wrong.items() if bad]
 
 
-def changes(old: list[dict], new: list[dict]) -> list[str]:
-    """What new does that a registry must not: a listed build never changes."""
-    errors = [f"changed or removed: {a['url']}" for a in old if a not in new]
+def changes(old: list[dict], new: list[dict], downloads: Callable[[str], bool]) -> list[str]:
+    """What new does that a registry must not: a listed build never changes, and a
+    file of ours does not take the place of upstream's while upstream's downloads.
+    Dropping a file of ours for upstream's is the one removal."""
+    pointed: dict[tuple[str, str, str], set[str]] = {}
+    for a in new:
+        if not ours(a):
+            pointed.setdefault(slot(a), set()).add(a["url"])
+    errors = [
+        f"changed or removed: {a['url']}"
+        for a in old
+        if a not in new and not (ours(a) and slot(a) in pointed)
+    ]
+    errors += [
+        f"{a['url']} replaces {url}, which downloads"
+        for a in new
+        if a not in old and ours(a)
+        for url in sorted(pointed.get(slot(a), ()))
+        if downloads(url)
+    ]
     hashes: dict[str, set[str]] = {}
     for a in new:
         hashes.setdefault(a["url"], set()).add(a["sha256"])
     return errors + [f"two SHA-256 for {url}" for url, found in hashes.items() if len(found) > 1]
 
 
+def downloads(url: str) -> bool:
+    try:
+        mc.curl("--head", "-o", "/dev/null", url)
+    except subprocess.CalledProcessError:
+        print(f"{url} does not download", file=sys.stderr)
+        return False
+    return True
+
+
 def check(base: str) -> None:
     new = load()
-    errors = changes(load(mc.git(mc.ROOT, "merge-base", base, "HEAD")), new)
+    errors = changes(load(mc.git(mc.ROOT, "merge-base", base, "HEAD")), new, downloads)
     if errors := errors + [e for a in new for e in schema(a)]:
         raise SystemExit("\n".join(errors))
 
